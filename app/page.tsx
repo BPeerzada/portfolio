@@ -2,7 +2,9 @@ import { getAllProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Header } from "@/components/Header";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Terminal } from "lucide-react";
+import { pythonProjects } from "@/lib/python-projects";
+import { PythonProjectCard } from "@/components/PythonProjectCard";
 
 // Featured project (not from markdown)
 const featuredProject = {
@@ -79,6 +81,25 @@ export default function Home() {
                         </div>
                     </div>
                 </Link>
+            </section>
+
+            {/* Python Projects Section */}
+            <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <h2 className="text-2xl font-semibold text-neutral-900 dark:text-white flex items-center gap-2">
+                        <Terminal className="w-5 h-5 text-yellow-500" />
+                        Python Class Projects
+                    </h2>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-950/30 px-3 py-1.5 rounded-full w-fit">
+                        Interactive Google Colab Notebooks
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {pythonProjects.map((project, index) => (
+                        <PythonProjectCard key={index} project={project} />
+                    ))}
+                </div>
             </section>
 
             {/* Other Projects Grid */}
