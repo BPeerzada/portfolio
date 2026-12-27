@@ -4,7 +4,7 @@ import { ArrowLeft, Database, BarChart3, Lightbulb, PieChart, TrendingUp, Users,
 import Link from "next/link";
 
 export const metadata = {
-    title: "Retail Performance Analytics | PlayPortal",
+    title: "Retail Performance Analytics | Burhan U Din Peerzada",
     description: "Strategic insights into sales, profit, and customer behavior using Tableau and Python.",
 };
 
@@ -84,7 +84,7 @@ export default function SuperstoreProjectPage() {
                     <div className="prose prose-lg prose-neutral dark:prose-invert max-w-none">
                         <p>
                             In the competitive retail landscape, understanding customer behavior and optimizing operations are crucial.
-                            The core problem addressed in this project is to identifying the key drivers of revenue and profitability
+                            The core problem addressed in this project is to identify the key drivers of revenue and profitability
                             across different segments, categories, and regions.
                         </p>
                         <h3>Key Business Questions</h3>

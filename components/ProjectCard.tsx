@@ -10,6 +10,11 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, className }: ProjectCardProps) {
+    const formattedDate = new Date(project.date + "T12:00:00Z").toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+    });
+
     return (
         <Link
             href={`/projects/${project.slug}`}
@@ -20,14 +25,14 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         >
             <div className="flex flex-col h-full">
                 <div className="mb-4">
-                    <div className="flex items-center justify-between mb-3">
-                        <TechIconRow tags={project.tags.slice(0, 4)} />
-                        <div className="flex items-center text-neutral-500 text-xs">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                        <TechIconRow tags={project.tags.slice(0, 3)} />
+                        <div className="flex items-center text-neutral-500 text-xs shrink-0">
                             <Calendar className="w-3 h-3 mr-1" />
-                            {new Date(project.date).toLocaleDateString()}
+                            {formattedDate}
                         </div>
                     </div>
-                    <h3 className="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-lg font-bold text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                         {project.title}
                     </h3>
                 </div>
@@ -36,8 +41,8 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
                     {project.description}
                 </p>
 
-                <div className="flex items-center text-sm font-semibold text-neutral-900 dark:text-white mt-auto">
-                    Launch Playground
+                <div className="flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 mt-auto">
+                    Read Case Study
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                 </div>
             </div>

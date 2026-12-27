@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Data Analytics Portfolio",
-    description: "A showcase of data analytics projects, SQL, and interactive dashboards.",
+    title: "Burhan U Din Peerzada | AI & Business Analytics Portfolio",
+    description: "Applied AI, Business Analytics, SQL, and Operations portfolio of Burhan U Din Peerzada (USF Muma, May 2027).",
 };
 
 export default function RootLayout({

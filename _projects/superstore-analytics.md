@@ -7,7 +7,7 @@ embedUrl: "https://public.tableau.com/views/SuperstoreAnalytics/Dashboard1"
 ---
 
 ## The Business Problem
-Retail giants often struggle with "profitless volume"—sales that drive revenue but erode margins due to aggressive discounting. The goal of this analysis was to identify which customer segments and product categories were driving profitability versus those that were bleeding cash.
+Retail teams often struggle with "profitless volume": sales that drive top-line revenue while eroding margins through aggressive discounting. The goal of this analysis was to identify which customer segments and product categories drove profitability versus those that eroded margin.
 
 ## Methodology
 1.  **Data Processing**: Cleaned a dataset of 300,000+ transaction records, handling missing values and ensuring consistent categorical variables.

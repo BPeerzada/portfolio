@@ -11,32 +11,43 @@ export function Header() {
 
                 <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-400">
                     <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
-                        Work
+                        Projects
                     </Link>
                     <Link href="/about" className="hover:text-black dark:hover:text-white transition-colors">
                         About
                     </Link>
+                    <a
+                        href="/portfolio/resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-black dark:hover:text-white transition-colors"
+                    >
+                        Resume
+                    </a>
                 </nav>
 
                 <div className="flex items-center gap-4">
                     <a
-                        href="https://github.com/bpeerzada"
+                        href="https://github.com/BPeerzada"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="GitHub"
                         className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
                     >
                         <Github className="w-5 h-5" />
                     </a>
                     <a
-                        href="https://linkedin.com/in/budpeer"
+                        href="https://www.linkedin.com/in/budpeer"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="LinkedIn"
                         className="text-neutral-500 hover:text-[#0077b5] transition-colors"
                     >
                         <Linkedin className="w-5 h-5" />
                     </a>
                     <a
-                        href="mailto:bpeerzada@usf.edu"
+                        href="mailto:peerzadabshah@gmail.com"
+                        aria-label="Email"
                         className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
                     >
                         <Mail className="w-5 h-5" />
