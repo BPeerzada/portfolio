@@ -1,12 +1,12 @@
 ---
 title: "Garment Production Early-Warning ML & Fairness Audit"
-description: "Leak-free expanding-window ML across 1,197 team-days lifting missed-target recall by +41.2 percentage points while auditing department-level fairness disparities."
+description: "Leak-free expanding-window ML (3-person USF team) across 1,197 team-days lifting missed-target recall by +41.2 percentage points (65 false alarms vs. 11 baseline) while auditing department-level fairness disparities."
 date: "2026-12-08"
 tags: ["Python", "Scikit-Learn", "Responsible AI"]
 ---
 
 ## Operational Problem
-Completed as the USF `ISM 4541` Final Project. Manufacturing supervisors need early warning before a production team misses its daily output target (`26.9%` historical miss rate across **1,197 team-days**), but random train/test splits leak future operational shifts and overstate live performance.
+Completed as the USF `ISM 4541` Final Project (**3-person team**). Manufacturing supervisors need early warning before a production team misses its daily output target (`26.9%` historical miss rate across **1,197 team-days**), but random train/test splits leak future operational shifts and overstate live performance.
 
 ## Leak-Free Modeling & Statistical Validation
 - Built a chronological expanding-window pipeline (**943** training team-days, **254** held-out future test team-days) comparing Logistic Regression, Random Forest, and K-Nearest Neighbors in Python (`Scikit-learn`).

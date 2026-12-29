@@ -104,6 +104,7 @@ export default function AboutPage() {
                             title="Analytics, BI & Operations Tools"
                             skills={[
                                 "Tableau (USF Citizen Data Science Certified)",
+                                "Power BI (basic)",
                                 "StarRez",
                                 "KeyTrak",
                                 "Qualtrics",
@@ -151,7 +152,7 @@ export default function AboutPage() {
                             description={[
                                 "Promoted twice in 9 months from Student Associate to Student Lead (Jun-Sep 2026) and Student Success Co-Op (Oct 2026-Present) across USF campus dining operations.",
                                 "Built SignatureLove USF, a working Next.js 15 and PostgreSQL 17 internal operations pilot platform (50 tables, 53 REST APIs, 44 pages, 34 automated QA checks) covering 5 campus dining units with anonymous upward feedback locks and role-gated HR escalations.",
-                                "Diagnosed hourly turnover across 40+ campus dining units ($150K-$354K estimated annual replacement cost) and pitched retention and referral pilot business cases projecting $22.5K-$53.1K/year in modeled savings on a $5,543 budget.",
+                                "Diagnosed hourly turnover across 40+ campus dining units ($253K-$354K estimated annual replacement cost including hiring and first-week training) and pitched retention and referral pilot business cases projecting $37.9K-$53.1K/year in modeled savings (assuming 15% fewer replacement hires) on a $5,543 budget.",
                                 "Audited Form I-9 work-authorization records across 12+ cost centers, localized 4-language onboarding materials and 'Meet Dot' HR/Payroll AI rollout guides (English, Spanish, Haitian Creole, Brazilian Portuguese), and benchmarked 6-9 training vendors on cohort ROI.",
                                 "Selected as Chartwells LAUNCH 2026 Student Panelist (Dec 2026) to discuss student experiences, frontline operational challenges, and practical solutions with Chartwells leadership nationwide.",
                             ]}
