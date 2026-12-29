@@ -5,6 +5,11 @@ import Link from "next/link";
 import { HOME, RIDGE, SCENES, TAMPA, buildShoreMarkup } from "@/lib/artwork";
 import { SiteFooter } from "@/components/SiteFooter";
 
+// Keep this object outside the component. If it is created during render, React replaces the
+// artwork on every state change (any demo click), the scroll engine is left holding deleted
+// nodes, and the background freezes while the line keeps moving.
+const STAGE_ART = { __html: SCENES.stageInner };
+
 const CUTOFFS: [number, number, number][] = [
   [10, 2, 344],
   [15, 2, 307],
@@ -23,71 +28,100 @@ const AUDIT_ROWS: [string, string, string, boolean][] = [
   ["Rep 415", "14", "$731K", false],
 ];
 
-const MORE_PROJECTS: [string, string, string, string][] = [
-  [
-    "Insurance fraud model",
-    "Caught 506 of 699 fraud cases on a 2,000-claim test set",
-    "Python, XGBoost",
-    "/projects/claims-fraud-credit-risk",
-  ],
-  [
-    "Staffing and forecasting",
-    "Cut modeled daily wages 13.4%, and forecast error from 5,343 to 1,307",
-    "Excel Solver, R",
-    "",
-  ],
-  [
-    "Hospital database and dashboard",
-    "Seven-table database with synthetic data, and a live dashboard",
-    "PostgreSQL, Tableau",
-    "/projects/sunrise-hospital",
-  ],
-  [
-    "Capital Bikeshare",
-    "862,444 rides analyzed to find peak hours and underused stations",
-    "Python, Plotly",
-    "/projects/capital-bikeshare-analytics",
-  ],
-  [
-    "Recording Academy website split",
-    "Found a drop in visit time that an AI-written memo had left out",
-    "Python, Pandas",
-    "/projects/recording-academy-split",
-  ],
-  [
-    "Intel device reuse",
-    "601,740 simulated records. Older devices save about 2.5 times the energy",
-    "SQL",
-    "/projects/intel-sustainability-sql",
-  ],
+const MORE_STUDIES = [
+  {
+    slug: "sunrise-hospital",
+    color: "#3d6470",
+    meta: "USF Database & BI Project (Synthetic Data)",
+    title: "Sunrise General Hospital Analytics",
+    stat: "7-table PostgreSQL ERD + 20,000 generated rows + live Tableau",
+    summary:
+      "Modeled 7 normalized tables with strict SQL check constraints, wrote a Python data generator, and published an interactive Tableau dashboard across 6 hospital departments.",
+    tools: "PostgreSQL, Python, Tableau",
+  },
+  {
+    slug: "intel-sustainability-sql",
+    color: "#25424f",
+    meta: "Global Career Accelerator SQL Project (Simulated Data)",
+    title: "Intel Device Reuse Sustainability",
+    stat: "601,740 simulated records | >6-yr devices save ~2.5x energy",
+    summary:
+      "Joined inventory and impact tables via CTEs and regional window functions, quantifying 15.49M kWh/yr and 6,768.42 t CO2/yr in illustrative savings with Asia ~2.4x Europe.",
+    tools: "SQL, PostgreSQL",
+  },
+  {
+    slug: "capital-bikeshare-analytics",
+    color: "#1f4833",
+    meta: "Global Career Accelerator Python Milestone",
+    title: "Capital Bikeshare Fleet Operations",
+    stat: "862,444 rides across 771 stations | 10.0 min median vs 18.28 mean",
+    summary:
+      "Preserved 15% dockless e-bike null IDs, mapped 5 PM (93,224) and 8 AM (53,780) commute surges, and flagged the bottom 20 stations (0.0118% volume) for rebalancing.",
+    tools: "Python, Pandas, Plotly",
+  },
+  {
+    slug: "recording-academy-split",
+    color: "#7d3f2c",
+    meta: "Global Career Accelerator Python Case Study",
+    title: "Recording Academy Website Split",
+    stat: "1,857 daily rows (2017-2023) | 1.39M Show Night peak (43x avg)",
+    summary:
+      "Evaluated the Feb 2022 domain split (recordingacademy.com bounce 41.58% to 33.67%) and caught an AI memo draft leaving out grammy.com's visit-time drop (102.85s to 82.99s).",
+    tools: "Python, Pandas, Plotly",
+  },
+  {
+    slug: "claims-fraud-credit-risk",
+    color: "#7d3f2c",
+    meta: "USF Machine Learning & GCA SQL",
+    title: "Claims Fraud, Credit Risk & Venture SQL",
+    stat: "506/699 fraud cases caught | 29 -> 8 loan defaults | 27,000+ startups",
+    summary:
+      "Tuned XGBoost on 10,000 P&C claims (84.6% test accuracy, F1 0.767), shifted loan cutoff to p=0.29 under 5:1 costs, and screened 27,000+ Crunchbase records (7.01% vs 7.9%).",
+    tools: "Python, XGBoost, PostgreSQL",
+  },
+  {
+    slug: "operations-lp-forecasting",
+    color: "#3d6470",
+    meta: "USF Quantitative Operations & Forecasting",
+    title: "Staffing LP & Seasonal Forecasting",
+    stat: "-13.4% modeled daily wages ($813/day) | RMSE cut 75.5%",
+    summary:
+      "Built 24/7 shift staffing, 6-week production ($1.11M min cost), and product-mix ($136,880 profit) linear programs in Excel Solver alongside R seasonal decomposition (R² 0.486 to 0.943).",
+    tools: "Excel Solver, R",
+  },
 ];
 
 const JOBS: [string, string, string][] = [
   [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
-    "Build internal tools and business cases for the campus dining division, Chartwells. Promoted twice, from associate to student lead to co-op. Picked for the student panel at its national LAUNCH 2026 event.",
+    "Promoted twice in 9 months (Student Associate to Student Lead to Co-Op) within the USF campus dining division, Chartwells. Build internal software prototypes (SignatureLove USF), retention and referral business cases, multilingual HR/payroll AI rollout guides (English, Spanish, Haitian Creole, Brazilian Portuguese), Form I-9 compliance reviews, and vendor ROI comparisons. Selected for the national LAUNCH 2026 student leadership panel.",
   ],
   [
     "Apr to Sep 2026",
-    "Student Housing Services Clerk, USF",
-    "Ran the front desk and handled resident records under FERPA privacy rules.",
+    "Student Housing Services Clerk, USF Housing & Residential Education",
+    "Managed daily front-desk operations, key control, and package workflows across 1,000+ resident records in StarRez, KeyTrak, and Qualtrics under FERPA privacy rules.",
   ],
   [
     "Sep 2025 to May 2026",
-    "Peer Tutor, Knack",
-    "Taught Excel, Tableau, Python, R and statistics to about 20 students a semester.",
+    "Peer Tutor (Analytics, Statistics & Accounting), Knack at USF Muma",
+    "Coached roughly 20 undergraduates per semester in Excel, Tableau, Python, R, Business Statistics, and Financial & Managerial Accounting.",
   ],
   [
     "Summer 2024",
-    "IT Support Assistant, Acme Solutions",
-    "Handled 200+ support tickets for schools and built status dashboards in Excel.",
+    "IT Support Assistant, Acme Solutions (Remote)",
+    "Resolved 200+ school CRM and technical support tickets, built Excel tracking dashboards, and wrote troubleshooting guides.",
+  ],
+  [
+    "Dec 2022 to Jan 2023",
+    "Event Coordinator, Genius Career Consultancy",
+    "Coordinated a 24-day inter-school tournament with 200+ participants across 17 schools, managing participant eligibility checks and scheduling.",
   ],
 ];
 
 function buildPartOrder() {
   let sd = 7;
-  const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const arr = Array.from({ length: 440 }, (_, i) => i);
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
@@ -109,21 +143,15 @@ export function HomeExperience() {
   const say1Ref = useRef<HTMLDivElement>(null);
   const say2Ref = useRef<HTMLDivElement>(null);
 
-  // Project 1: Anonymous feedback unlock demo
   const [responses, setResponses] = useState(3);
-
-  // Project 5: Aircraft inspection cutoff slider (0..5, default 5 = 50%)
   const [cutIdx, setCutIdx] = useState(5);
   const { bad, good } = useMemo(() => buildPartOrder(), []);
-
-  // Project 6: AI audit interactive rows
   const [clickedRows, setClickedRows] = useState<Record<number, "hit" | "no">>({});
   const [auditMsg, setAuditMsg] = useState<{ text: string; done: boolean }>({
     text: "Rows found: 0 of 2",
     done: false,
   });
 
-  // Scroll-driven single-line morph engine (exact port of reference/index.html)
   useEffect(() => {
     const trip = tripRef.current;
     const st = stageRef.current;
@@ -148,7 +176,7 @@ export function HomeExperience() {
     const lys = Array.from(art.querySelectorAll<SVGGElement>(".ly"));
     const tws = Array.from(art.querySelectorAll<SVGGElement>(".tw"));
     const winsGroup = art.querySelector<SVGGElement>("#wins");
-    const wins = winsGroup ? Array.from(winsGroup.children) as SVGElement[] : [];
+    const wins = winsGroup ? (Array.from(winsGroup.children) as SVGElement[]) : [];
     const gR = art.querySelector<SVGGElement>("#gR");
     const gT = art.querySelector<SVGGElement>("#gT");
     const city = art.querySelector<SVGGElement>("#city");
@@ -181,7 +209,12 @@ export function HomeExperience() {
         const k = K[i];
         const x = a[0] + (b[0] - a[0]) * u;
         const y = a[1] + (b[1] - a[1]) * u;
-        return (i ? "L" : "M") + (x + (k[0] - x) * v).toFixed(1) + " " + (y + (k[1] - y) * v).toFixed(1);
+        return (
+          (i ? "L" : "M") +
+          (x + (k[0] - x) * v).toFixed(1) +
+          " " +
+          (y + (k[1] - y) * v).toFixed(1)
+        );
       }).join("");
 
       ln.setAttribute("d", d);
@@ -203,7 +236,10 @@ export function HomeExperience() {
       tsky.setAttribute("transform", `translate(0,${-1.25 * H * (1 - ph(p, 0.6, 0.82))})`);
       shore.setAttribute("transform", `translate(0,${H * 0.7 * (1 - ph(p, 0.62, 0.84))})`);
       tws.forEach((g, i) =>
-        g.setAttribute("transform", `translate(0,${(1.2 * H) / t * (1 - ph(p, 0.6 + i * 0.015, 0.83 + i * 0.015))})`)
+        g.setAttribute(
+          "transform",
+          `translate(0,${((1.2 * H) / t) * (1 - ph(p, 0.6 + i * 0.015, 0.83 + i * 0.015))})`
+        )
       );
       wins.forEach((g, i) => {
         g.style.opacity = String(ph(p, 0.86 + i * 0.03, 0.89 + i * 0.03));
@@ -231,8 +267,11 @@ export function HomeExperience() {
       pts.style.opacity = String(o1 * (1 - ph(p, 0.57, 0.63)));
       shade.style.opacity = String(1 - ph(p, 0.12, 0.3));
 
-      // Section 8 accessibility fix: never hide from screen readers via visibility:hidden
-      const ops = [1 - ph(p, 0.08, 0.18), ph(p, 0.36, 0.44) * (1 - ph(p, 0.56, 0.62)), ph(p, 0.8, 0.9)];
+      const ops = [
+        1 - ph(p, 0.08, 0.18),
+        ph(p, 0.36, 0.44) * (1 - ph(p, 0.56, 0.62)),
+        ph(p, 0.8, 0.9),
+      ];
       ops.forEach((o, i) => {
         const el = says[i];
         if (!el) return;
@@ -289,12 +328,12 @@ export function HomeExperience() {
 
       if (say2Ref.current) {
         say2Ref.current.style.bottom = wide ? H - g + 26 + "px" : "";
-        say2Ref.current.style.maxWidth = wide ? W * 0.32 + "px" : "";
+        say2Ref.current.style.maxWidth = wide ? W * 0.34 + "px" : "";
         say2Ref.current.classList.toggle("dk", wide);
       }
 
-      const L = W * 0.09;
-      const R = W * 0.91;
+      const L = Math.max(28, W * 0.09);
+      const R = Math.min(W - 28, W * 0.91);
       const topY = H * 0.2;
       const botY = H * 0.46;
       const X = (cv: number) => L + ((R - L) * (cv - 10)) / 40;
@@ -309,7 +348,12 @@ export function HomeExperience() {
         return [X(cv), Y(a[2] + ((z[2] - a[2]) * (cv - a[0])) / (z[0] - a[0]))];
       });
 
-      O = CUTOFFS.map((cv, i) => [X(cv[0]), Y(cv[2]), x + HOME[i][0] * tScale, y + HOME[i][1] * tScale]);
+      O = CUTOFFS.map((cv, i) => [
+        X(cv[0]),
+        Y(cv[2]),
+        x + HOME[i][0] * tScale,
+        y + HOME[i][1] * tScale,
+      ]);
 
       pts.innerHTML =
         CUTOFFS.map((cv, i) =>
@@ -317,8 +361,8 @@ export function HomeExperience() {
             ? ""
             : `<text class="v" x="${X(cv[0])}" y="${Y(cv[2]) - 18}">${cv[2]}</text><text x="${X(cv[0])}" y="${botY + 34}">${cv[0]}%</text>`
         ).join("") +
-        `<text x="${L - 12}" y="${botY + 58}" style="text-anchor:start">cutoff</text>` +
-        `<text x="${R + 12}" y="${topY - 34}" style="text-anchor:end">good parts stopped by mistake</text>`;
+        `<text x="${Math.max(20, L - 12)}" y="${botY + 58}" style="text-anchor:start">cutoff</text>` +
+        `<text x="${Math.min(W - 20, R + 12)}" y="${topY - 34}" style="text-anchor:end">good parts stopped by mistake</text>`;
 
       draw();
     }
@@ -348,7 +392,6 @@ export function HomeExperience() {
     };
   }, []);
 
-  // Project 5 derived state
   const [cutoffPct, missedBad, stoppedGood] = CUTOFFS[cutIdx];
   const mistakeCost = missedBad * 250000 + stoppedGood * 55;
   const formattedCost =
@@ -378,7 +421,6 @@ export function HomeExperience() {
     return { colors, radii };
   }, [bad, good, missedBad, stoppedGood]);
 
-  // Project 6 handler
   function handleAuditClick(index: number) {
     if (clickedRows[index] === "hit") return;
     const isError = AUDIT_ROWS[index][3];
@@ -413,12 +455,14 @@ export function HomeExperience() {
           <svg
             id="art"
             ref={artRef}
+            width="100%"
+            height="100%"
             role="img"
             aria-label="Paper-cut scene: a green line runs along mountains above rice fields, turns into a chart, then outlines city towers at sunset"
-            dangerouslySetInnerHTML={{ __html: SCENES.stageInner }}
+            dangerouslySetInnerHTML={STAGE_ART}
           />
           <div id="shade" ref={shadeRef} />
-          <svg aria-hidden="true">
+          <svg width="100%" height="100%" aria-hidden="true">
             <path id="cas" ref={casRef} className="draw" pathLength={1} />
             <path id="ln" ref={lnRef} className="draw" pathLength={1} />
             <g id="pts" ref={ptsRef} />
@@ -431,11 +475,13 @@ export function HomeExperience() {
               Peerzada
             </h1>
             <p>
-              I find where operations lose time and money, then build the model or tool that helps.
-              Data and business analyst, working in SQL, Python, R and Tableau.
+              I find where operations lose time and money, audit the data, and build the model or
+              tool that helps. Data, business, and applied AI analyst working in SQL, Python, R,
+              and Tableau.
             </p>
             <ul className="facts">
-              <li>B.S. in AI and Business Analytics, May 2027</li>
+              <li>B.S. in AI and Business Analytics (STEM), USF Muma, May 2027</li>
+              <li>3.97 GPA (6x Dean&apos;s List)</li>
               <li>Available June 2027</li>
             </ul>
             <div className="acts">
@@ -445,53 +491,70 @@ export function HomeExperience() {
               <a className="btn" href="#work">
                 See the work
               </a>
+              <Link className="btn" href="/about">
+                Full background
+              </Link>
             </div>
           </div>
 
           <div className="say" ref={say1Ref} style={{ opacity: 0, pointerEvents: "none" }}>
             <h2>The ridge at home became a line on a chart.</h2>
             <p>
-              These are results from a class project: false alarms on 440 test parts, as my team
-              raised the cutoff for flagging a defect. You can move that cutoff yourself further
-              down.
+              These are real results from a class project: false alarms on 440 test parts as my
+              five-person team raised the cutoff for flagging a defect. You can move that cutoff
+              yourself further down.
             </p>
           </div>
 
           <div className="say" ref={say2Ref} style={{ opacity: 0, pointerEvents: "none" }}>
             <h2>Now it runs along the towers in Tampa.</h2>
             <p>
-              I study AI and business analytics at USF and work in operations at Compass Group, with
-              two promotions in my first year.
+              I study AI and business analytics at USF Muma and work in operations at Compass
+              Group, with two promotions in my first year.
             </p>
           </div>
         </div>
       </section>
 
       {/* 2. Analyze, Predict, Build */}
-      <section id="fitin" className="band" aria-label="What I do">
+      <section id="fitin" className="band" aria-label="Core capabilities and tools">
         <div className="in tri">
           <div>
             <h2>Analyze</h2>
-            <p>Pull the data, clean it, and say what it means in plain words.</p>
-            <b>SQL, Excel, Tableau, Power BI (basic)</b>
+            <p>
+              Join messy tables, catch data defects before modeling, and explain the tradeoff in
+              plain English.
+            </p>
+            <b>SQL (PostgreSQL), Excel (Solver LP/IP, Scenario Modeling), Tableau (Certified), Power BI (basic)</b>
           </div>
           <div>
             <h2>Predict</h2>
-            <p>Build models, then choose the cutoff by what each mistake costs.</p>
-            <b>Python, Scikit-learn, XGBoost, R</b>
+            <p>
+              Build leak-free classification and forecasting models, then tune thresholds by what
+              each mistake actually costs.
+            </p>
+            <b>Python (Pandas, Scikit-learn, XGBoost, Plotly), R (RStudio, Diagnostics, Time Series)</b>
           </div>
           <div>
             <h2>Build</h2>
-            <p>Turn the answer into a tool people can use at work.</p>
-            <b>PostgreSQL, TypeScript, Next.js</b>
+            <p>
+              Turn analytical rules into reliable internal tools with strict validation, role
+              boundaries, and automated checks.
+            </p>
+            <b>TypeScript, React 19, Next.js 15, PostgreSQL, Drizzle ORM, REST APIs, Zod, Docker, Git</b>
           </div>
         </div>
       </section>
 
-      {/* 3. Selected Work */}
+      {/* 3. Selected Work (6 Flagship Projects) */}
       <section id="work" className="band">
         <div className="in">
           <h2>Selected work</h2>
+          <p className="lead">
+            Six flagship projects spanning internal operations software, cost-sensitive machine
+            learning, fairness auditing, and statistical verification, followed by six deeper SQL,
+            BI, risk, and optimization case studies.
+          </p>
           <div className="idx">
             <a href="#p1">
               <b>1</b>Recognition and feedback app
@@ -500,7 +563,7 @@ export function HomeExperience() {
               <b>2</b>Turnover business case
             </a>
             <a href="#p3">
-              <b>3</b>Missed appointments
+              <b>3</b>Missed appointments (0.8099 AUC)
             </a>
             <a href="#p4">
               <b>4</b>Production early warning
@@ -509,16 +572,12 @@ export function HomeExperience() {
               <b>5</b>Aircraft part inspection
             </a>
             <a href="#catch">
-              <b>6</b>AI report audit
+              <b>6</b>AI report audit in R
             </a>
           </div>
 
           {/* Project 1 of 6 */}
-          <article
-            className="case"
-            id="p1"
-            style={{ "--c": "#3d6470" } as React.CSSProperties}
-          >
+          <article className="case" id="p1" style={{ "--c": "#3d6470" } as React.CSSProperties}>
             <header>
               <span>Project 1 of 6</span>
               <em>Recognition and feedback app</em>
@@ -558,33 +617,32 @@ export function HomeExperience() {
                   {responses < 5 ? "Add a response" : "Start again"}
                 </button>
               </div>
-              <p className="n">A simplified demo made for this page, with sample scores.</p>
+              <p className="n">
+                Interactive privacy-lock demo built for this page with sample scores only.
+              </p>
             </div>
             <div>
-              <small>Compass Group, 2026. Designed and built by me</small>
-              <h3>An internal app for recognition, feedback and HR issues</h3>
+              <small>Compass Group, 2026. Working prototype designed and built by me</small>
+              <h3>SignatureLove USF: internal recognition, feedback and shift operations</h3>
               <p>
-                I gathered input from HR, employees and students, designed the rules, and built a
-                working prototype with AI coding tools and automated checks.
+                Gathered requirements from HR, employees, and students, designed the privacy and
+                access rules, and built a working full-stack prototype using AI-assisted coding
+                workflows paired with manual schema and logic review.
               </p>
               <ul>
-                <li>Feedback stays anonymous by design</li>
-                <li>Each role sees only what it should</li>
-                <li>Pilot proposal presented to leadership</li>
+                <li>50 relational tables, 53 REST APIs, 44 App Router pages, and 34 automated QA checks</li>
+                <li>Separates non-spendable tier standing from spendable wallet points; locks upward ratings until 5 responses arrive</li>
+                <li>Role-based access with immutable audit logging; delivered with a 13-slide leadership briefing and 2-minute demo</li>
               </ul>
-              <p className="tools">Next.js, TypeScript, PostgreSQL</p>
+              <p className="tools">Next.js 15, React 19, TypeScript, PostgreSQL 17, Drizzle ORM, Zod</p>
               <Link className="go2" href="/projects/signaturelove-usf">
-                Read the case study
+                Read the full architecture case study
               </Link>
             </div>
           </article>
 
           {/* Project 2 of 6 */}
-          <article
-            className="case"
-            id="p2"
-            style={{ "--c": "#7d3f2c" } as React.CSSProperties}
-          >
+          <article className="case" id="p2" style={{ "--c": "#7d3f2c" } as React.CSSProperties}>
             <header>
               <span>Project 2 of 6</span>
               <em>Turnover business case</em>
@@ -593,44 +651,41 @@ export function HomeExperience() {
               <ol className="steps">
                 <li>
                   <b>Ask</b>
-                  <span>Where and why are people leaving?</span>
+                  <span>Where and why are hourly staff leaving across shifts and roles?</span>
                 </li>
                 <li>
                   <b>Price</b>
-                  <span>What does it cost to hire and train a replacement?</span>
+                  <span>What does it really cost to recruit, onboard, and train a replacement?</span>
                 </li>
                 <li>
                   <b>Propose</b>
-                  <span>What small pilot could lower that cost?</span>
+                  <span>What targeted retention and referral pilots can lower replacement volume?</span>
                 </li>
                 <li>
                   <b>Compare</b>
-                  <span>Would the savings be worth the budget?</span>
+                  <span>Does conservative scenario savings justify the pilot budget?</span>
                 </li>
               </ol>
             </div>
             <div>
-              <small>Compass Group, 2026. Business case</small>
-              <h3>Put a price on turnover, then pitched a way to lower it</h3>
+              <small>Compass Group, 2026. Operations strategy business case</small>
+              <h3>Put a structured price on hourly turnover, then pitched a pilot to lower it</h3>
               <p>
-                Turnover is easy to feel and hard to price. I built the cost estimate, designed a
-                small retention pilot around it, and presented the case to leadership.
+                Turnover is easy to feel on the floor and hard to price in a leadership deck. I
+                built the replacement-cost framework, designed retention and referral pilot options
+                around it, and presented the business case to campus leadership.
               </p>
               <ul>
-                <li>Cost model covering hiring and first-week training</li>
-                <li>Low and high estimates, so the pitch did not lean on one number</li>
-                <li>Company figures are kept private</li>
+                <li>Separated direct hiring costs from full hiring plus first-week training costs</li>
+                <li>Presented low and high sensitivity scenarios so the pitch never leaned on a single point estimate</li>
+                <li>Internal company figures and budgets are kept strictly private</li>
               </ul>
-              <p className="tools">Cost modeling, scenario analysis, executive pitch</p>
+              <p className="tools">Cost modeling, scenario analysis, pilot design, executive pitch</p>
             </div>
           </article>
 
           {/* Project 3 of 6 */}
-          <article
-            className="case"
-            id="p3"
-            style={{ "--c": "#25424f" } as React.CSSProperties}
-          >
+          <article className="case" id="p3" style={{ "--c": "#25424f" } as React.CSSProperties}>
             <header>
               <span>Project 3 of 6</span>
               <em>Missed appointments</em>
@@ -649,37 +704,32 @@ export function HomeExperience() {
                 </span>
                 <i style={{ width: "45.8%" }} />
               </div>
-              <p className="n">Class case with data from 22 clinics.</p>
+              <p className="n">
+                USF class case with 22-clinic dataset under 7:1 asymmetric costs ($15 call vs. $105 miss).
+              </p>
             </div>
             <div>
               <small>USF, 2026. Team of four</small>
               <h3>Cut the modeled cost of missed appointments by 54%</h3>
               <p>
-                A clinic can only call 300 patients a day. We ranked who to call first by the chance
-                of a no-show and what an empty slot costs.
+                Clinics can only make 300 reminder calls a day. We fixed five upstream data defects,
+                removed 28 duplicate training rows (3,030 to 3,002), benchmarked nine models, and
+                ranked patients by expected no-show cost.
               </p>
               <ul>
-                <li>
-                  Caught <b>60%</b> of no-shows inside the daily call limit
-                </li>
-                <li>
-                  <b>0.81</b> test AUC, best of nine models
-                </li>
-                <li>Left out age and insurance to limit sensitive data</li>
+                <li>Caught <b>60%</b> of no-shows inside the 300-call daily limit</li>
+                <li><b>0.8099</b> held-out test ROC AUC, best of nine models tested</li>
+                <li>Protected-attribute ablation left out age and insurance with <b>~99%</b> call-list overlap</li>
               </ul>
-              <p className="tools">Python, Scikit-learn</p>
+              <p className="tools">Python, Scikit-learn, XGBoost, cost-sensitive thresholding</p>
               <Link className="go2" href="/projects/healthcare-noshow-ml">
-                Read the case study
+                Read the full case study
               </Link>
             </div>
           </article>
 
           {/* Project 4 of 6 */}
-          <article
-            className="case"
-            id="p4"
-            style={{ "--c": "#1f4833" } as React.CSSProperties}
-          >
+          <article className="case" id="p4" style={{ "--c": "#1f4833" } as React.CSSProperties}>
             <header>
               <span>Project 4 of 6</span>
               <em>Production early warning</em>
@@ -688,7 +738,7 @@ export function HomeExperience() {
               <b className="t">Missed targets caught early, out of 68</b>
               <div>
                 <p>
-                  Our model: <b>49</b>
+                  Our tuned Random Forest: <b>49</b> (72.1% recall)
                 </p>
                 <div className="dots" aria-hidden="true">
                   {Array.from({ length: 68 }, (_, i) => (
@@ -698,7 +748,7 @@ export function HomeExperience() {
               </div>
               <div>
                 <p>
-                  Baseline: <b>21</b>
+                  Logistic Regression baseline: <b>21</b> (30.9% recall)
                 </p>
                 <div className="dots" aria-hidden="true">
                   {Array.from({ length: 68 }, (_, i) => (
@@ -707,26 +757,25 @@ export function HomeExperience() {
                 </div>
               </div>
               <p className="n">
-                Public garment factory data. The model also raised more false alarms, 65 against 11.
+                1,197 factory team-days. Tradeoff: 65 false alarms against 11 for the baseline.
               </p>
             </div>
             <div>
               <small>USF, 2026. Team of three</small>
               <h3>Caught more than twice as many missed production targets</h3>
               <p>
-                Trained only on past days and tested on later ones, the way it would run in a real
-                factory.
+                Trained strictly on past days (943 train) and tested on future chronological days
+                (254 test, 26.9% miss rate) comparing Logistic Regression, Random Forest, and KNN
+                with zero time leakage.
               </p>
               <ul>
-                <li>
-                  Raised recall from <b>31%</b> to <b>72%</b>
-                </li>
-                <li>I led the fairness and privacy review</li>
-                <li>Recommended a four-week trial before anyone relies on it</li>
+                <li>Lifted recall <b>+41.2 pp</b> (31% to 72%, F1 0.5385) with 5,000 paired bootstrap CI (-0.0288 to +0.2776)</li>
+                <li>Owned the fairness audit exposing Finishing (<b>84.9%</b>) vs. Sewing (<b>26.7%</b>) recall disparity</li>
+                <li>Scoped a four-week shadow-mode pilot with supervisor overrides before operational rollout</li>
               </ul>
-              <p className="tools">Python, Scikit-learn</p>
+              <p className="tools">Python, Scikit-learn, expanding-window validation, fairness auditing</p>
               <Link className="go2" href="/projects/garment-production-ml">
-                Read the case study
+                Read the full case study
               </Link>
             </div>
           </article>
@@ -742,9 +791,9 @@ export function HomeExperience() {
           </p>
           <h2>You be the inspector</h2>
           <p className="lead">
-            I led a five-person team that tuned this model in Python to catch 91% of bad parts, up
-            from 68%. Now it is your call: 440 parts, 22 of them bad. Where would you set the
-            cutoff?
+            I led a five-person USF team across 2,200 historical machining runs (4.9% defect rate,
+            108 defects) and tuned an interpretable logistic router in Python to catch 91% of bad
+            parts, up from 68%. Now it is your call on the 440-part test set (22 bad):
           </p>
           <div className="insp">
             <div>
@@ -818,11 +867,24 @@ export function HomeExperience() {
               </p>
             </div>
           </div>
-          <p className="fine">
-            Class project for a fictional manufacturer. The counts are our logistic regression
-            results on the test set. The case priced a missed defect at about $250,000 and a false
-            alarm at about $55. Which dots light up is illustrative.
-          </p>
+
+          <div className="insp-facts">
+            <div>
+              <b>2.35x & 1.93x odds ratios</b>
+              Machine age (2.35x) and prior shift failures (1.93x) drove defect risk in our balanced
+              logistic regression.
+            </div>
+            <div>
+              <b>3-tier human inspection routing</b>
+              Scoped high (&gt;=0.30), medium (0.10 to 0.30), and low (&lt;0.10) lanes so human
+              inspectors stay in control.
+            </div>
+            <div>
+              <b>Class case assumptions</b>
+              Fictional manufacturer; priced a missed defect at $250,000 and a false alarm at $55.
+              Which dots light up is illustrative.
+            </div>
+          </div>
         </div>
       </section>
 
@@ -836,24 +898,27 @@ export function HomeExperience() {
             </p>
             <h2>Catch what the AI missed</h2>
             <p className="lead">
-              An AI wrote a confident sales report on bad data. I rebuilt it in R, checked 15
-              claims, and found 11 were wrong. Two of these rows broke it. Tap them.
+              An AI wrote a confident sales report on bad data across 700 raw records (685 working).
+              I rebuilt the regression in R using VIF, Breusch-Pagan, and Cook&apos;s distance,
+              audited 15 claims, and proved 11 were wrong. Two of these rows broke the model. Tap
+              them.
             </p>
             <p className="lead">
-              <b>R, regression checks. Solo project, USF 2026.</b>
+              <b>R, RStudio, regression diagnostics. Solo project, USF 2026.</b>
             </p>
             <p id="fit" aria-live="polite">
               {auditMsg.done ? (
                 <>
                   {auditMsg.text} With both fixed, the model went from explaining about 1% of the
-                  differences in sales to <b>64%</b>.
+                  differences in sales to <b>64%</b> (R&sup2; 0.009 to 0.6415; residual SE dropped
+                  from $25,210k to $75.05k).
                 </>
               ) : (
                 auditMsg.text
               )}
             </p>
             <Link className="go2" href="/projects/ai-regression-audit-r">
-              Read the case study
+              Read the full statistical audit
             </Link>
           </div>
           <div>
@@ -886,13 +951,45 @@ export function HomeExperience() {
               })}
             </div>
             <p className="fine">
-              The two errors are real. The other rows are samples made for this page.
+              The two errors (70-year tenure and $660M unit typo) are real from the assignment
+              dataset. The other rows are samples made for this interactive check.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 6. Experience, Education, Languages & More Projects */}
+      {/* 6. More Deep Case Studies (Rich Full-Width Cut-Paper Grid) */}
+      <section id="more-work" className="band" style={{ background: "#fbf4e6" }}>
+        <div className="in">
+          <h2>More analytics, SQL and risk case studies</h2>
+          <p className="lead">
+            Six additional verified USF coursework and Global Career Accelerator projects covering
+            PostgreSQL databases, Tableau BI, fleet operations, digital analytics, fraud triage, and
+            linear programming.
+          </p>
+          <div className="study-grid">
+            {MORE_STUDIES.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/projects/${s.slug}`}
+                className="study-card"
+                style={{ "--c": s.color } as React.CSSProperties}
+              >
+                <span className="study-meta">{s.meta}</span>
+                <h3>{s.title}</h3>
+                <div className="study-stat">{s.stat}</div>
+                <p>{s.summary}</p>
+                <div className="study-foot">
+                  <span>{s.tools}</span>
+                  <span>Read case study &rarr;</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Experience, Education, Honors, Certifications & Languages */}
       <section id="about" className="band">
         <div className="in">
           <div className="me">
@@ -904,8 +1001,10 @@ export function HomeExperience() {
               dangerouslySetInnerHTML={{ __html: SCENES.riverInner }}
             />
             <div>
-              <h2>Experience</h2>
-              <p>I&apos;m from Kashmir, based in Tampa, and open to relocating.</p>
+              <h2>Experience &amp; Credentials</h2>
+              <p>
+                I&apos;m from Kashmir, based in Tampa, and open to relocating anywhere in the US.
+              </p>
               <ul className="job">
                 {JOBS.map(([dates, role, summary]) => (
                   <li key={role}>
@@ -917,35 +1016,34 @@ export function HomeExperience() {
                   </li>
                 ))}
               </ul>
-              <p className="lang">
-                <b>Education:</b> B.S. in Artificial Intelligence and Business Analytics (STEM),
-                University of South Florida, May 2027. Dean&apos;s List.
-              </p>
-              <p className="lang">
-                <b>Languages:</b> English, Hindi, Urdu, Kashmiri.
-              </p>
-            </div>
-          </div>
 
-          <h2 style={{ marginTop: "clamp(48px,7vw,88px)", fontSize: "clamp(28px,3.4vw,40px)" }}>
-            More projects
-          </h2>
-          <div className="more">
-            {MORE_PROJECTS.map(([title, summary, tools, href]) =>
-              href ? (
-                <Link key={title} href={href}>
-                  <b>{title}</b>
-                  <span>{summary}</span>
-                  <span>{tools}</span>
-                </Link>
-              ) : (
-                <div key={title}>
-                  <b>{title}</b>
-                  <span>{summary}</span>
-                  <span>{tools}</span>
+              <div className="cred-grid">
+                <div className="cred-box">
+                  <h3>Education &amp; Honors</h3>
+                  <p>
+                    <b>University of South Florida, Muma College of Business</b>
+                  </p>
+                  <p>B.S. in Artificial Intelligence &amp; Business Analytics (STEM), May 2027</p>
+                  <p>
+                    <b>3.97 / 4.00 GPA</b> | 6x Dean&apos;s List (5 Consecutive 4.00 Semesters) |
+                    Green &amp; Gold Directors Award
+                  </p>
                 </div>
-              )
-            )}
+                <div className="cred-box">
+                  <h3>Certifications, Campus &amp; Languages</h3>
+                  <p>
+                    <b>Certifications:</b> USF Citizen Data Science (Tableau), Global Career
+                    Accelerator (Querying Data SQL, Python &amp; Data, AI Professional Skills)
+                  </p>
+                  <p>
+                    <b>Organizations:</b> Association of Information Systems (AIS), Gamma Iota Sigma
+                  </p>
+                  <p>
+                    <b>Languages:</b> English, Hindi, Urdu, Kashmiri
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
