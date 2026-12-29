@@ -345,17 +345,23 @@ a {
   gap: 28px clamp(28px, 4vw, 56px);
 }
 
+.tri > div {
+  display: flex;
+  flex-direction: column;
+}
+
 .tri h2 {
   font-size: 30px;
 }
 
 .tri p {
   margin-top: 8px;
+  margin-bottom: 16px;
 }
 
 .tri b {
   display: block;
-  margin-top: 14px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1.5px solid var(--ink);
 }

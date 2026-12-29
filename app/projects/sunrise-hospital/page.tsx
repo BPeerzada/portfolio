@@ -222,7 +222,15 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
             <p>
               Click Run below to generate synthetic CSV tables for Doctors, Patients, Appointments,
               and Billing (~20,000 appointment rows with realistic status distributions and
-              timestamps).
+              timestamps).{" "}
+              <a
+                href="https://trinket.io/python3/b91dfff67063"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 600 }}
+              >
+                Open in Trinket
+              </a>
             </p>
           </div>
 
@@ -239,7 +247,6 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
               height="480"
               style={{ border: 0, display: "block" }}
               title="Hospital Data Generator in Python"
-              loading="lazy"
             />
           </div>
 
@@ -247,7 +254,15 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
             <h2>Live Tableau Public Dashboard</h2>
             <p>
               Explore the published Tableau dashboard below to filter synthetic hospital volume,
-              diagnoses, clinician workload, and billing collections by department.
+              diagnoses, clinician workload, and billing collections by department.{" "}
+              <a
+                href="https://public.tableau.com/views/testtabbook/SunshineHospitalDB"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 600 }}
+              >
+                Open on Tableau Public
+              </a>
             </p>
           </div>
 
@@ -283,7 +298,6 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
               height="780"
               style={{ border: 0, display: "block" }}
               title="Sunrise Hospital Performance Dashboard on Tableau Public"
-              loading="lazy"
             />
           </div>
 

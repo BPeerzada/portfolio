@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </li>
             </ul>
             <div style={{ marginTop: 18 }}>
-              <a className="btn go" href="/portfolio/resume.pdf" style={{ width: "100%" }}>
+              <a className="btn go" href="/portfolio/resume.pdf">
                 View Resume
               </a>
             </div>
