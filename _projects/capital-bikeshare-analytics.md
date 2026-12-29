@@ -1,15 +1,26 @@
 ---
-title: "Capital Bikeshare Fleet & Station Analysis (862,444 Rides)"
-description: "Python and Plotly operational analysis of 862,444 Washington, D.C. rides across 771 stations identifying commuter peaks, dockless null behavior, and rebalancing targets."
+title: "Capital Bikeshare fleet and station analysis (862,444 rides)"
+description: "Python and Plotly operational analysis of 862,444 Washington, D.C. rides across 771 stations to map commute peaks and rebalancing targets."
 date: "2026-10-28"
-tags: ["Python", "Pandas", "Plotly", "Operations"]
+tags: ["Python", "Pandas", "Plotly"]
 ---
 
-## Scope & Data Engineering
-Completed as a Global Career Accelerator (GCA) Python Milestone. Analyzed **862,444 Capital Bikeshare trips** across **771 docking stations** (March to April 2024) using Pandas and Plotly to uncover fleet utilization patterns and dock rebalancing opportunities.
+## The Problem
+Bike-share fleets run out of bikes at peak commuter hours while low-traffic docks sit idle. To prioritize dock rebalancing accurately, you first have to separate real commuter usage from skewed trip averages and missing station IDs.
 
-## Key Analytical Findings
-- **Dockless E-Bike Null Preservation:** Discovered that **15%** of rides had null station IDs tied to dockless e-bike trips rather than corrupted logs, preserving those records instead of dropping them blindly.
-- **Duration Skew:** Exposed heavy right-skew in trip length: mean ride duration was **18.28 minutes**, whereas the true median ride was **10.0 minutes**, changing how fleet turnover and pricing tiers should be modeled.
-- **Commuter Peak Concentration:** Mapped sharp weekday commuter surges peaking at **5:00 PM (93,224 rides)** and **8:00 AM (53,780 rides)**.
-- **Underutilized Dock Rebalancing:** Identified the bottom 20 stations accounting for only **102 combined rides (0.0118% of volume)** as prime candidates for dock redistribution toward high-demand commuter corridors.
+## What I Did
+Completed as a Global Career Accelerator Python project analyzing **862,444 rides** across **771 stations** (March to April 2024):
+
+- Investigated why 15% of rows had null station IDs and verified they represented dockless e-bike trips rather than corrupted logs, keeping them in total demand counts.
+- Compared mean versus median trip duration and segmented hourly volume by time of day and station utilization.
+
+## The Result
+- Exposed heavy duration skew: mean ride time was **18.28 minutes**, whereas the true median trip was **10.0 minutes**.
+- Mapped sharp weekday commuter surges at **5:00 PM (93,224 rides)** and **8:00 AM (53,780 rides)**.
+- Flagged the bottom 20 stations representing just **102 combined rides (0.0118% of total volume)** as candidates for dock redistribution.
+
+## How It Was Checked
+Verified station counts and null-ID shares before and after filtering so dockless e-bike rides were never silently dropped from system-wide totals.
+
+## Tools and Limits
+Built with Python, Pandas, and Plotly on two months of public spring trip data; winter weather and holiday seasonality would require a full-year pull.

@@ -1,19 +1,27 @@
 ---
-title: "AI Statistical Report Audit in R (R^2 0.009 to 0.6415)"
-description: "Forensic statistical audit of 15 AI-generated sales regression claims in RStudio, exposing two severe data anomalies that had collapsed model fit."
+title: "Caught 11 wrong claims in an AI-written sales report"
+description: "Solo forensic regression audit in R that exposed two severe data errors and lifted explained variance from R-squared 0.009 to 0.64."
 date: "2026-11-12"
-tags: ["R", "Statistics", "AI Governance"]
+tags: ["R", "RStudio", "Statistics"]
 ---
 
-## Context
-Completed for USF `ISM 4542` (Module 6). Generative AI tools can produce polished statistical narratives that look rigorous on the surface while missing foundational data errors. In this audit, I independently reproduced and stress-tested an AI-generated sales representative regression report in RStudio.
+## The Problem
+An AI tool produced a fluent sales regression report that looked trustworthy on the surface, yet its conclusions contradicted basic data checks. The task was to reproduce the analysis independently in R and verify every quantitative claim against the raw records.
 
-## Forensic Audit Results
-- Audited **15 distinct statistical claims** from the AI report: only **4 were valid** and **11 were invalid** once tested against the underlying data (**700** raw records cleaned to **685** working records).
-- Used Variance Inflation Factor (VIF), Breusch-Pagan heteroscedasticity tests, and Cook's distance influence diagnostics to isolate two critical data anomalies missed by the AI output:
-  1. An impossible **70-year tenure** outlier record.
-  2. A **$660K** sales figure mis-entered as **$660M** (a 1,000x unit-entry error).
+## What I Did
+Working solo in RStudio across 700 raw sales representative records (685 working records after cleaning):
 
-## Impact of Rigorous Diagnostics
-- Correcting those verified anomalies restored regression fit from **`R^2 = 0.009` (`p = 0.622`)** to **`R^2 = 0.6415` (`p < 2.2e-16`)**.
-- Residual standard error dropped from **$25,210k** down to **$75.05k**, turning an unusable model into an interpretable, statistically sound baseline.
+- Audited all **15 statistical claims** in the AI report one by one against recreated regressions.
+- Ran Variance Inflation Factor (VIF), Breusch-Pagan heteroscedasticity tests, and Cook's distance influence checks to isolate why the original model failed.
+- Found two data-entry errors the AI missed: an impossible **70-year tenure** outlier and a **$660K** sales figure entered as **$660M**.
+
+## The Result
+- Proved **11 of 15 claims were wrong** (only 4 held up against the data).
+- Fixing the two verified anomalies restored regression fit from **R-squared = 0.009** (p = 0.622) to **R-squared = 0.6415** (p < 2.2e-16).
+- Dropped residual standard error from **$25,210k** to **$75.05k**.
+
+## How It Was Checked
+Re-ran influence, collinearity, and residual diagnostics after correcting the two anomalous rows to verify no single observation dominated the slope estimates.
+
+## Tools and Limits
+Completed solo in R and RStudio for a USF statistical modeling course using a class dataset.

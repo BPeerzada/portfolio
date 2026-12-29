@@ -54,7 +54,7 @@ export function TableauEmbed({ vizUrl, staticImage, height = 800 }: TableauEmbed
     }, []);
 
     return (
-        <div className="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white">
+        <div className="overflow-hidden bg-white">
             <div
                 ref={containerRef}
                 className="tableauPlaceholder"

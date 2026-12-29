@@ -1,186 +1,143 @@
-import { Header } from "@/components/Header";
 import Image from "next/image";
-import {
-    MonthlyAppointmentsChart,
-    NoShowRateChart,
-    BillingPerformanceChart,
-    DoctorWorkloadChart,
-    DiagnosisDistributionChart,
-    DepartmentPerformanceChart,
-} from "@/components/SunriseDashboard";
-import { ArrowLeft, Database, Code, BarChart3, Lightbulb, FileCode } from "lucide-react";
 import Link from "next/link";
+import { getAdjacentCaseStudies } from "@/lib/case-studies";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata = {
-    title: "Sunrise Hospital Analytics | Interactive Playground",
-    description: "End-to-end data analytics project: ERD design, PostgreSQL, Python data generation, and Tableau dashboard.",
+  title: "Hospital Database and Dashboard | Burhan U Din Peerzada",
+  description:
+    "Seven-table PostgreSQL database with synthetic hospital data generated in Python and an interactive Tableau dashboard.",
 };
 
 export default function SunriseHospitalPage() {
-    return (
-        <main className="min-h-screen bg-white dark:bg-black">
-            <Header />
+  const { prev, next } = getAdjacentCaseStudies("sunrise-hospital");
 
-            {/* Hero */}
-            <div className="border-b border-neutral-200 dark:border-neutral-800 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-neutral-900 dark:to-neutral-900">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors mb-8 group"
-                    >
-                        <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                        Back to Portfolio
-                    </Link>
+  return (
+    <main>
+      <section className="cs-hero">
+        <div className="in">
+          <Link href="/#about" className="cs-back">
+            Back to more projects
+          </Link>
 
-                    <div className="flex flex-wrap gap-2 mb-4">
-                        {["SQL", "PostgreSQL", "Python", "Tableau", "Data Modeling"].map((tag) => (
-                            <span
-                                key={tag}
-                                className="text-xs font-medium uppercase tracking-wider bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2 py-1 rounded"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
+          <article
+            className="cs-card"
+            style={{ "--c": "#3d6470" } as React.CSSProperties}
+          >
+            <header className="cs-header">
+              <span className="cs-tab">Case Study</span>
+              <span className="cs-label">Hospital database and dashboard</span>
+            </header>
 
-                    <h1 className="text-4xl sm:text-5xl font-bold text-neutral-900 dark:text-white mb-6 leading-tight">
-                        Sunrise General Hospital
-                        <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
-                            End-to-End Analytics
-                        </span>
-                    </h1>
-
-                    <p className="text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl">
-                        A complete data analytics workflow from conceptual modeling to interactive dashboards.
-                        Design an ERD, build a PostgreSQL database, generate synthetic data, and visualize
-                        insights for strategic decision-making.
-                    </p>
-                </div>
+            <div className="cs-hero-grid">
+              <div className="cs-hero-fig">
+                <b className="t">End-to-end relational build (synthetic data)</b>
+                <ol className="steps">
+                  <li>
+                    <b>Model</b>
+                    <span>Seven normalized PostgreSQL tables with strict business constraints.</span>
+                  </li>
+                  <li>
+                    <b>Generate</b>
+                    <span>Python script simulating roughly 20,000 hospital appointments.</span>
+                  </li>
+                  <li>
+                    <b>Visualize</b>
+                    <span>Published interactive Tableau dashboard across departments.</span>
+                  </li>
+                </ol>
+                <p className="n">USF database and analytics class project. Fictional hospital with synthetic records.</p>
+              </div>
+              <div className="cs-hero-copy">
+                <small style={{ fontSize: 15, color: "#3f524c", display: "block" }}>
+                  USF class project (synthetic data)
+                </small>
+                <h1>Sunrise General Hospital Analytics</h1>
+                <p>
+                  Built a seven-table PostgreSQL schema from scratch, wrote a Python generator for
+                  roughly 20,000 realistic synthetic appointments, and connected the output to a
+                  live Tableau dashboard.
+                </p>
+                <p
+                  style={{
+                    marginTop: 18,
+                    paddingTop: 12,
+                    borderTop: "1px solid #14231f33",
+                    fontWeight: 600,
+                  }}
+                >
+                  PostgreSQL, Python, Tableau, ERD modeling
+                </p>
+              </div>
             </div>
+          </article>
+        </div>
+      </section>
 
-            {/* Navigation Tabs */}
-            <div className="sticky top-16 z-40 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <nav className="flex gap-6 text-sm font-medium overflow-x-auto py-4">
-                        <a href="#narrative" className="flex items-center gap-2 text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 whitespace-nowrap">
-                            <Lightbulb className="w-4 h-4" /> Narrative
-                        </a>
-                        <a href="#erd" className="flex items-center gap-2 text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 whitespace-nowrap">
-                            <Database className="w-4 h-4" /> ERD
-                        </a>
-                        <a href="#sql" className="flex items-center gap-2 text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 whitespace-nowrap">
-                            <Code className="w-4 h-4" /> SQL Lab
-                        </a>
-                        <a href="#python" className="flex items-center gap-2 text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 whitespace-nowrap">
-                            <FileCode className="w-4 h-4" /> Python
-                        </a>
-                        <a href="#dashboard" className="flex items-center gap-2 text-neutral-600 hover:text-blue-600 dark:text-neutral-400 dark:hover:text-blue-400 whitespace-nowrap">
-                            <BarChart3 className="w-4 h-4" /> Dashboard
-                        </a>
-                    </nav>
-                </div>
-            </div>
+      <section className="cs-body-band">
+        <div className="in">
+          <div className="cs-prose">
+            <h2>The Problem</h2>
+            <p>
+              A multi-specialty hospital needs one clean data model to monitor appointment volume,
+              no-show rates, clinician workload, diagnoses, and billing collections across
+              departments (Cardiology, Radiology, Orthopedics, Neurology, Oncology, and Emergency
+              Care).
+            </p>
 
-            {/* Content */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
-                {/* Section 1: Business Narrative */}
-                <section id="narrative">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                        <Lightbulb className="w-8 h-8 text-blue-500" />
-                        Business Narrative
-                    </h2>
-                    <div className="prose prose-lg prose-neutral dark:prose-invert max-w-none">
-                        <p>
-                            Sunrise General Hospital is a growing multi-specialty healthcare provider serving thousands
-                            of patients annually across departments: <strong>Cardiology, Radiology, Orthopedics,
-                                Neurology, Oncology, and Emergency Care</strong>.
-                        </p>
-                        <p>
-                            As patient volume increases, leadership identified the need for a unified analytics system
-                            to monitor operational efficiency, patient flow, clinical workload, and billing performance.
-                        </p>
-                        <h3>Key Questions Addressed</h3>
-                        <ul>
-                            <li>What is the monthly appointment volume vs. long-term average?</li>
-                            <li>Are no-show rates affecting clinical throughput?</li>
-                            <li>Which doctors carry the highest workloads?</li>
-                            <li>What diagnoses appear most frequently?</li>
-                            <li>How efficient are departments in terms of revenue and collection rates?</li>
-                        </ul>
-                    </div>
-                </section>
+            <h2>What I Did: Schema and Data Rules</h2>
+            <p>
+              I designed a seven-table Entity-Relationship Diagram covering Department, Doctor,
+              Patient, Appointment, Diagnosis, Appointment_Diagnosis, and Billing, then enforced
+              business logic directly in PostgreSQL check constraints:
+            </p>
+            <ul>
+              <li>Each doctor belongs to one department.</li>
+              <li>Patients may optionally carry an insurance plan.</li>
+              <li>Only completed appointments can store visit durations and billing rows.</li>
+              <li>Diagnoses map to appointments many-to-many through an associative table.</li>
+            </ul>
+          </div>
 
-                {/* Section 2: ERD */}
-                <section id="erd">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                        <Database className="w-8 h-8 text-green-500" />
-                        Entity-Relationship Diagram
-                    </h2>
-                    <div className="bg-white dark:bg-neutral-900 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-                        <Image
-                            src="/portfolio/sunrise-erd.png"
-                            alt="Sunrise Hospital ERD showing 7 tables: Department, Doctor, Patient, Appointment, Diagnosis, Appointment_Diagnosis, and Billing"
-                            width={1200}
-                            height={800}
-                            className="w-full h-auto rounded-lg"
-                        />
-                    </div>
-                    <div className="mt-6 prose prose-neutral dark:prose-invert max-w-none">
-                        <h3>Key Modeling Decisions</h3>
-                        <ul>
-                            <li>Each <strong>Doctor</strong> belongs to exactly one <strong>Department</strong>.</li>
-                            <li><strong>Patients</strong> may optionally have an insurance plan.</li>
-                            <li>Only <strong>Completed</strong> appointments have visit durations and billing records.</li>
-                            <li><strong>Diagnoses ↔ Appointments</strong> is a many-to-many relationship via associative entity.</li>
-                        </ul>
-                    </div>
-                </section>
+          <div
+            style={{
+              marginTop: 28,
+              background: "#fbf4e6",
+              padding: 16,
+              boxShadow: "6px 7px 0 #0b171322",
+            }}
+          >
+            <Image
+              src="/portfolio/sunrise-erd.png"
+              alt="Sunrise Hospital ERD showing 7 tables: Department, Doctor, Patient, Appointment, Diagnosis, Appointment_Diagnosis, and Billing"
+              width={1200}
+              height={800}
+              className="w-full h-auto"
+            />
+          </div>
 
-                {/* Section 3: SQL Lab */}
-                <section id="sql">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                        <Code className="w-8 h-8 text-purple-500" />
-                        SQL Implementation Lab
-                    </h2>
+          <div className="cs-prose" style={{ marginTop: 48 }}>
+            <h2>PostgreSQL Implementation</h2>
+          </div>
 
-                    <div className="space-y-6">
-                        <SQLBlock
-                            title="1. Create Department Table"
-                            code={`CREATE TABLE Department (
+          <div style={{ display: "grid", gap: 20, marginTop: 18, maxWidth: "82ch" }}>
+            <SQLBlock
+              title="1. Department and Doctor Tables"
+              code={`CREATE TABLE Department (
   Dept_ID SERIAL PRIMARY KEY,
   dept_name VARCHAR(100) NOT NULL UNIQUE
-);`}
-                        />
+);
 
-                        <SQLBlock
-                            title="2. Create Doctor Table"
-                            code={`CREATE TABLE Doctor (
+CREATE TABLE Doctor (
   Doctor_ID SERIAL PRIMARY KEY,
   d_fname VARCHAR(50) NOT NULL,
   d_lname VARCHAR(50) NOT NULL,
-  Dept_ID INT NOT NULL,
-  FOREIGN KEY (Dept_ID) REFERENCES Department(Dept_ID)
+  Dept_ID INT NOT NULL REFERENCES Department(Dept_ID)
 );`}
-                        />
-
-                        <SQLBlock
-                            title="3. Create Patient Table"
-                            code={`CREATE TABLE Patient (
-  Patient_ID SERIAL PRIMARY KEY,
-  P_fname VARCHAR(50) NOT NULL,
-  P_lname VARCHAR(50) NOT NULL,
-  DOB DATE NOT NULL,
-  Sex CHAR(1) NOT NULL CHECK (Sex IN ('M', 'F')),
-  Phone VARCHAR(15),
-  Email VARCHAR(75),
-  Insurance_Plan VARCHAR NULL
-);`}
-                        />
-
-                        <SQLBlock
-                            title="4. Create Appointment Table"
-                            code={`CREATE TABLE Appointment (
+            />
+            <SQLBlock
+              title="2. Appointment Table with Status-Duration Constraint"
+              code={`CREATE TABLE Appointment (
   Apmt_ID SERIAL PRIMARY KEY,
   Start_Time TIMESTAMP NOT NULL,
   Status VARCHAR(20) NOT NULL
@@ -188,156 +145,133 @@ export default function SunriseHospitalPage() {
   Duration_Min INT NULL,
   Patient_ID INT NOT NULL REFERENCES Patient(Patient_ID),
   Doctor_ID INT NOT NULL REFERENCES Doctor(Doctor_ID),
-  -- Business Rule: Duration only for Completed
   CONSTRAINT appointment_duration_chk CHECK (
     (Status = 'Completed' AND Duration_Min IS NOT NULL)
     OR (Status <> 'Completed' AND Duration_Min IS NULL)
   )
 );`}
-                        />
-
-                        <SQLBlock
-                            title="5. Sanity Check: Row Counts"
-                            code={`SELECT 'Department' AS table_name, COUNT(*) FROM Department
+            />
+            <SQLBlock
+              title="3. Row-Count Sanity Check"
+              code={`SELECT 'Department' AS table_name, COUNT(*) FROM Department
 UNION ALL SELECT 'Doctor', COUNT(*) FROM Doctor
 UNION ALL SELECT 'Patient', COUNT(*) FROM Patient
 UNION ALL SELECT 'Appointment', COUNT(*) FROM Appointment
 UNION ALL SELECT 'Diagnosis', COUNT(*) FROM Diagnosis
 UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
-                        />
-                    </div>
-                </section>
+            />
+          </div>
 
-                {/* Section 4: Python Data Generation */}
-                <section id="python">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                        <FileCode className="w-8 h-8 text-yellow-500" />
-                        Python Data Generation
-                    </h2>
+          <div className="cs-prose" style={{ marginTop: 48 }}>
+            <h2>Python Synthetic Data Generator</h2>
+            <p>
+              Click Run below to generate synthetic CSV tables for doctors, patients, appointments,
+              and billing with realistic status distributions and timestamps.
+            </p>
+          </div>
 
-                    <div className="bg-neutral-100 dark:bg-neutral-800 p-4 rounded-2xl mb-4">
-                        <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-2">
-                            <strong>▶️ Try it yourself!</strong> Click &quot;Run&quot; to generate synthetic hospital data. The code creates CSV files for Doctors, Patients, Appointments, and Billing.
-                        </p>
-                    </div>
-                    <div className="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800">
-                        <iframe
-                            src="https://trinket.io/embed/python3/b91dfff67063"
-                            width="100%"
-                            height="500"
-                            frameBorder="0"
-                            style={{ background: "#1e1e1e" }}
-                            title="Hospital Data Generator - Python"
-                            loading="lazy"
-                            tabIndex={-1}
-                        />
-                    </div>
-                    <p className="text-sm text-neutral-500 mt-4">
-                        This script generates ~20,000 appointment records with realistic status distributions and timestamps.
-                    </p>
-                </section>
+          <div
+            style={{
+              marginTop: 18,
+              border: "2px solid #14231f",
+              background: "#0b1713",
+              maxWidth: 960,
+            }}
+          >
+            <iframe
+              src="https://trinket.io/embed/python3/b91dfff67063"
+              width="100%"
+              height="480"
+              style={{ border: 0, display: "block" }}
+              title="Hospital Data Generator in Python"
+              loading="lazy"
+            />
+          </div>
 
-                {/* Section 5: Dashboard */}
-                <section id="dashboard">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8 flex items-center gap-3">
-                        <BarChart3 className="w-8 h-8 text-blue-500" />
-                        Interactive Tableau Dashboard
-                    </h2>
-                    <p className="text-neutral-600 dark:text-neutral-400 mb-8">
-                        Explore the live dashboard below — filter by department, diagnosis, or status. This is the actual Tableau visualization published to Tableau Public.
-                    </p>
+          <div className="cs-prose" style={{ marginTop: 48 }}>
+            <h2>The Result: Live Tableau Dashboard</h2>
+            <p>
+              The live Tableau Public workbook lets visitors filter synthetic hospital activity by
+              department, diagnosis, and appointment status. Across the 20,000 generated
+              appointments, modeled billing totaled $1.49M with a 49.83% collection rate ($748K
+              outstanding).
+            </p>
+          </div>
 
-                    {/* Live Tableau Embed */}
-                    <div className="rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white mb-8">
-                        <iframe
-                            src="https://public.tableau.com/views/testtabbook/SunshineHospitalDB?:embed=y&:display_count=yes&:showVizHome=no"
-                            width="100%"
-                            height="800"
-                            frameBorder="0"
-                            title="Sunshine Hospital Performance Dashboard"
-                            className="bg-white"
-                            loading="lazy"
-                            tabIndex={-1}
-                        />
-                    </div>
+          <div
+            style={{
+              marginTop: 18,
+              border: "2px solid #14231f",
+              background: "#ffffff",
+            }}
+          >
+            <iframe
+              src="https://public.tableau.com/views/testtabbook/SunshineHospitalDB?:embed=y&:display_count=yes&:showVizHome=no"
+              width="100%"
+              height="780"
+              style={{ border: 0, display: "block" }}
+              title="Sunrise Hospital Performance Dashboard on Tableau Public"
+              loading="lazy"
+            />
+          </div>
 
-                    {/* Summary Stats */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                        <StatCard label="Total Appointments" value="20,000" />
-                        <StatCard label="Collection Rate" value="49.83%" />
-                        <StatCard label="Revenue" value="$1.49M" />
-                        <StatCard label="Outstanding" value="$748K" />
-                    </div>
-                </section>
+          <div className="cs-prose" style={{ marginTop: 48 }}>
+            <h2>Tools and Limits</h2>
+            <p>
+              Built with PostgreSQL, Python, and Tableau Public. All counts, revenue figures, and
+              collection rates come from synthetic data created for a university database course
+              rather than a real hospital.
+            </p>
+          </div>
+        </div>
+      </section>
 
-                {/* Section 6: Key Findings */}
-                <section id="findings" className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-neutral-900 dark:to-neutral-800 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 rounded-2xl">
-                    <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-8">
-                        💡 Key Findings & Recommendations
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <FindingCard
-                            number={1}
-                            title="Reduce No-Show Rates"
-                            description="Implement SMS reminders and rescheduling prompts. Even a 5% reduction increases usable clinical capacity."
-                        />
-                        <FindingCard
-                            number={2}
-                            title="Balance Doctor Workloads"
-                            description="Top doctors have 2x the workload. Rebalancing prevents burnout and improves care quality."
-                        />
-                        <FindingCard
-                            number={3}
-                            title="Improve Billing Collection"
-                            description="49.83% collection rate means $748K outstanding. Streamline insurance verification."
-                        />
-                        <FindingCard
-                            number={4}
-                            title="Department Strategy"
-                            description="Expand Cardiology (high efficiency). Audit Oncology's billing. Optimize Neurology resources."
-                        />
-                    </div>
-                </section>
-            </div>
-        </main>
-    );
+      <nav className="cs-pager" aria-label="More case studies">
+        <div className="in cs-pager-grid">
+          <Link href={`/projects/${prev.slug}`}>
+            <small>Previous project</small>
+            <b>{prev.label}</b>
+          </Link>
+          <Link href={`/projects/${next.slug}`}>
+            <small>Next project</small>
+            <b>{next.label}</b>
+          </Link>
+        </div>
+      </nav>
+
+      <SiteFooter />
+    </main>
+  );
 }
 
 function SQLBlock({ title, code }: { title: string; code: string }) {
-    return (
-        <div className="bg-neutral-900 rounded-2xl overflow-hidden">
-            <div className="px-4 py-3 bg-neutral-800 flex items-center justify-between">
-                <span className="text-sm font-medium text-neutral-300">{title}</span>
-                <span className="text-xs text-neutral-500">PostgreSQL</span>
-            </div>
-            <pre className="p-4 text-sm text-green-400 overflow-x-auto">
-                <code>{code}</code>
-            </pre>
-        </div>
-    );
-}
-
-function FindingCard({ number, title, description }: { number: number; title: string; description: string }) {
-    return (
-        <div className="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold shrink-0">
-                    {number}
-                </div>
-                <div>
-                    <h3 className="font-semibold text-neutral-900 dark:text-white mb-2">{title}</h3>
-                    <p className="text-sm text-neutral-600 dark:text-neutral-400">{description}</p>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function StatCard({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 text-center">
-            <p className="text-2xl font-bold text-neutral-900 dark:text-white">{value}</p>
-            <p className="text-sm text-neutral-500">{label}</p>
-        </div>
-    );
+  return (
+    <div style={{ background: "#0b1713", color: "#ffffff", borderRadius: 4, overflow: "hidden" }}>
+      <div
+        style={{
+          padding: "10px 16px",
+          background: "#25424f",
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: 15,
+          fontWeight: 600,
+        }}
+      >
+        <span>{title}</span>
+        <span>PostgreSQL</span>
+      </div>
+      <pre
+        style={{
+          margin: 0,
+          padding: 16,
+          overflowX: "auto",
+          fontSize: 15,
+          lineHeight: 1.5,
+          fontFamily: 'var(--font-courier), "Courier Prime", monospace',
+        }}
+      >
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
 }

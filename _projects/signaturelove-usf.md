@@ -1,22 +1,26 @@
 ---
-title: "SignatureLove USF: Internal Operations Pilot Platform"
-description: "Full-stack Next.js and PostgreSQL pilot platform built during Chartwells Co-Op to modernize shift recognition, anonymous upward feedback, and issue reporting."
+title: "An internal app for recognition, feedback and HR issues"
+description: "Working full-stack prototype designed and built during my Compass Group Co-Op to modernize shift recognition, anonymous upward feedback, and role-based issue tracking."
 date: "2026-12-18"
-tags: ["TypeScript", "Next.js", "PostgreSQL", "Operations"]
+tags: ["Next.js", "TypeScript", "PostgreSQL"]
 ---
 
-## Overview & Context
-Built during my Student Success Co-Op with Chartwells Higher Education (Compass Group USA) at USF Dining Services. Large hourly teams need fair recognition, safe ways to give feedback, and clear handoffs between shifts. SignatureLove USF is a working full-stack prototype and leadership pilot proposal designed to unify those workflows under clear operational and privacy guardrails.
+## The Problem
+Large hourly teams need fair recognition, safe ways to give upward feedback, and clear handoffs between shifts. Paper forms and scattered messages make it hard to track recognition consistently or let staff speak honestly without fear of being identified.
 
-*Project status: Working internal prototype and pilot proposal presented to campus leadership (not deployed in live production).*
+## What I Did
+I gathered input from HR, employees, and students, wrote the product and privacy rules, and built a working prototype using AI-assisted coding workflows paired with manual schema, logic, and security review:
 
-## Technical Architecture
-- **Stack:** TypeScript 5.8, React 19, Next.js 15 (App Router), PostgreSQL 17, Drizzle ORM, Zod validation, and Docker.
-- **Scale & Verification:** 50 relational database tables, 53 REST API routes, 44 App Router pages, and 34 automated QA checks built using structured AI-assisted engineering workflows (Claude, ChatGPT, Gemini) with manual schema, logic, and security review.
-- **Data:** Demo uses sample data only. Company figures and internal processes are not shown.
+- Built a full-stack application in TypeScript, React, Next.js, PostgreSQL, Drizzle ORM, and Zod validation (50 database tables, 53 REST API routes, and 44 pages).
+- Separated non-spendable tier standing from spendable reward wallet points so redeeming rewards never lowers long-term recognition progress.
+- Locked anonymous upward feedback behind a 5-response minimum threshold so no one can guess who submitted an individual score.
+- Implemented role-based access so each role sees only what it needs, with changes to sensitive records logged in an audit trail.
 
-## Core Operational Guardrails
-1. **Separated Recognition Economy:** Splits non-spendable tier progression points from spendable wallet points so long-term standing is never penalized when associates redeem rewards.
-2. **Privacy-Protected Upward Feedback:** Locks anonymous manager and unit ratings until at least 5 responses accumulate, protecting individual associates from re-identification.
-3. **Role-Based Access:** Each role sees only what it needs, and changes to sensitive records are logged.
-4. **Leadership Rollout Package:** Delivered alongside a 13-slide interactive HTML executive briefing and a 2-minute narrated walkthrough demo.
+## The Result
+Delivered a working prototype, a 13-slide interactive briefing, and a 2-minute narrated walkthrough demo as a pilot proposal for leadership.
+
+## How It Was Checked
+Verified core business rules, privacy locks, and role boundaries with 34 automated QA checks using sample data only.
+
+## Tools and Limits
+Built with Next.js, TypeScript, PostgreSQL, Drizzle ORM, Zod, Docker, and automated QA checks. This is a working internal prototype and pilot proposal built with AI coding tools; it is not deployed in production, and all demos use sample data with company figures kept private.

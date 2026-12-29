@@ -1,18 +1,26 @@
 ---
-title: "Garment Production Early-Warning ML & Fairness Audit"
-description: "Leak-free expanding-window ML (3-person USF team) across 1,197 team-days lifting missed-target recall by +41.2 percentage points (65 false alarms vs. 11 baseline) while auditing department-level fairness disparities."
+title: "Caught more than twice as many missed production targets"
+description: "Leak-free expanding-window ML (USF team of three) on 1,197 factory team-days, lifting recall from 31% to 72% alongside a fairness and privacy review."
 date: "2026-12-08"
-tags: ["Python", "Scikit-Learn", "Responsible AI"]
+tags: ["Python", "Scikit-learn"]
 ---
 
-## Operational Problem
-Completed as the USF `ISM 4541` Final Project (**3-person team**). Manufacturing supervisors need early warning before a production team misses its daily output target (`26.9%` historical miss rate across **1,197 team-days**), but random train/test splits leak future operational shifts and overstate live performance.
+## The Problem
+Factory supervisors need early warning before a production team misses its daily output target (26.9% miss rate across 1,197 team-days in public garment manufacturing data). Standard random train/test splits leak future shifts into training and overstate real performance.
 
-## Leak-Free Modeling & Statistical Validation
-- Built a chronological expanding-window pipeline (**943** training team-days, **254** held-out future test team-days) comparing Logistic Regression, Random Forest, and K-Nearest Neighbors in Python (`Scikit-learn`).
-- Tuned Random Forest lifted test recall by **+41.2 percentage points** over Logistic Regression (from **30.9%** to **72.1%**, **F1 0.5385**), catching **49 of 68** missed-target days while trading off higher alert volume (**65** false alarms vs. **11** for Logistic Regression).
-- Quantified performance uncertainty with **5,000 paired date-bootstrap resamples** (95% CI: **-0.0288 to +0.2776**), keeping uncertainty explicit rather than overstating point estimates.
+## What I Did
+Working in a three-person USF team:
 
-## Fairness, Privacy & Pilot Design
-- Owned the responsible AI audit, uncovering a sharp operational disparity: Finishing teams reached **84.9% recall** compared to **26.7% recall** in Sewing, showing why department-level calibration is required before floor rollout.
-- Scoped a **4-week shadow-mode pilot** with mandatory supervisor overrides and audit logging so frontline leads validate alerts before tying any operational action to model scores.
+- Built a chronological expanding-window split (943 training team-days, 254 later test team-days) comparing Logistic Regression, Random Forest, and K-Nearest Neighbors in Python (`Scikit-learn`).
+- Led the fairness, privacy, and operational pilot review, breaking down recall by department and scoping supervisor guardrails.
+
+## The Result
+- Tuned Random Forest caught **49 of 68** missed production targets on the test window, up from **21 of 68** for the Logistic Regression baseline.
+- Raised recall from **31%** to **72%** (F1 0.5385).
+- Tradeoff made explicit: the model also raised **65 false alarms against 11** for the baseline.
+
+## How It Was Checked
+Tested statistical stability with 5,000 paired date-bootstrap resamples (95% CI: -0.0288 to +0.2776) and audited recall across departments, exposing a large gap between Finishing (84.9% recall) and Sewing (26.7% recall). Based on that gap, I recommended a four-week shadow trial with supervisor overrides before anyone relies on alerts.
+
+## Tools and Limits
+Built with Python and Scikit-learn (Logistic Regression, Random Forest, and KNN). This was a university class project on public factory data; the model never warned real supervisors.

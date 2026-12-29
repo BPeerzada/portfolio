@@ -1,36 +1,42 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Familjen_Grotesk, Courier_Prime } from "next/font/google";
+import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
+const familjen = Familjen_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-familjen",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
+const courier = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-courier",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-    title: "Burhan U Din Peerzada | AI & Business Analytics Portfolio",
-    description: "Applied AI, Business Analytics, SQL, and Operations portfolio of Burhan U Din Peerzada (USF Muma, May 2027).",
+  title: "Burhan U Din Peerzada",
+  description:
+    "Data and business analyst working in SQL, Python, R, and Tableau. B.S. in AI and Business Analytics at USF, May 2027.",
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: Readonly<{
-    children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-    return (
-        <html lang="en">
-            <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-            >
-                <Header />
-                {children}
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en" className={`${familjen.variable} ${courier.variable}`}>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <SiteNav />
+        <div id="main-content">{children}</div>
+      </body>
+    </html>
+  );
 }

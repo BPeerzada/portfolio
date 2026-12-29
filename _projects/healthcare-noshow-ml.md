@@ -1,18 +1,27 @@
 ---
-title: "Healthcare Appointment No-Show Modeling (0.8099 ROC AUC)"
-description: "Cost-sensitive machine learning benchmark (4-person USF team) across 9 models on a 22-clinic dataset under 7:1 asymmetric costs, prioritizing 300 daily outreach calls with verified fairness stability."
+title: "Cut the modeled cost of missed appointments by 54%"
+description: "Cost-sensitive machine learning benchmark (USF team of four) across nine models on a 22-clinic dataset, catching 60% of no-shows within 300 daily calls."
 date: "2026-12-10"
-tags: ["Python", "Scikit-Learn", "XGBoost", "Machine Learning"]
+tags: ["Python", "Scikit-learn", "XGBoost"]
 ---
 
-## Problem & Framing
-Completed as a University of South Florida (USF) machine learning final project (**4-person team**) using a 22-clinic appointment dataset. Missed appointments create asymmetric operational costs: an outreach confirmation call costs roughly **$15**, while an unfilled no-show costs roughly **$105** (a **7:1** cost ratio). Optimizing raw classification accuracy underperforms because it ignores this cost ratio and daily call-center capacity constraints.
+## The Problem
+Missed clinic appointments carry lopsided costs: an outreach confirmation call is inexpensive compared to an empty clinical slot (a 7:1 cost ratio in the case, $15 against $105). Staff can also only make 300 reminder calls per day. A model tuned for raw accuracy ignores both the cost asymmetry and the daily call ceiling.
 
-## Data Hygiene & Modeling
-- Resolved **5 upstream data quality defects** and removed **28 duplicate training rows** (**3,030 to 3,002** training records) to prevent leakage and clean the modeling pipeline.
-- Benchmarked **9 classification models** in Python (`Scikit-learn` and `XGBoost`), selecting the top model at **0.8099 held-out test ROC AUC**.
-- Calibrated decision thresholds to match both the 7:1 cost asymmetry and a fixed operational ceiling of **300 daily outreach calls**.
+## What I Did
+Working in a four-person USF team on a 22-clinic appointment dataset:
 
-## Fairness & Governance Validation
-- Ran a protected-attribute ablation check comparing prioritized call lists with and without demographic features.
-- Verified **~99% overlap** in the daily 300-call outreach list, demonstrating that scheduling history, lead time, and clinic workflow signals drive risk predictions without relying on sensitive attributes.
+- Fixed five upstream data defects and removed 28 duplicate training rows (3,030 to 3,002 training records) so duplicates could not distort evaluation.
+- Benchmarked nine classification models in Python (`Scikit-learn` and `XGBoost`).
+- Ranked patients by predicted no-show risk and calibrated outreach selection to fit inside the 300-call daily limit under the 7:1 cost ratio.
+
+## The Result
+- Lowered modeled cost per 1,000 appointments from **$28,381** (no reminder calls) to **$12,995** (**54% lower**).
+- Caught **60%** of no-shows inside the 300-call daily cap.
+- Reached **0.81 test ROC AUC** (exact notebook value: 0.8099), the best of nine models tested.
+
+## How It Was Checked
+Ran a protected-attribute ablation check by removing age and insurance variables to limit sensitive data reliance. The prioritized daily outreach list stayed roughly 99% identical, confirming that scheduling history, lead time, and clinic workflow features drove the predictions.
+
+## Tools and Limits
+Built with Python, Scikit-learn, and XGBoost. All savings are modeled estimates from a university class case study on historical clinic records rather than a live hospital rollout.
