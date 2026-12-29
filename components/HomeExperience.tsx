@@ -485,10 +485,23 @@ export function HomeExperience() {
               <li>Available June 2027</li>
             </ul>
             <div className="acts">
-              <a className="btn go" href="/portfolio/resume.pdf">
+              <a
+                className="btn go"
+                href="/portfolio/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Resume
               </a>
-              <a className="btn" href="#work">
+              <a
+                className="btn"
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  window.history.replaceState(null, "", "#work");
+                }}
+              >
                 See the work
               </a>
               <Link className="btn" href="/about">

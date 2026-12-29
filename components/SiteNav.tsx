@@ -1,16 +1,54 @@
-import Link from "next/link";
+"use client";
+
+import { usePathname } from "next/navigation";
+import React from "react";
 
 export function SiteNav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/" || pathname === "";
+
+  function handleSectionClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    if (!isHome) return; // Allow normal navigation to /portfolio/#id from subpages
+    e.preventDefault();
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior });
+      window.history.replaceState(null, "", "#top");
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior, block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  }
+
+  const hrefFor = (id: string) => (isHome ? `#${id}` : `/portfolio/#${id}`);
+
   return (
     <nav className="site-nav" aria-label="Main">
-      <Link href="/#top" className="brand">
+      <a
+        href={hrefFor("top")}
+        className="brand"
+        onClick={(e) => handleSectionClick(e, "top")}
+      >
         <span className="brand-full">Burhan Peerzada</span>
         <span className="brand-short">Burhan</span>
-      </Link>
-      <Link href="/#work">Work</Link>
-      <Link href="/#inspect">Try it</Link>
-      <Link href="/#about">Experience</Link>
-      <a href="/portfolio/resume.pdf">Resume</a>
+      </a>
+      <a href={hrefFor("work")} onClick={(e) => handleSectionClick(e, "work")}>
+        Work
+      </a>
+      <a href={hrefFor("inspect")} onClick={(e) => handleSectionClick(e, "inspect")}>
+        Try it
+      </a>
+      <a href={hrefFor("about")} onClick={(e) => handleSectionClick(e, "about")}>
+        Experience
+      </a>
+      <a href="/portfolio/resume.pdf" target="_blank" rel="noopener noreferrer">
+        Resume
+      </a>
     </nav>
   );
 }
