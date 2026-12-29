@@ -9,7 +9,7 @@ const featuredProjects = [
         badge: "Chartwells Co-Op Pilot",
         title: "SignatureLove USF: Internal Operations Platform",
         description:
-            "Working Next.js 15 and PostgreSQL 17 pilot platform (50 tables, 53 REST APIs, 44 pages, 34 QA checks) built across 5 campus dining units with anonymous upward feedback locks and role-gated HR escalations.",
+            "Working Next.js 15 and PostgreSQL 17 pilot platform (50 tables, 53 REST APIs, 44 pages, 34 QA checks) for employee recognition, anonymous leader feedback and role-based access.",
         tags: ["TypeScript", "Next.js 15", "PostgreSQL", "Drizzle ORM"],
         cta: "Read Pilot Architecture",
         gradient: "from-blue-600 to-cyan-500",
