@@ -176,6 +176,26 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
         </>
       );
 
+    case "operations-lp-forecasting":
+      return (
+        <>
+          <b className="t">Forecast error (RMSE) before and after seasonal modeling in R</b>
+          <div className="bar">
+            <span>
+              Baseline model <b>5,343 RMSE</b>
+            </span>
+            <i style={{ width: "100%" }} />
+          </div>
+          <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
+            <span>
+              Multiplicative seasonal model <b>1,307 RMSE (-75.5%)</b>
+            </span>
+            <i style={{ width: "24.5%" }} />
+          </div>
+          <p className="n">Paired with Excel Solver LPs cutting modeled daily staffing wages 13.4% ($813/day).</p>
+        </>
+      );
+
     default:
       return (
         <>

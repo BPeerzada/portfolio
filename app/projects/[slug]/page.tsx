@@ -77,11 +77,35 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="cs-body-band">
-        <div className="in">
+        <div className="in cs-layout">
           <div
             className="cs-prose"
             dangerouslySetInnerHTML={{ __html: project.content }}
           />
+          <aside
+            className="cs-sidebar"
+            style={{ "--c": meta.color } as React.CSSProperties}
+            aria-label="Project summary facts"
+          >
+            <h2>At a glance</h2>
+            <ul className="cs-kv">
+              {meta.facts.map(([label, val]) => (
+                <li key={label}>
+                  <b>{label}</b>
+                  <span>{val}</span>
+                </li>
+              ))}
+              <li>
+                <b>Tools Used</b>
+                <span>{meta.tools}</span>
+              </li>
+            </ul>
+            <div style={{ marginTop: 18 }}>
+              <a className="btn go" href="/portfolio/resume.pdf" style={{ width: "100%" }}>
+                View Resume
+              </a>
+            </div>
+          </aside>
         </div>
       </section>
 
