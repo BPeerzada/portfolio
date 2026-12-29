@@ -29,7 +29,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${familjen.variable} ${courier.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${familjen.variable} ${courier.variable}`}
+    >
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content
