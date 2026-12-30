@@ -139,13 +139,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     tab: "Case Study",
     label: "Staffing plan and seasonal forecast",
     color: "#3d6470",
-    context: "USF operations and forecasting classes, 2026.",
+    context: "USF statistical programming class, 2026.",
     tools: "Excel Solver (LP/IP), R, seasonal decomposition",
     facts: [
-      ["Staffing", "13.4% lower modeled wages"],
+      ["Staffing", "13.4% lower wages with part-timers added"],
       ["Production", "$1.11M lowest modeled cost"],
       ["Product mix", "$136,880 modeled profit"],
-      ["Forecast", "Error down 75.5%"],
+      ["Forecast", "Error down 76%"],
     ],
   },
 ];

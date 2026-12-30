@@ -182,17 +182,17 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
           <b className="t">Forecast error (RMSE) before and after adding the season</b>
           <div className="bar">
             <span>
-              Simple trend <b>5,343 RMSE</b>
+              Simple trend <b>5,434 RMSE</b>
             </span>
             <i style={{ width: "100%" }} />
           </div>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              With the seasonal pattern <b>1,307 RMSE</b>
+              With the seasonal pattern <b>1,308 RMSE</b>
             </span>
-            <i style={{ width: "24.5%" }} />
+            <i style={{ width: "24.1%" }} />
           </div>
-          <p className="n">The three Excel Solver plans are below.</p>
+          <p className="n">Quarterly visitors from Australia. The four Excel Solver plans are below.</p>
         </>
       );
 

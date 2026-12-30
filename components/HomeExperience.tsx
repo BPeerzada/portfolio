@@ -77,10 +77,10 @@ const MORE_STUDIES = [
   {
     slug: "operations-lp-forecasting",
     color: "#3d6470",
-    meta: "USF operations and forecasting classes",
+    meta: "USF statistical programming class",
     title: "Staffing Plan & Seasonal Forecast",
     stat: "A shift plan with 13.4% lower modeled wages",
-    summary: "I used Excel Solver to plan 24/7 shifts, six weeks of production and a product mix. In R, I added the seasonal pattern to a demand forecast, and the error dropped by 75.5%.",
+    summary: "I used Excel Solver to staff a 24-hour restaurant, and adding part-timers saved $813 a day. In R, I added the seasonal pattern to a visitor forecast, and the error dropped by 76%.",
     tools: "Excel Solver, R",
   },
 ];
