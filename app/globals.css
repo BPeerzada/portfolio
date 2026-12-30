@@ -1239,7 +1239,57 @@ button.row:hover {
   margin-top: 4px;
 }
 
+.badge-heading {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.badge-card {
+  margin: 0;
+  background: var(--cream);
+  padding: 18px 14px;
+  box-shadow: 5px 6px 0 #0b171322;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.badge-card img {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  display: block;
+}
+
+.badge-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badge-card figcaption b {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.badge-card figcaption span {
+  font-size: 14px;
+  color: #3f524c;
+}
+
 @media (max-width: 1024px) {
+  .badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .study-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

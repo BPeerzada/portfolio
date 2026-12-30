@@ -83,6 +83,15 @@ const MORE_STUDIES = [
     summary: "I used Excel Solver to staff a 24-hour restaurant, and adding part-timers saved $813 a day. In R, I added the seasonal pattern to a visitor forecast, and the error dropped by 76%.",
     tools: "Excel Solver, R",
   },
+  {
+    slug: "cpg-pricing-pnl-model",
+    color: "#1f4833",
+    meta: "USF Excel data modeling solo project",
+    title: "CPG Pricing & P&L Expansion Model",
+    stat: "$10.94M modeled quarterly P&L and 4.45-month R&D breakeven",
+    summary: "I built a multi-region P&L, Solver price-elasticity model across 10 SKUs, regional market-share expansion breakeven, and sales-rep productivity rebalancing in Excel.",
+    tools: "Excel Solver, Data Tables, P&L",
+  },
 ];
 
 const JOBS: [string, string, string][] = [

@@ -148,6 +148,20 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       ["Forecast", "Error down 76%"],
     ],
   },
+  {
+    slug: "cpg-pricing-pnl-model",
+    tab: "Case Study",
+    label: "CPG pricing and P&L model",
+    color: "#1f4833",
+    context: "USF data modeling solo project (ISM 4547), Fall 2025.",
+    tools: "Microsoft Excel, Solver, Data Tables, P&L & Breakeven Modeling",
+    facts: [
+      ["Quarterly revenue", "$10.94M across 10 SKUs and 4 regions"],
+      ["Price optimization", "Solver +/-15% elasticity across all 10 SKUs"],
+      ["R&D breakeven", "4.45 months (403,693 units) on $1.6M spend"],
+      ["My part", "Solo project"],
+    ],
+  },
 ];
 
 export function getCaseStudyMeta(slug: string): CaseStudyMeta {
