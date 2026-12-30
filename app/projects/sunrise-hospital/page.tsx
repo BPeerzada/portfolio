@@ -17,7 +17,7 @@ export default function SunriseHospitalPage() {
       <section className="cs-hero">
         <div className="in">
           <Link href="/#more-work" className="cs-back">
-            Back to case studies
+            Back to more projects
           </Link>
 
           <article

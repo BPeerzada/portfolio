@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProjectData } from "@/lib/projects";
 import { getAdjacentCaseStudies, getCaseStudyMeta } from "@/lib/case-studies";
+import { MAIN_STUDIES } from "@/lib/studies";
 import { CaseStudyFigure } from "@/components/CaseStudyFigure";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -31,14 +32,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   }
 
   const meta = getCaseStudyMeta(slug);
+  const isMain = MAIN_STUDIES.some((s) => s.href === `/projects/${slug}`);
   const { prev, next } = getAdjacentCaseStudies(slug);
 
   return (
     <main>
       <section className="cs-hero">
         <div className="in">
-          <Link href="/#work" className="cs-back">
-            Back to selected work
+          <Link href={isMain ? "/#work" : "/all-projects"} className="cs-back">
+            {isMain ? "Back to selected work" : "Back to all projects"}
           </Link>
 
           <article

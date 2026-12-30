@@ -159,15 +159,14 @@ export default function AboutPage() {
             </div>
             <div>
               <h2>Dashboards and operations</h2>
-              <p>Dashboards, plus the systems I used at work in housing and dining.</p>
-              <b>Tableau (USF Citizen Data Science certificate), Power BI (basic), StarRez, KeyTrak, Qualtrics, CaterTrax</b>
+              <p>Dashboards, plus the survey tool I used at work.</p>
+              <b>Tableau (USF Citizen Data Science certificate), Power BI (basic), Qualtrics</b>
             </div>
             <div>
               <h2>Software and AI</h2>
               <p>I build prototypes with AI coding tools and check what they produce.</p>
               <b>
-                TypeScript, React 19, Next.js 15, Drizzle ORM, REST APIs, Zod, Docker, Git,
-                AI tools (Claude, ChatGPT, Gemini)
+                TypeScript, PostgreSQL, REST APIs, Git, AI tools (Claude, ChatGPT, Gemini)
               </b>
             </div>
           </div>

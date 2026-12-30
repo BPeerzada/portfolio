@@ -5,6 +5,8 @@ import Link from "next/link";
 import { HOME, RIDGE, SCENES, TAMPA, buildShoreMarkup } from "@/lib/artwork";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CredentialBadges } from "@/components/CredentialBadges";
+import { StudyGrid } from "@/components/StudyGrid";
+import { HOME_STUDIES } from "@/lib/studies";
 
 // Keep this object outside the component. If it is created during render, React replaces the
 // artwork on every state change (any demo click), the scroll engine is left holding deleted
@@ -29,77 +31,16 @@ const AUDIT_ROWS: [string, string, string, boolean][] = [
   ["Rep 415", "14", "$731K", false],
 ];
 
-const MORE_STUDIES = [
-  {
-    slug: "sunrise-hospital",
-    color: "#3d6470",
-    meta: "USF database project (made-up data)",
-    title: "Sunrise General Hospital Analytics",
-    stat: "7 tables, about 20,000 made-up appointments, one dashboard",
-    summary: "I designed a PostgreSQL database for a fictional hospital, filled it using a Python script from class, and built a Tableau dashboard covering 6 departments.",
-    tools: "PostgreSQL, Python, Tableau",
-  },
-  {
-    slug: "intel-sustainability-sql",
-    color: "#25424f",
-    meta: "Global Career Accelerator SQL project (simulated data)",
-    title: "Intel Device Reuse",
-    stat: "Older devices saved about 2.5 times the energy",
-    summary: "I joined device and impact tables covering 601,740 records and compared savings by age and region. Carbon savings per device were about 2.4 times higher in Asia than in Europe.",
-    tools: "SQL, PostgreSQL",
-  },
-  {
-    slug: "capital-bikeshare-analytics",
-    color: "#1f4833",
-    meta: "Global Career Accelerator Python project",
-    title: "Capital Bikeshare Rides",
-    stat: "862,444 rides, 771 stations. The median ride was 10 minutes",
-    summary: "I found the commute peaks (5 PM and 8 AM) and the 20 least used stations. About 15% of rides had no station ID. Those were dockless e-bikes, so I kept them in the totals.",
-    tools: "Python, Pandas, Plotly",
-  },
-  {
-    slug: "recording-academy-split",
-    color: "#7d3f2c",
-    meta: "Global Career Accelerator Python case study",
-    title: "Recording Academy Website Split",
-    stat: "The AI memo left out half the story",
-    summary: "The Recording Academy split its website in two in February 2022. Visits to recordingacademy.com got longer, but visits to grammy.com averaged 83 seconds, down from 103 on the old combined site. An AI-written memo skipped the second part, and I caught it.",
-    tools: "Python, Pandas, Plotly",
-  },
-  {
-    slug: "claims-fraud-credit-risk",
-    color: "#7d3f2c",
-    meta: "USF machine learning and Global Career Accelerator SQL",
-    title: "Claims Fraud, Credit Risk & Startups",
-    stat: "Caught 506 of 699 fraud cases in the test data",
-    summary: "Three smaller projects: an XGBoost model for insurance fraud, a cost-based cutoff for approving loans, and a SQL search of 27,000+ startups to compare how often they close.",
-    tools: "Python, XGBoost, PostgreSQL",
-  },
-  {
-    slug: "operations-lp-forecasting",
-    color: "#3d6470",
-    meta: "USF statistical programming class",
-    title: "Staffing Plan & Seasonal Forecast",
-    stat: "A shift plan with 13.4% lower modeled wages",
-    summary: "I used Excel Solver to staff a 24-hour restaurant, and adding part-timers saved $813 a day. In R, I added the seasonal pattern to a visitor forecast, and the error dropped by 76%.",
-    tools: "Excel Solver, R",
-  },
-  {
-    slug: "cpg-pricing-pnl-model",
-    color: "#1f4833",
-    meta: "USF Excel data modeling class, solo project",
-    title: "Snack Company Pricing",
-    stat: "Better prices raised modeled profit by 3.1%",
-    summary: "I built a profit model for a snack company in Excel, then used Solver to find the best price for each of its 10 products. I also worked out how long a new product would take to pay back $1.6M in R&D.",
-    tools: "Excel, Solver",
-  },
-];
-
-const JOBS: [string, string, string][] = [
+// A list of strings shows as bullets. Older jobs are on the About page.
+const JOBS: [string, string, string | string[]][] = [
   [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
-    "I started as a Student Associate in USF's dining division (Chartwells) and was promoted twice in nine months, to Student Lead and then to the Co-Op in October 2026. I built a prototype app called SignatureLove USF and made the business case for retention and referral pilots. I also reviewed Form I-9 records, compared training vendors on cost and return, and made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese. I was picked for the national LAUNCH 2026 student leadership panel.",
+    [
+      "I was promoted twice in nine months. I built a prototype app called SignatureLove USF for recognition and anonymous feedback.",
+      "I worked out what hourly turnover costs, counting hiring alone and then hiring plus first-week training. I designed retention and referral pilots around it and presented the case to campus leadership.",
+      "I made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese.",
+    ],
   ],
   [
     "Apr to Sep 2026",
@@ -115,11 +56,6 @@ const JOBS: [string, string, string][] = [
     "Summer 2024",
     "IT Support Assistant, Acme Solutions (Remote)",
     "I resolved 200+ CRM and tech support tickets for schools, built Excel dashboards to track them, and wrote troubleshooting guides.",
-  ],
-  [
-    "Dec 2022 to Jan 2023",
-    "Event Coordinator, Genius Career Consultancy",
-    "I coordinated a 24-day tournament for 17 schools and 200+ participants. I checked who was eligible and set the schedule.",
   ],
 ];
 
@@ -553,43 +489,37 @@ export function HomeExperience() {
             <p>
               I turn a set of rules into a working internal tool, and I write automated checks for it.
             </p>
-            <b>TypeScript, React 19, Next.js 15, PostgreSQL, Drizzle ORM, REST APIs, Zod, Docker, Git</b>
+            <b>TypeScript, PostgreSQL, REST APIs, Git</b>
           </div>
         </div>
       </section>
 
-      {/* 3. Selected Work (6 main projects) */}
+      {/* 3. Selected Work (4 main projects) */}
       <section id="work" className="band">
         <div className="in">
           <h2>Selected work</h2>
           <p className="lead">
-            Six main projects first. Below them are more in SQL, Tableau, Excel and risk.
+            Four main projects. The rest, in SQL, Tableau, Excel and risk, are further down.
           </p>
           <div className="idx">
             <a href="#p1">
               <b>1</b>Recognition and feedback app
             </a>
             <a href="#p2">
-              <b>2</b>Turnover business case
-            </a>
-            <a href="#p3">
-              <b>3</b>Missed appointments
-            </a>
-            <a href="#p4">
-              <b>4</b>Production early warning
+              <b>2</b>Missed appointments
             </a>
             <a href="#inspect">
-              <b>5</b>Aircraft part inspection
+              <b>3</b>Aircraft part inspection
             </a>
             <a href="#catch">
-              <b>6</b>AI report audit in R
+              <b>4</b>AI report audit in R
             </a>
           </div>
 
-          {/* Project 1 of 6 */}
+          {/* Project 1 of 4 */}
           <article className="case" id="p1" style={{ "--c": "#3d6470" } as React.CSSProperties}>
             <header>
-              <span>Project 1 of 6</span>
+              <span>Project 1 of 4</span>
               <em>Recognition and feedback app</em>
             </header>
             <div className="fig">
@@ -648,51 +578,10 @@ export function HomeExperience() {
             </div>
           </article>
 
-          {/* Project 2 of 6 */}
-          <article className="case" id="p2" style={{ "--c": "#7d3f2c" } as React.CSSProperties}>
+          {/* Project 2 of 4 */}
+          <article className="case" id="p2" style={{ "--c": "#25424f" } as React.CSSProperties}>
             <header>
-              <span>Project 2 of 6</span>
-              <em>Turnover business case</em>
-            </header>
-            <div className="fig">
-              <ol className="steps">
-                <li>
-                  <b>Ask</b>
-                  <span>Which shifts and roles are people leaving, and why?</span>
-                </li>
-                <li>
-                  <b>Price</b>
-                  <span>What does it cost to hire and train a replacement?</span>
-                </li>
-                <li>
-                  <b>Propose</b>
-                  <span>What could we try so fewer people leave?</span>
-                </li>
-                <li>
-                  <b>Compare</b>
-                  <span>Even in the low estimate, do the savings cover the pilot?</span>
-                </li>
-              </ol>
-            </div>
-            <div>
-              <small>Compass Group, 2026. Business case for leadership</small>
-              <h3>Worked out what hourly turnover costs, then pitched a pilot to lower it</h3>
-              <p>
-                When an hourly worker leaves, someone has to hire and train the next one. I worked out what that costs, designed retention and referral pilots around it, and presented the case to campus leadership.
-              </p>
-              <ul>
-                <li>I priced it two ways: hiring costs alone, and hiring plus the first week of training</li>
-                <li>I showed a low and a high estimate so leadership could see the range</li>
-                <li>The figures belong to the company, so they aren&apos;t shown here</li>
-              </ul>
-              <p className="tools">Cost modeling, scenario analysis, pilot design, presenting to campus leadership</p>
-            </div>
-          </article>
-
-          {/* Project 3 of 6 */}
-          <article className="case" id="p3" style={{ "--c": "#25424f" } as React.CSSProperties}>
-            <header>
-              <span>Project 3 of 6</span>
+              <span>Project 2 of 4</span>
               <em>Missed appointments</em>
             </header>
             <div className="fig">
@@ -730,64 +619,14 @@ export function HomeExperience() {
               </Link>
             </div>
           </article>
-
-          {/* Project 4 of 6 */}
-          <article className="case" id="p4" style={{ "--c": "#1f4833" } as React.CSSProperties}>
-            <header>
-              <span>Project 4 of 6</span>
-              <em>Production early warning</em>
-            </header>
-            <div className="fig">
-              <b className="t">Missed targets caught early, out of 68</b>
-              <div>
-                <p>
-                  Our random forest: <b>49</b> (72.1% recall)
-                </p>
-                <div className="dots" aria-hidden="true">
-                  {Array.from({ length: 68 }, (_, i) => (
-                    <i key={i} className={i < 49 ? "on" : undefined} />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p>
-                  Logistic regression baseline: <b>21</b> (30.9% recall)
-                </p>
-                <div className="dots" aria-hidden="true">
-                  {Array.from({ length: 68 }, (_, i) => (
-                    <i key={i} className={i < 21 ? "on" : undefined} />
-                  ))}
-                </div>
-              </div>
-              <p className="n">
-                Public factory data. The tradeoff: 65 false alarms, against 11 for the baseline.
-              </p>
-            </div>
-            <div>
-              <small>USF, 2026. Team of three</small>
-              <h3>Caught more than twice as many missed production targets</h3>
-              <p>
-                We trained on earlier days and tested on later ones, the way a real factory would use it. We compared logistic regression, random forest and KNN.
-              </p>
-              <ul>
-                <li>It caught <b>72%</b> of missed targets. The baseline caught <b>31%</b></li>
-                <li>I led the fairness review. It caught <b>84.9%</b> of misses in Finishing but only <b>26.7%</b> in Sewing</li>
-                <li>So I recommended a four-week trial where it runs in the background and supervisors decide</li>
-              </ul>
-              <p className="tools">Python, Scikit-learn, time-based testing, fairness review</p>
-              <Link className="go2" href="/projects/garment-production-ml">
-                Read the full case study
-              </Link>
-            </div>
-          </article>
         </div>
       </section>
 
-      {/* 4. Project 5: Aircraft part inspection */}
+      {/* 4. Project 3: Aircraft part inspection */}
       <section id="inspect" className="band">
         <div className="in">
           <p className="tab" style={{ "--c": "#7d3f2c" } as React.CSSProperties}>
-            <span>Project 5 of 6</span>
+            <span>Project 3 of 4</span>
             Aircraft part inspection
           </p>
           <h2>You be the inspector</h2>
@@ -887,12 +726,12 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 5. Project 6: AI report audit */}
+      {/* 5. Project 4: AI report audit */}
       <section id="catch" className="band">
         <div className="in two">
           <div>
             <p className="tab" style={{ "--c": "#25424f" } as React.CSSProperties}>
-              <span>Project 6 of 6</span>
+              <span>Project 4 of 4</span>
               AI report audit
             </p>
             <h2>Catch what the AI missed</h2>
@@ -956,36 +795,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 6. More Deep Case Studies (Rich Full-Width Cut-Paper Grid) */}
-      <section id="more-work" className="band" style={{ background: "#fbf4e6" }}>
-        <div className="in">
-          <h2>More projects in SQL, Tableau and risk</h2>
-          <p className="lead">
-            More work from USF classes and the Global Career Accelerator program.
-          </p>
-          <div className="study-grid">
-            {MORE_STUDIES.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/projects/${s.slug}`}
-                className="study-card"
-                style={{ "--c": s.color } as React.CSSProperties}
-              >
-                <span className="study-meta">{s.meta}</span>
-                <h3>{s.title}</h3>
-                <div className="study-stat">{s.stat}</div>
-                <p>{s.summary}</p>
-                <div className="study-foot">
-                  <span>{s.tools}</span>
-                  <span>Read case study &rarr;</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Experience, Education, Honors, Certifications & Languages */}
+      {/* 6. Experience, Education, Honors, Certifications & Languages */}
       <section id="about" className="band">
         <div className="in">
           <div className="me">
@@ -1007,11 +817,22 @@ export function HomeExperience() {
                     <span>{dates}</span>
                     <span>
                       <b>{role}</b>
-                      {summary}
+                      {Array.isArray(summary) ? (
+                        <ul className="job-points">
+                          {summary.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        summary
+                      )}
                     </span>
                   </li>
                 ))}
               </ul>
+              <Link className="go2" href="/about">
+                See full background
+              </Link>
 
               <div className="cred-grid">
                 <div className="cred-box">
@@ -1028,8 +849,7 @@ export function HomeExperience() {
                 <div className="cred-box">
                   <h3>Certifications, clubs and languages</h3>
                   <p>
-                    <b>Certifications:</b> USF Citizen Data Science (Tableau), Global Career
-                    Accelerator (Querying Data SQL, Python &amp; Data, AI Professional Skills)
+                    <b>Certifications:</b> USF Citizen Data Science (Tableau)
                   </p>
                   <p>
                     <b>Organizations:</b> Association of Information Systems (AIS), Gamma Iota Sigma
@@ -1043,6 +863,22 @@ export function HomeExperience() {
               <CredentialBadges />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 7. More projects. Cards live in lib/studies.ts */}
+      <section id="more-work" className="band" style={{ background: "#fbf4e6" }}>
+        <div className="in">
+          <h2>More projects in SQL, Tableau and Excel</h2>
+          <p className="lead">
+            More work from USF classes and the Global Career Accelerator program.
+          </p>
+          <StudyGrid studies={HOME_STUDIES} />
+          <p style={{ marginTop: 32 }}>
+            <Link className="btn go" href="/all-projects">
+              See all projects
+            </Link>
+          </p>
         </div>
       </section>
 
