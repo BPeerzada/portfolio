@@ -74,9 +74,9 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     tools: "PostgreSQL, Python, Tableau Public",
     facts: [
       ["Schema", "7 PostgreSQL tables"],
-      ["Synthetic Volume", "Roughly 20,000 generated appointments across 6 hospital departments"],
+      ["Volume", "About 20,000 made-up appointments across 6 hospital departments"],
       ["Dashboard", "Tableau Public"],
-      ["Modeled Metrics", "$1.49M synthetic billing, 49.83% collection rate, $748K outstanding"],
+      ["Modeled results", "$1.49M synthetic billing, 49.83% collection rate, $748K outstanding"],
     ],
   },
   {
@@ -129,7 +129,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     context: "USF machine learning coursework & GCA SQL case study, 2026.",
     tools: "Python, XGBoost, Scikit-learn, PostgreSQL",
     facts: [
-      ["Fraud", "506 of 699 cases caught"],
+      ["Fraud", "506 of 699 cases caught, 115 good claims flagged"],
       ["Loans", "Missed defaults down from 29 to 8, with more good borrowers refused"],
       ["Startups", "27,000+ records searched"],
     ],

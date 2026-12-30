@@ -6,7 +6,7 @@ tags: ["Python", "Scikit-learn", "XGBoost"]
 ---
 
 ## Who should get a call?
-In this class case, an unneeded reminder call costs **$15** and a missed appointment costs **$105**, seven times as much. The front desks can make about 300 calls a day for roughly 1,000 appointments. A model built only for accuracy would ignore both facts.
+In this class case, a missed appointment costs **$105**, seven times as much as an unneeded reminder call at **$15**, but the front desks can only make about 300 calls a day for roughly 1,000 appointments. A model built only for accuracy ignores both of those limits, so we had to figure out who to call.
 
 ## Cleaning the data
 The data had missing wait times, impossible ages and distances, insurance names spelled many different ways, and repeated records. We fixed five problems in all and removed 28 duplicate training rows (3,030 down to 3,002).

@@ -37,8 +37,8 @@ const JOBS: [string, string, string | string[]][] = [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
     [
-      "I was promoted twice in nine months. I built a prototype app called SignatureLove USF for recognition and anonymous feedback.",
-      "I worked out what hourly turnover costs, counting hiring alone and then hiring plus first-week training. I designed retention and referral pilots around it and presented the case to campus leadership.",
+      "I was promoted twice in nine months, and I built a prototype app called SignatureLove USF for recognition and anonymous feedback.",
+      "When an hourly worker leaves, someone has to hire and train the next one. I worked out what that costs, counting hiring alone and then hiring plus first-week training, and designed retention and referral pilots around it. Then I presented the case to campus leadership.",
       "I made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese.",
     ],
   ],
@@ -451,9 +451,9 @@ export function HomeExperience() {
           <div className="say" ref={say1Ref} style={{ opacity: 0, pointerEvents: "none" }}>
             <h2>The ridge at home became a line on a chart.</h2>
             <p>
-              These are real results from a class project: false alarms on 440 test parts as my
-              five-person team raised the cutoff for flagging a defect. You can move that cutoff
-              yourself further down.
+              These are real results from a class project. They show the false alarms on 440 test
+              parts as my five-person team raised the cutoff for flagging a defect, and you can move
+              that cutoff yourself further down the page.
             </p>
           </div>
 
@@ -499,7 +499,7 @@ export function HomeExperience() {
         <div className="in">
           <h2>Selected work</h2>
           <p className="lead">
-            Four main projects. The rest, in SQL, Tableau, Excel and risk, are further down.
+            These are my four main projects. The rest, in SQL, Tableau, Excel and risk, are further down the page.
           </p>
           <div className="idx">
             <a href="#p1">
@@ -564,12 +564,18 @@ export function HomeExperience() {
               <small>Compass Group, 2026. Working prototype designed and built by me</small>
               <h3>SignatureLove USF: an app for recognition, feedback and shift operations</h3>
               <p>
-                I asked HR, employees and students what they needed, then wrote the rules for who can see what. I built the prototype with AI coding tools and reviewed the database design and logic myself.
+                I started at Compass Group working shifts, so I saw the problem before I tried to solve it. There wasn&apos;t an easy way for employees to raise a concern, or to see how they could move forward. So I designed an app for that and built it with AI coding tools.
+              </p>
+              <p>
+                The hard part was making it safe to be honest. If people are going to rate their leaders, they need to know nobody can get back at them for it. So the scores stay hidden until 5 people have answered, which makes it hard to tell who said what.
+              </p>
+              <p>
+                People also earn points for good work and can redeem them for rewards. There&apos;s a board where anyone can raise an issue and others can vote on it, and the manager gets an alert.
               </p>
               <ul>
                 <li>It has 50 database tables and 44 pages, and 34 automated checks test the rules</li>
-                <li>Spending your points never lowers your tier, and ratings of a leader stay hidden until 5 people have answered</li>
-                <li>Each role sees only what it needs. I presented it to leadership with 13 slides and a 2-minute demo</li>
+                <li>Each role sees only what it needs, and spending points never lowers your tier</li>
+                <li>I reviewed the database design and logic myself, and presented it to leadership with 13 slides and a 2-minute demo</li>
               </ul>
               <p className="tools">Next.js 15, React 19, TypeScript, PostgreSQL 17, Drizzle ORM, Zod</p>
               <Link className="go2" href="/projects/signaturelove-usf">
@@ -606,12 +612,12 @@ export function HomeExperience() {
               <small>USF, 2026. Team of four</small>
               <h3>Cut the modeled cost of missed appointments by 54%</h3>
               <p>
-                The front desks can make about 300 reminder calls a day, so the question is who to call. We cleaned the data, tried nine models, and used the best one to pick the patients most likely to miss.
+                A missed appointment costs seven times as much as an unneeded reminder call, but the front desks can only make about 300 calls a day. So we had to figure out who to call. We cleaned the data, tried nine models, and used the best one to pick the patients most likely to miss.
               </p>
               <ul>
-                <li>It caught <b>60%</b> of no-shows and stayed inside the 300-call limit</li>
-                <li>Logistic regression won, with a test ROC AUC of <b>0.81</b></li>
-                <li>We reran it without age and insurance. The call list stayed about <b>99%</b> the same</li>
+                <li>It caught <b>60%</b> of no-shows without going over the daily call limit</li>
+                <li>Logistic regression did best, with a test ROC AUC of <b>0.81</b></li>
+                <li>To check it was fair, we reran it without age and insurance, and the call list stayed about <b>99%</b> the same</li>
               </ul>
               <p className="tools">Python, Scikit-learn, XGBoost, cost-based cutoffs</p>
               <Link className="go2" href="/projects/healthcare-noshow-ml">
@@ -631,7 +637,7 @@ export function HomeExperience() {
           </p>
           <h2>You be the inspector</h2>
           <p className="lead">
-            I led a five-person class team. We built a balanced logistic regression in Python that caught 68% of bad parts at the usual 50% cutoff. Lowering the cutoff to 20% caught 91%. The catch is that it stopped 272 good parts, up from 115. Now you pick the cutoff. There are 440 test parts, and 22 are bad:
+            Missing a bad aircraft part costs far more than stopping a good one, so the question was how cautious the model should be. I led a five-person class team, and we built a balanced logistic regression in Python. At the usual 50% cutoff it caught 68% of bad parts. When we lowered the cutoff to 20%, it caught 91%. But it also stopped 272 good parts, up from 115. So now you can pick the cutoff yourself. There are 440 test parts, and 22 of them are bad:
           </p>
           <div className="insp">
             <div>
@@ -715,12 +721,13 @@ export function HomeExperience() {
             </div>
             <div>
               <b>Who gets inspected</b>
-              We split parts by score: high (0.30 and up), medium (0.10 to 0.30) and low (under 0.10). Every part still gets inspected. The score decides how closely.
+              Every part still gets inspected, and the score decides how closely. Parts at 0.30 and up get the closest look, and parts under 0.10 get the lightest check, while everything in between gets a medium one.
             </div>
             <div>
               <b>The data</b>
-              2,200 machining records, 108 of them defects (4.9%). The manufacturer is fictional. The case prices a missed defect at $250,000 and a false
-              alarm at $55. The counts are real, but which dot is which part is not.
+              The case uses 2,200 machining records from a fictional manufacturer. Of those, 108 are
+              defects, which is 4.9%. The case prices a missed defect at $250,000 and a false alarm at
+              $55. The counts are real, but which dot is which part is not.
             </div>
           </div>
         </div>
@@ -736,7 +743,7 @@ export function HomeExperience() {
             </p>
             <h2>Catch what the AI missed</h2>
             <p className="lead">
-              An AI tool wrote a sales report from a file with bad data in it. I redid the regression in R and checked all 15 of its claims. 11 were wrong. Two of these rows broke the model. Tap them.
+              An AI tool wrote a sales report from a file that had bad data in it, and the report didn&apos;t catch it. So I redid the regression in R and checked all 15 of its claims, and 11 of them were wrong. Two of these rows broke the model. See if you can find them.
             </p>
             <p className="lead">
               <b>R, RStudio, regression diagnostics. Solo project, USF 2026.</b>

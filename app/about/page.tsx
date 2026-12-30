@@ -13,7 +13,7 @@ const JOBS: [string, string, string][] = [
   [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
-    "I started as a Student Associate in USF's dining division (Chartwells) and was promoted twice in nine months, to Student Lead and then to the Co-Op in October 2026. I built SignatureLove USF, a working prototype for recognition, anonymous leader feedback and role-based access, in Next.js, TypeScript and PostgreSQL. I made the business case for retention and referral pilots. I also reviewed Form I-9 records, compared training vendors on cost and return, and made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese. I was picked for the national Chartwells LAUNCH 2026 student leadership panel.",
+    "I started as a Student Associate in USF's dining division (Chartwells) and was promoted twice in nine months, to Student Lead and then to the Co-Op in October 2026. Working shifts, I saw there wasn't an easy way for employees to raise a concern or see how they could move forward. So I built SignatureLove USF, a working prototype for recognition, anonymous leader feedback and role-based access, in Next.js, TypeScript and PostgreSQL. When an hourly worker leaves, someone has to hire and train the next one, so I also made the business case for retention and referral pilots. On top of that, I reviewed Form I-9 records, compared training vendors on cost and return, and made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese. I was picked for the national Chartwells LAUNCH 2026 student leadership panel, where I talked with Chartwells leadership from across the country about student dining and frontline work.",
   ],
   [
     "Apr to Sep 2026",
@@ -33,7 +33,7 @@ const JOBS: [string, string, string][] = [
   [
     "Dec 2022 to Jan 2023",
     "Event Coordinator, Genius Career Consultancy",
-    "I coordinated a 24-day tournament for 17 schools and 200+ participants. I checked who was eligible and set the schedule.",
+    "I coordinated a 24-day tournament for 17 schools and 200+ participants, which meant checking who was eligible and setting the schedule.",
   ],
 ];
 
@@ -151,7 +151,7 @@ export default function AboutPage() {
           <div className="tri" style={{ marginTop: 44 }}>
             <div>
               <h2>Data and models</h2>
-              <p>Queries, regression checks, forecasts and optimization.</p>
+              <p>I query data, check regression results, and build forecasts and optimization models.</p>
               <b>
                 SQL (PostgreSQL), Python (Pandas, Scikit-learn, XGBoost, Plotly), R (RStudio),
                 Excel (Solver LP/IP, Power Pivot, Scenario Modeling)
@@ -159,7 +159,7 @@ export default function AboutPage() {
             </div>
             <div>
               <h2>Dashboards and operations</h2>
-              <p>Dashboards, plus the survey tool I used at work.</p>
+              <p>I build dashboards, and I used Qualtrics for surveys at work.</p>
               <b>Tableau (USF Citizen Data Science certificate), Power BI (basic), Qualtrics</b>
             </div>
             <div>

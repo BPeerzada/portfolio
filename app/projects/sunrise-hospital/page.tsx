@@ -56,7 +56,7 @@ export default function SunriseHospitalPage() {
                 </small>
                 <h1>Sunrise General Hospital Analytics</h1>
                 <p>
-                  I designed and built a seven-table PostgreSQL database for a fictional hospital, filled it with about 20,000 made-up appointments, and built a Tableau dashboard to show the results.
+                  I designed and built a seven-table PostgreSQL database for a fictional hospital, filled it with about 20,000 made-up appointments from a Python script we got in class, and built a Tableau dashboard to show the results.
                 </p>
                 <p
                   style={{

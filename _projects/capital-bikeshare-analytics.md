@@ -13,7 +13,7 @@ When are the bikes busiest, and which stations hardly get used? This was a Globa
 
 ## What I found
 - The average ride was **18.28 minutes**, but the median was **10**. A small number of long rides pull the average up.
-- The commute peaks were **5 PM (93,224 rides)** and **8 AM (53,780 rides)**.
+- The busiest commute hours were **5 PM** with **93,224 rides** and **8 AM** with **53,780 rides**.
 - The 20 least used stations had **102 rides** between them in two months, 0.0118% of the total. Their docks could be moved.
 
 ## Limits
