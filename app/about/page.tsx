@@ -1,3 +1,4 @@
+import { CredentialBadges } from "@/components/CredentialBadges";
 import Link from "next/link";
 import { SCENES } from "@/lib/artwork";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -145,63 +146,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="badge-section" style={{ marginTop: 32 }}>
-            <h3 className="badge-heading">Global Career Accelerator Credentials (Accredible)</h3>
-            <div className="badge-grid">
-              <figure className="badge-card">
-                <img
-                  src="/portfolio/badges/gca-querying-data-intel.png"
-                  alt="The Global Career Accelerator Querying Data badge: Using SQL to pull data from large datasets with Intel"
-                  width={136}
-                  height={136}
-                  loading="lazy"
-                />
-                <figcaption>
-                  <b>Querying Data (SQL)</b>
-                  <span>With Intel</span>
-                </figcaption>
-              </figure>
-              <figure className="badge-card">
-                <img
-                  src="/portfolio/badges/gca-python-data-grammy.png"
-                  alt="The Global Career Accelerator Python and Data badge: Using Python to analyze data with Recording Academy GRAMMY Awards"
-                  width={136}
-                  height={136}
-                  loading="lazy"
-                />
-                <figcaption>
-                  <b>Python &amp; Data</b>
-                  <span>With Recording Academy</span>
-                </figcaption>
-              </figure>
-              <figure className="badge-card">
-                <img
-                  src="/portfolio/badges/gca-ai-skills-openai.png"
-                  alt="The Global Career Accelerator AI Professional Skills badge: Applying AI to real-world projects with OpenAI"
-                  width={136}
-                  height={136}
-                  loading="lazy"
-                />
-                <figcaption>
-                  <b>AI Professional Skills</b>
-                  <span>With OpenAI</span>
-                </figcaption>
-              </figure>
-              <figure className="badge-card">
-                <img
-                  src="/portfolio/badges/gca-intercultural-unesco.png"
-                  alt="The Global Career Accelerator Intercultural Skills badge: Collaborating with a diverse and global team with UNESCO"
-                  width={136}
-                  height={136}
-                  loading="lazy"
-                />
-                <figcaption>
-                  <b>Intercultural Skills</b>
-                  <span>With UNESCO</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+          <CredentialBadges />
 
           <div className="tri" style={{ marginTop: 44 }}>
             <div>

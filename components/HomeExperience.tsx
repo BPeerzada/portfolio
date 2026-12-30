@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { HOME, RIDGE, SCENES, TAMPA, buildShoreMarkup } from "@/lib/artwork";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CredentialBadges } from "@/components/CredentialBadges";
 
 // Keep this object outside the component. If it is created during render, React replaces the
 // artwork on every state change (any demo click), the scroll engine is left holding deleted
@@ -86,11 +87,11 @@ const MORE_STUDIES = [
   {
     slug: "cpg-pricing-pnl-model",
     color: "#1f4833",
-    meta: "USF Excel data modeling solo project",
-    title: "CPG Pricing & P&L Expansion Model",
-    stat: "$10.94M modeled quarterly P&L and 4.45-month R&D breakeven",
-    summary: "I built a multi-region P&L, Solver price-elasticity model across 10 SKUs, regional market-share expansion breakeven, and sales-rep productivity rebalancing in Excel.",
-    tools: "Excel Solver, Data Tables, P&L",
+    meta: "USF Excel data modeling class, solo project",
+    title: "Snack Company Pricing",
+    stat: "Better prices raised modeled profit by 3.1%",
+    summary: "I built a profit model for a snack company in Excel, then used Solver to find the best price for each of its 10 products. I also worked out how long a new product would take to pay back $1.6M in R&D.",
+    tools: "Excel, Solver",
   },
 ];
 
@@ -562,7 +563,7 @@ export function HomeExperience() {
         <div className="in">
           <h2>Selected work</h2>
           <p className="lead">
-            Six main projects first. Below them are six more in SQL, Tableau, risk and optimization.
+            Six main projects first. Below them are more in SQL, Tableau, Excel and risk.
           </p>
           <div className="idx">
             <a href="#p1">
@@ -960,7 +961,7 @@ export function HomeExperience() {
         <div className="in">
           <h2>More projects in SQL, Tableau and risk</h2>
           <p className="lead">
-            Six more projects from USF classes and the Global Career Accelerator program.
+            More work from USF classes and the Global Career Accelerator program.
           </p>
           <div className="study-grid">
             {MORE_STUDIES.map((s) => (
@@ -1038,6 +1039,8 @@ export function HomeExperience() {
                   </p>
                 </div>
               </div>
+
+              <CredentialBadges />
             </div>
           </div>
         </div>

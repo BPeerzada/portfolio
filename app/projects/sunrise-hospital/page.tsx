@@ -285,7 +285,7 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
             <div className="finding-card">
               <h3>Doctors&apos; workload</h3>
               <p>
-                The busiest doctors have about twice as many appointments as the others. This view would help spread the load.
+                You can see how many appointments each doctor has. A manager could use it to share the work more evenly.
               </p>
             </div>
             <div className="finding-card">

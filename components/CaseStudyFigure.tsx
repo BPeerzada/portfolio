@@ -199,20 +199,32 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
     case "cpg-pricing-pnl-model":
       return (
         <>
-          <b className="t">Regional market share across $54.1M market potential</b>
+          <b className="t">Extra modeled profit a day at the new price</b>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              West (highest share) <b>30.66%</b>
+              Choco Chip Delight <b>$784</b>
             </span>
             <i style={{ width: "100%" }} />
           </div>
-          <div className="bar">
+          <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              South (expansion target: 20%) <b>14.22%</b>
+              Dark Cocoa Bliss <b>$539</b>
             </span>
-            <i style={{ width: "46.4%" }} />
+            <i style={{ width: "68.8%" }} />
           </div>
-          <p className="n">Modeled $1.6M R&amp;D expansion hits breakeven in 4.45 months (403,693 units).</p>
+          <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
+            <span>
+              Peanut Butter Crunch <b>$474</b>
+            </span>
+            <i style={{ width: "60.5%" }} />
+          </div>
+          <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
+            <span>
+              Caramel Fudge Squares <b>$418</b>
+            </span>
+            <i style={{ width: "53.3%" }} />
+          </div>
+          <p className="n">The four biggest gains. All 10 products together add about $2,600 a day.</p>
         </>
       );
 
