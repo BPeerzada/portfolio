@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const metadata = {
   title: "Sunrise General Hospital Analytics | Burhan U Din Peerzada",
   description:
-    "Seven-table PostgreSQL database with 20,000 synthetic hospital appointments generated in Python and an interactive Tableau Public dashboard.",
+    "A seven-table PostgreSQL database for a fictional hospital, with about 20,000 made-up appointments and a Tableau dashboard.",
 };
 
 export default function SunriseHospitalPage() {
@@ -31,23 +31,23 @@ export default function SunriseHospitalPage() {
 
             <div className="cs-hero-grid">
               <div className="cs-hero-fig">
-                <b className="t">End-to-end relational build (synthetic data)</b>
+                <b className="t">How it fits together (made-up data)</b>
                 <ol className="steps">
                   <li>
-                    <b>Model</b>
-                    <span>Seven normalized PostgreSQL tables with strict business constraints.</span>
+                    <b>Design</b>
+                    <span>Seven PostgreSQL tables and the rules between them.</span>
                   </li>
                   <li>
-                    <b>Generate</b>
-                    <span>Python script simulating roughly 20,000 hospital appointments.</span>
+                    <b>Fill</b>
+                    <span>About 20,000 appointments from a Python script we got in class.</span>
                   </li>
                   <li>
-                    <b>Visualize</b>
-                    <span>Published interactive Tableau dashboard across 6 hospital departments.</span>
+                    <b>Show</b>
+                    <span>A Tableau dashboard covering 6 departments.</span>
                   </li>
                 </ol>
                 <p className="n">
-                  USF database and analytics class project. Fictional hospital with synthetic records.
+                  USF database class project. The hospital is fictional.
                 </p>
               </div>
               <div className="cs-hero-copy">
@@ -56,9 +56,7 @@ export default function SunriseHospitalPage() {
                 </small>
                 <h1>Sunrise General Hospital Analytics</h1>
                 <p>
-                  Designed a seven-table Entity-Relationship Diagram, built a PostgreSQL database
-                  with enforced check constraints, wrote a Python synthetic data generator for
-                  roughly 20,000 appointments, and published a live Tableau dashboard.
+                  I designed and built a seven-table PostgreSQL database for a fictional hospital, filled it with about 20,000 made-up appointments, and built a Tableau dashboard to show the results.
                 </p>
                 <p
                   style={{
@@ -80,25 +78,20 @@ export default function SunriseHospitalPage() {
         <div className="in">
           <div className="cs-layout">
             <div className="cs-prose">
-              <h2>The Problem</h2>
+              <h2>The case</h2>
               <p>
-                A multi-specialty hospital needs one reliable analytics schema to track monthly
-                appointment demand, no-show rates, clinician workload balance, diagnosis mix, and
-                billing collection rates across Cardiology, Radiology, Orthopedics, Neurology,
-                Oncology, and Emergency Care.
+                The hospital has six departments: Cardiology, Radiology, Orthopedics, Neurology, Oncology and Emergency Care. It wants one place to see monthly appointments, no-shows, diagnoses, how busy each doctor is and how much of its billing gets paid.
               </p>
 
-              <h2>Entity-Relationship Diagram &amp; Schema Rules</h2>
+              <h2>The tables and their rules</h2>
               <p>
-                I modeled seven normalized tables (Department, Doctor, Patient, Appointment,
-                Diagnosis, Appointment_Diagnosis, and Billing) with core business constraints
-                enforced directly at the database layer:
+                There are seven tables: Department, Doctor, Patient, Appointment, Diagnosis, Appointment_Diagnosis and Billing. They follow these rules:
               </p>
               <ul>
                 <li>Each doctor belongs to exactly one department.</li>
-                <li>Patients may optionally carry an insurance plan.</li>
-                <li>Only completed appointments store visit durations and billing records.</li>
-                <li>Diagnoses connect to appointments many-to-many via an associative table.</li>
+                <li>A patient may or may not have an insurance plan.</li>
+                <li>Only completed appointments have a visit length and a bill.</li>
+                <li>One appointment can have several diagnoses, and the same diagnosis can appear in many appointments.</li>
               </ul>
             </div>
 
@@ -111,21 +104,21 @@ export default function SunriseHospitalPage() {
               <ul className="cs-kv">
                 <li>
                   <b>Database Schema</b>
-                  <span>7 normalized PostgreSQL tables</span>
+                  <span>7 PostgreSQL tables</span>
                 </li>
                 <li>
-                  <b>Synthetic Volume</b>
-                  <span>~20,000 generated appointments</span>
+                  <b>Made-up data</b>
+                  <span>About 20,000 appointments</span>
                 </li>
                 <li>
-                  <b>Modeled Revenue</b>
+                  <b>Billing</b>
                   <span>$1.49M billed / 49.83% collected</span>
                 </li>
                 <li>
                   <b>Jump to Section</b>
                   <span>
-                    <a href="#erd">ERD</a> | <a href="#sql">SQL Lab</a> |{" "}
-                    <a href="#python">Python</a> | <a href="#dashboard">Tableau</a>
+                    <a href="#erd">ERD</a> | <a href="#sql">SQL</a> |{" "}
+                    <a href="#python">Data</a> | <a href="#dashboard">Tableau</a>
                   </span>
                 </li>
               </ul>
@@ -151,10 +144,9 @@ export default function SunriseHospitalPage() {
           </div>
 
           <div id="sql" className="cs-prose" style={{ marginTop: 56 }}>
-            <h2>PostgreSQL Implementation Lab</h2>
+            <h2>The SQL</h2>
             <p>
-              Five core DDL and verification blocks implementing foreign keys, domain checks, and
-              row-count validation across all tables:
+              Here are three of the tables, the appointment table with its status rule, and a query that counts the rows in each table.
             </p>
           </div>
 
@@ -190,7 +182,7 @@ export default function SunriseHospitalPage() {
 );`}
             />
             <SQLBlock
-              title="4. Create Appointment Table with Business Rule Constraint"
+              title="4. Create Appointment Table, With the Visit Length Rule"
               code={`CREATE TABLE Appointment (
   Apmt_ID SERIAL PRIMARY KEY,
   Start_Time TIMESTAMP NOT NULL,
@@ -207,54 +199,31 @@ export default function SunriseHospitalPage() {
 );`}
             />
             <SQLBlock
-              title="5. Row-Count Sanity Check Across Tables"
+              title="5. Count the Rows in Each Table"
               code={`SELECT 'Department' AS table_name, COUNT(*) FROM Department
 UNION ALL SELECT 'Doctor', COUNT(*) FROM Doctor
 UNION ALL SELECT 'Patient', COUNT(*) FROM Patient
 UNION ALL SELECT 'Appointment', COUNT(*) FROM Appointment
 UNION ALL SELECT 'Diagnosis', COUNT(*) FROM Diagnosis
+UNION ALL SELECT 'Appointment_Diagnosis', COUNT(*) FROM Appointment_Diagnosis
 UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
             />
           </div>
 
           <div id="python" className="cs-prose" style={{ marginTop: 56 }}>
-            <h2>Interactive Python Synthetic Data Generator</h2>
+            <h2>Where the data came from</h2>
             <p>
-              Click Run below to generate synthetic CSV tables for Doctors, Patients, Appointments,
-              and Billing (~20,000 appointment rows with realistic status distributions and
-              timestamps).{" "}
-              <a
-                href="https://trinket.io/python3/b91dfff67063"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontWeight: 600 }}
-              >
-                Open in Trinket
-              </a>
+              The hospital isn&apos;t real, so neither is its data. We were given a Python script in
+              class that makes up departments, doctors, patients, appointments, diagnoses and bills,
+              and saves each one as a CSV file. The version used here has about 20,000 appointments,
+              each marked scheduled, completed, no-show or cancelled.
             </p>
           </div>
 
-          <div
-            style={{
-              marginTop: 18,
-              border: "2px solid #14231f",
-              background: "#0b1713",
-            }}
-          >
-            <iframe
-              src="https://trinket.io/embed/python3/b91dfff67063"
-              width="100%"
-              height="480"
-              style={{ border: 0, display: "block" }}
-              title="Hospital Data Generator in Python"
-            />
-          </div>
-
           <div id="dashboard" className="cs-prose" style={{ marginTop: 56 }}>
-            <h2>Live Tableau Public Dashboard</h2>
+            <h2>The dashboard</h2>
             <p>
-              Explore the published Tableau dashboard below to filter synthetic hospital volume,
-              diagnoses, clinician workload, and billing collections by department.{" "}
+              You can filter by department to see appointments, diagnoses, doctors&apos; workload and billing.{" "}
               <a
                 href="https://public.tableau.com/views/testtabbook/SunshineHospitalDB"
                 target="_blank"
@@ -269,19 +238,19 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
           <div className="stat-strip">
             <div className="stat-tile">
               <b>20,000</b>
-              <span>Synthetic Appointments</span>
+              <span>Appointments</span>
             </div>
             <div className="stat-tile">
               <b>49.83%</b>
-              <span>Modeled Collection Rate</span>
+              <span>Of billing collected</span>
             </div>
             <div className="stat-tile">
               <b>$1.49M</b>
-              <span>Modeled Total Billed</span>
+              <span>Total billed</span>
             </div>
             <div className="stat-tile">
               <b>$748K</b>
-              <span>Modeled Outstanding</span>
+              <span>Still unpaid</span>
             </div>
           </div>
 
@@ -302,46 +271,41 @@ UNION ALL SELECT 'Billing', COUNT(*) FROM Billing;`}
           </div>
 
           <div className="cs-prose" style={{ marginTop: 56 }}>
-            <h2>Key Findings &amp; Operational Recommendations</h2>
+            <h2>What a manager could see</h2>
+            <p>The data is made up, so these show how the dashboard would be used.</p>
           </div>
 
           <div className="findings-grid">
             <div className="finding-card">
-              <h3>1. Reduce No-Show Rates</h3>
+              <h3>No-shows</h3>
               <p>
-                A 25.2% average synthetic no-show rate wastes clinical slots. Targeted reminder and
-                rescheduling outreach recovers meaningful daily throughput.
+                No-shows average 25.2%. A manager could use this view to decide where reminder calls are needed.
               </p>
             </div>
             <div className="finding-card">
-              <h3>2. Rebalance Clinician Workloads</h3>
+              <h3>Doctors&apos; workload</h3>
               <p>
-                Top clinicians carry roughly 2x the scheduled volume of peers, creating burnout and
-                scheduling bottleneck risk.
+                The busiest doctors have about twice as many appointments as the others. This view would help spread the load.
               </p>
             </div>
             <div className="finding-card">
-              <h3>3. Improve Billing Collections</h3>
+              <h3>Unpaid bills</h3>
               <p>
-                A 49.83% collection rate leaves $748K uncollected in the synthetic ledger, pointing
-                to upstream insurance verification and follow-up gaps.
+                49.83% of the $1.49M billed is collected, which leaves $748K unpaid.
               </p>
             </div>
             <div className="finding-card">
-              <h3>4. Department Capacity Strategy</h3>
+              <h3>Departments side by side</h3>
               <p>
-                Expand high-collection Cardiology capacity while auditing Oncology billing cycles
-                and Neurology visit duration bottlenecks.
+                You can compare billing and visit lengths by department, for example Cardiology, Oncology and Neurology.
               </p>
             </div>
           </div>
 
           <div className="cs-prose" style={{ marginTop: 48 }}>
-            <h2>Tools and Limits</h2>
+            <h2>Tools and limits</h2>
             <p>
-              Built with PostgreSQL, Python, and Tableau Public for a USF database course. All
-              counts, revenue figures, and collection rates come from synthetic data created for a
-              fictional hospital.
+              Built with PostgreSQL, Python and Tableau Public for a USF database course. Every number here comes from made-up data.
             </p>
           </div>
         </div>

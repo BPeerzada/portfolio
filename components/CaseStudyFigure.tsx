@@ -9,22 +9,22 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
     case "signaturelove-usf":
       return (
         <>
-          <b className="t">Prototype privacy and role rules</b>
+          <b className="t">The rules behind the app</b>
           <ol className="steps">
             <li>
               <b>Points</b>
-              <span>Tier standing stays separate from spendable wallet rewards.</span>
+              <span>Spending points never lowers your tier.</span>
             </li>
             <li>
               <b>Lock</b>
-              <span>Upward leader ratings unlock only after 5 responses arrive.</span>
+              <span>Leader ratings open only after 5 people answer.</span>
             </li>
             <li>
-              <b>Access</b>
-              <span>Each role sees only its own scope, with sensitive changes logged.</span>
+              <b>Log</b>
+              <span>Changes to sensitive records are logged.</span>
             </li>
           </ol>
-          <p className="n">Working internal prototype built with sample data. Not in production.</p>
+          <p className="n">A working prototype with sample data.</p>
         </>
       );
 
@@ -44,7 +44,7 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
             </span>
             <i style={{ width: "45.8%" }} />
           </div>
-          <p className="n">54% lower modeled cost, catching 60% of no-shows inside 300 daily calls.</p>
+          <p className="n">Same case, same 1,000 appointments. The model stays inside the 300-call limit.</p>
         </>
       );
 
@@ -72,7 +72,7 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
               ))}
             </div>
           </div>
-          <p className="n">Public factory data. Tradeoff: 65 false alarms against 11 for the baseline.</p>
+          <p className="n">The tradeoff: 65 false alarms, against 11 for the baseline.</p>
         </>
       );
 
@@ -92,14 +92,14 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
             </span>
             <i style={{ width: "64.2%" }} />
           </div>
-          <p className="n">11 of 15 AI claims failed once checked against the underlying records.</p>
+          <p className="n">11 of the report&apos;s 15 claims were wrong.</p>
         </>
       );
 
     case "claims-fraud-credit-risk":
       return (
         <>
-          <b className="t">Untouched 2,000-claim fraud test set</b>
+          <b className="t">2,000 claims the model had not seen</b>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
               Fraud cases caught (of 699) <b>506 (72.4%)</b>
@@ -108,31 +108,31 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
           </div>
           <div className="bar">
             <span>
-              False referrals (of 1,301) <b>115 (8.8%)</b>
+              Good claims wrongly flagged (of 1,301) <b>115 (8.8%)</b>
             </span>
             <i style={{ width: "8.8%" }} />
           </div>
-          <p className="n">Paired with a 2,000-loan credit threshold study and a 27,000+ startup SQL screen.</p>
+          <p className="n">The loan and startup projects are below.</p>
         </>
       );
 
     case "capital-bikeshare-analytics":
       return (
         <>
-          <b className="t">Trip duration skew across 862,444 rides</b>
+          <b className="t">How long is a ride?</b>
           <div className="bar">
             <span>
-              Mean ride duration <b>18.28 min</b>
+              Average ride <b>18.28 min</b>
             </span>
             <i style={{ width: "100%" }} />
           </div>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              Median ride duration <b>10.00 min</b>
+              Median ride <b>10.00 min</b>
             </span>
             <i style={{ width: "54.7%" }} />
           </div>
-          <p className="n">Peaks at 5 PM (93,224 rides) and 8 AM (53,780 rides) across 771 stations.</p>
+          <p className="n">A few very long rides pull the average up.</p>
         </>
       );
 
@@ -142,17 +142,17 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
           <b className="t">Average visit time after the Feb 2022 site split</b>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              recordingacademy.com <b>128.5s (up from 102.9s)</b>
+              recordingacademy.com <b>128.5 seconds</b>
             </span>
             <i style={{ width: "100%" }} />
           </div>
           <div className="bar">
             <span>
-              grammy.com <b>83.0s (down from 102.9s)</b>
+              grammy.com <b>83.0 seconds</b>
             </span>
             <i style={{ width: "64.6%" }} />
           </div>
-          <p className="n">1,857 daily traffic rows (2017 to 2023). The AI draft had left out the grammy.com drop.</p>
+          <p className="n">Before the split, the average visit was 102.9 seconds.</p>
         </>
       );
 
@@ -172,27 +172,27 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
             </span>
             <i style={{ width: "39.7%" }} />
           </div>
-          <p className="n">601,740 simulated records in PostgreSQL. Older devices save about 2.5x the energy.</p>
+          <p className="n">Simulated data, not Intel&apos;s real numbers.</p>
         </>
       );
 
     case "operations-lp-forecasting":
       return (
         <>
-          <b className="t">Forecast error (RMSE) before and after seasonal modeling in R</b>
+          <b className="t">Forecast error (RMSE) before and after adding the season</b>
           <div className="bar">
             <span>
-              Baseline model <b>5,343 RMSE</b>
+              Simple trend <b>5,343 RMSE</b>
             </span>
             <i style={{ width: "100%" }} />
           </div>
           <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
             <span>
-              Multiplicative seasonal model <b>1,307 RMSE (-75.5%)</b>
+              With the seasonal pattern <b>1,307 RMSE</b>
             </span>
             <i style={{ width: "24.5%" }} />
           </div>
-          <p className="n">Paired with Excel Solver LPs cutting modeled daily staffing wages 13.4% ($813/day).</p>
+          <p className="n">The three Excel Solver plans are below.</p>
         </>
       );
 
@@ -200,7 +200,7 @@ export function CaseStudyFigure({ slug }: CaseStudyFigureProps) {
       return (
         <>
           <b className="t">Case study summary</b>
-          <p className="n">Verified coursework and analytics documentation.</p>
+          <p className="n">Class project.</p>
         </>
       );
   }

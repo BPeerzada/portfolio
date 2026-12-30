@@ -1,27 +1,27 @@
 ---
 title: "Cut the modeled cost of missed appointments by 54%"
-description: "Cost-sensitive machine learning benchmark (USF team of four) across nine models on a 22-clinic dataset, catching 60% of no-shows within 300 daily calls."
+description: "Our team of four compared nine models on data from 22 dental offices to decide which patients should get a reminder call."
 date: "2026-12-10"
 tags: ["Python", "Scikit-learn", "XGBoost"]
 ---
 
-## The Problem
-Missed clinic appointments carry lopsided costs: an outreach confirmation call is inexpensive compared to an empty clinical slot (a 7:1 cost ratio in the case, $15 against $105). Staff can also only make 300 reminder calls per day. A model tuned for raw accuracy ignores both the cost asymmetry and the daily call ceiling.
+## Who should get a call?
+In this class case, an unneeded reminder call costs **$15** and a missed appointment costs **$105**, seven times as much. The front desks can make about 300 calls a day for roughly 1,000 appointments. A model built only for accuracy would ignore both facts.
 
-## What I Did
-Working in a four-person USF team on a 22-clinic appointment dataset:
+## Cleaning the data
+The data had missing wait times, impossible ages and distances, insurance names spelled many different ways, and repeated records. We fixed five problems in all and removed 28 duplicate training rows (3,030 down to 3,002).
 
-- Fixed five upstream data defects and removed 28 duplicate training rows (3,030 to 3,002 training records) so duplicates could not distort evaluation.
-- Benchmarked nine classification models in Python (`Scikit-learn` and `XGBoost`).
-- Ranked patients by predicted no-show risk and calibrated outreach selection to fit inside the 300-call daily limit under the 7:1 cost ratio.
+## Picking a model
+We tried nine models in Python with `Scikit-learn` and `XGBoost`. Logistic regression won, with a test ROC AUC of **0.8099**. We set its cutoff so the call list fits the 300-call limit.
 
-## The Result
-- Lowered modeled cost per 1,000 appointments from **$28,381** (no reminder calls) to **$12,995** (**54% lower**).
-- Caught **60%** of no-shows inside the 300-call daily cap.
-- Reached **0.81 test ROC AUC** (exact notebook value: 0.8099), the best of nine models tested.
+## What it saved
+- It caught **60%** of no-shows with about 281 calls per 1,000 appointments.
+- The modeled cost per 1,000 appointments was **$12,995**, against **$28,381** with no calls. That's **54% lower**.
+- Calling 300 patients at random would cost about **$23,150**, so most of the saving comes from choosing the right people.
+- Calling everyone would be cheaper on paper ($10,946), but it takes 1,000 calls a day.
 
-## How It Was Checked
-Ran a protected-attribute ablation check by removing age and insurance variables to limit sensitive data reliance. The prioritized daily outreach list stayed roughly 99% identical, confirming that scheduling history, lead time, and clinic workflow features drove the predictions.
+## Does it need age or insurance?
+We didn't want the call list to depend on a patient's age or insurance, so we took both out and ran it again. The list stayed about 99% the same.
 
-## Tools and Limits
-Built with Python, Scikit-learn, and XGBoost. All savings are modeled estimates from a university class case study on historical clinic records rather than a live hospital rollout.
+## Limits
+The savings are estimates from a class case. No clinic has used this.

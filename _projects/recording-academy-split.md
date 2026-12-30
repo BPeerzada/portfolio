@@ -1,27 +1,24 @@
 ---
-title: "Recording Academy website split evaluation"
-description: "Multi-year traffic evaluation across 1,857 daily rows (2017 to 2023) that caught an engagement drop left out of an AI-drafted executive memo."
+title: "Did splitting the Recording Academy website work?"
+description: "The Recording Academy split its website in two. I checked whether it worked, and found that an AI-written memo had left out the bad half of the answer."
 date: "2026-11-05"
 tags: ["Python", "Pandas", "Plotly"]
 ---
 
-## The Problem
-In February 2022, The Recording Academy split `recordingacademy.com` from `grammy.com`. Leadership needed to know whether the split improved steady engagement outside of annual award-night traffic spikes.
+## The question
+In February 2022, The Recording Academy split `recordingacademy.com` from `grammy.com`. The case asked whether the split helped on ordinary days, away from the traffic spike on award night. This was a Global Career Accelerator project.
 
-## What I Did
-Completed as a Global Career Accelerator Python case study:
+## The data
+I worked with six traffic files in Python (`Pandas` and `Plotly`), from 2017 into 2023. **1,857 of those days** came before the split, when both sites were one.
 
-- Merged six traffic CSV tables into **1,857 daily observation rows** covering 2017 through 2023 in Python (`Pandas` and `Plotly`).
-- Compared bounce rate and average visit time before and after the February 2022 split across both sites.
-- Audited an AI-written executive memo draft against the underlying site metrics before finalizing recommendations.
+## Before and after
+- On `recordingacademy.com`, fewer people left after one page (**41.58%** before, **33.67%** after). The average visit went from **102.85 to 128.50 seconds**.
+- On `grammy.com`, the average visit fell from **102.85 to 82.99 seconds**.
+- GRAMMY night brought **1.39M** visits, 43 times a normal day.
+- From April to June 2023, grammy.com had **1.43M** visitors. The American Music Awards site had **37.8K** over the same months.
 
-## The Result
-- Quantified broadcast seasonality: GRAMMY Show Night reached **1.39M daily visits** (43x the daily average), and Q2 2023 traffic (1.43M) far exceeded comparable windows like the AMAs (37.8K).
-- On `recordingacademy.com`, bounce rate improved from **41.58% to 33.67%** and average visit time rose from **102.85s to 128.50s**.
-- Caught a major omission in the AI memo: it celebrated the `recordingacademy.com` gain while leaving out that `grammy.com` visit time fell from **102.85s to 82.99s** post-split.
+## What the memo left out
+An AI-written memo reported the gain on recordingacademy.com but didn't clearly deal with the drop on grammy.com. I caught it by working out the averages again for each site and checking them against the memo.
 
-## How It Was Checked
-Recomputed pre-split and post-split averages separately for both domains in Pandas and checked every chart value against the executive summary text.
-
-## Tools and Limits
-Built with Python, Pandas, and Plotly for a portfolio case study using provided historical traffic extracts.
+## Limits
+The program supplied the traffic files.

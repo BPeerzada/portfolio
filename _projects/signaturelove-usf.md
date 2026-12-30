@@ -1,26 +1,25 @@
 ---
 title: "An internal app for recognition, feedback and HR issues"
-description: "Working full-stack prototype designed and built during my Compass Group Co-Op to modernize shift recognition, anonymous upward feedback, and role-based issue tracking."
+description: "A working app I designed and built during my Compass Group Co-Op. It covers recognition, anonymous ratings of leaders and issue tracking."
 date: "2026-12-18"
 tags: ["Next.js", "TypeScript", "PostgreSQL"]
 ---
 
-## The Problem
-Large hourly teams need fair recognition, safe ways to give upward feedback, and clear handoffs between shifts. Paper forms and scattered messages make it hard to track recognition consistently or let staff speak honestly without fear of being identified.
+## Why it's needed
+Recognition can be hard to track when it lives on paper forms and in scattered messages. Handoffs between shifts can get lost the same way. Staff also need a way to be honest about a leader without being identified.
 
-## What I Did
-I gathered input from HR, employees, and students, wrote the product and privacy rules, and built a working prototype using AI-assisted coding workflows paired with manual schema, logic, and security review:
+## What I built
+I talked to HR, employees and students, then wrote the product and privacy rules. I built the prototype with AI coding tools and reviewed the database design, logic and security myself.
 
-- Built a full-stack application in TypeScript, React, Next.js, PostgreSQL, Drizzle ORM, and Zod validation (50 database tables, 53 REST API routes, and 44 pages).
-- Separated non-spendable tier standing from spendable reward wallet points so redeeming rewards never lowers long-term recognition progress.
-- Locked anonymous upward feedback behind a 5-response minimum threshold so no one can guess who submitted an individual score.
-- Implemented role-based access so each role sees only what it needs, with changes to sensitive records logged in an audit trail.
+It's a full-stack app in TypeScript, React, Next.js, PostgreSQL, Drizzle ORM and Zod, with **50 database tables, 53 API routes and 44 pages**.
 
-## The Result
-Delivered a working prototype, a 13-slide interactive briefing, and a 2-minute narrated walkthrough demo as a pilot proposal for leadership.
+## Who can see what
+- Tier and points are tracked separately, so spending points never lowers your tier.
+- Leader ratings stay locked until **5 people** have answered, which makes it hard to guess who gave which score.
+- Each role sees only what it needs. Changes to sensitive records are logged.
 
-## How It Was Checked
-Verified core business rules, privacy locks, and role boundaries with 34 automated QA checks using sample data only.
+## Testing it
+**34 automated checks** test the business rules, the 5-response lock and what each role can see.
 
-## Tools and Limits
-Built with Next.js, TypeScript, PostgreSQL, Drizzle ORM, Zod, Docker, and automated QA checks. This is a working internal prototype and pilot proposal built with AI coding tools; it is not deployed in production, and all demos use sample data with company figures kept private.
+## Where it stands
+I presented the prototype to leadership as a pilot proposal, with 13 interactive slides and a 2-minute narrated demo. It has not been rolled out. The demos use sample data, and company figures stay private. The build also uses Docker.

@@ -20,7 +20,14 @@ const courier = Courier_Prime({
 export const metadata: Metadata = {
   title: "Burhan U Din Peerzada",
   description:
-    "Data and business analyst working in SQL, Python, R, and Tableau. B.S. in AI and Business Analytics at USF, May 2027.",
+    "USF senior looking for data, business and operations analyst roles. SQL, Python, R and Tableau. Available June 2027.",
+  metadataBase: new URL("https://bpeerzada.github.io"),
+  openGraph: {
+    title: "Burhan U Din Peerzada",
+    description:
+      "USF senior looking for data, business and operations analyst roles. SQL, Python, R and Tableau. Available June 2027.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

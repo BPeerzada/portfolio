@@ -32,61 +32,55 @@ const MORE_STUDIES = [
   {
     slug: "sunrise-hospital",
     color: "#3d6470",
-    meta: "USF Database & BI Project (Synthetic Data)",
+    meta: "USF database project (made-up data)",
     title: "Sunrise General Hospital Analytics",
-    stat: "7-table PostgreSQL ERD + 20,000 generated rows + live Tableau",
-    summary:
-      "Modeled 7 normalized tables with strict SQL check constraints, wrote a Python data generator, and published an interactive Tableau dashboard across 6 hospital departments.",
+    stat: "7 tables, about 20,000 made-up appointments, one dashboard",
+    summary: "I designed a PostgreSQL database for a fictional hospital, filled it using a Python script from class, and built a Tableau dashboard covering 6 departments.",
     tools: "PostgreSQL, Python, Tableau",
   },
   {
     slug: "intel-sustainability-sql",
     color: "#25424f",
-    meta: "Global Career Accelerator SQL Project (Simulated Data)",
-    title: "Intel Device Reuse Sustainability",
-    stat: "601,740 simulated records | >6-yr devices save ~2.5x energy",
-    summary:
-      "Joined inventory and impact tables via CTEs and regional window functions, quantifying 15.49M kWh/yr and 6,768.42 t CO2/yr in illustrative savings with Asia ~2.4x Europe.",
+    meta: "Global Career Accelerator SQL project (simulated data)",
+    title: "Intel Device Reuse",
+    stat: "Older devices saved about 2.5 times the energy",
+    summary: "I joined device and impact tables covering 601,740 records and compared savings by age and region. Carbon savings per device were about 2.4 times higher in Asia than in Europe.",
     tools: "SQL, PostgreSQL",
   },
   {
     slug: "capital-bikeshare-analytics",
     color: "#1f4833",
-    meta: "Global Career Accelerator Python Milestone",
-    title: "Capital Bikeshare Fleet Operations",
-    stat: "862,444 rides across 771 stations | 10.0 min median vs 18.28 mean",
-    summary:
-      "Preserved 15% dockless e-bike null IDs, mapped 5 PM (93,224) and 8 AM (53,780) commute surges, and flagged the bottom 20 stations (0.0118% volume) for rebalancing.",
+    meta: "Global Career Accelerator Python project",
+    title: "Capital Bikeshare Rides",
+    stat: "862,444 rides, 771 stations. The median ride was 10 minutes",
+    summary: "I found the commute peaks (5 PM and 8 AM) and the 20 least used stations. About 15% of rides had no station ID. Those were dockless e-bikes, so I kept them in the totals.",
     tools: "Python, Pandas, Plotly",
   },
   {
     slug: "recording-academy-split",
     color: "#7d3f2c",
-    meta: "Global Career Accelerator Python Case Study",
+    meta: "Global Career Accelerator Python case study",
     title: "Recording Academy Website Split",
-    stat: "1,857 daily rows (2017-2023) | 1.39M Show Night peak (43x avg)",
-    summary:
-      "Evaluated the Feb 2022 domain split (recordingacademy.com bounce 41.58% to 33.67%) and caught an AI memo draft leaving out grammy.com's visit-time drop (102.85s to 82.99s).",
+    stat: "The AI memo left out half the story",
+    summary: "The Recording Academy split its website in two in February 2022. Visits to recordingacademy.com got longer, but visits to grammy.com averaged 83 seconds, down from 103 on the old combined site. An AI-written memo skipped the second part, and I caught it.",
     tools: "Python, Pandas, Plotly",
   },
   {
     slug: "claims-fraud-credit-risk",
     color: "#7d3f2c",
-    meta: "USF Machine Learning & GCA SQL",
-    title: "Claims Fraud, Credit Risk & Venture SQL",
-    stat: "506/699 fraud cases caught | 29 -> 8 loan defaults | 27,000+ startups",
-    summary:
-      "Tuned XGBoost on 10,000 P&C claims (84.6% test accuracy, F1 0.767), shifted loan cutoff to p=0.29 under 5:1 costs, and screened 27,000+ Crunchbase records (7.01% vs 7.9%).",
+    meta: "USF machine learning and Global Career Accelerator SQL",
+    title: "Claims Fraud, Credit Risk & Startups",
+    stat: "Caught 506 of 699 fraud cases in the test data",
+    summary: "Three smaller projects: an XGBoost model for insurance fraud, a cost-based cutoff for approving loans, and a SQL search of 27,000+ startups to compare how often they close.",
     tools: "Python, XGBoost, PostgreSQL",
   },
   {
     slug: "operations-lp-forecasting",
     color: "#3d6470",
-    meta: "USF Quantitative Operations & Forecasting",
-    title: "Staffing LP & Seasonal Forecasting",
-    stat: "-13.4% modeled daily wages ($813/day) | RMSE cut 75.5%",
-    summary:
-      "Built 24/7 shift staffing, 6-week production ($1.11M min cost), and product-mix ($136,880 profit) linear programs in Excel Solver alongside R seasonal decomposition (R² 0.486 to 0.943).",
+    meta: "USF operations and forecasting classes",
+    title: "Staffing Plan & Seasonal Forecast",
+    stat: "A shift plan with 13.4% lower modeled wages",
+    summary: "I used Excel Solver to plan 24/7 shifts, six weeks of production and a product mix. In R, I added the seasonal pattern to a demand forecast, and the error dropped by 75.5%.",
     tools: "Excel Solver, R",
   },
 ];
@@ -95,27 +89,27 @@ const JOBS: [string, string, string][] = [
   [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
-    "Promoted twice in 9 months (Student Associate to Student Lead to Co-Op) within the USF campus dining division, Chartwells. Build internal software prototypes (SignatureLove USF), retention and referral business cases, multilingual HR/payroll AI rollout guides (English, Spanish, Haitian Creole, Brazilian Portuguese), Form I-9 compliance reviews, and vendor ROI comparisons. Selected for the national LAUNCH 2026 student leadership panel.",
+    "I started as a Student Associate in USF's dining division (Chartwells) and was promoted twice in nine months, to Student Lead and then to the Co-Op in October 2026. I built a prototype app called SignatureLove USF and made the business case for retention and referral pilots. I also reviewed Form I-9 records, compared training vendors on cost and return, and made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese. I was picked for the national LAUNCH 2026 student leadership panel.",
   ],
   [
     "Apr to Sep 2026",
     "Student Housing Services Clerk, USF Housing & Residential Education",
-    "Managed daily front-desk operations, key control, and package workflows across 1,000+ resident records in StarRez, KeyTrak, and Qualtrics under FERPA privacy rules.",
+    "I ran the front desk, checked keys in and out, and handled packages for 1,000+ residents. I used StarRez, KeyTrak and Qualtrics and followed FERPA privacy rules.",
   ],
   [
     "Sep 2025 to May 2026",
     "Peer Tutor (Analytics, Statistics & Accounting), Knack at USF Muma",
-    "Coached roughly 20 undergraduates per semester in Excel, Tableau, Python, R, Business Statistics, and Financial & Managerial Accounting.",
+    "I tutored about 20 students a semester in Excel, Tableau, Python, R, business statistics, and financial and managerial accounting.",
   ],
   [
     "Summer 2024",
     "IT Support Assistant, Acme Solutions (Remote)",
-    "Resolved 200+ school CRM and technical support tickets, built Excel tracking dashboards, and wrote troubleshooting guides.",
+    "I resolved 200+ CRM and tech support tickets for schools, built Excel dashboards to track them, and wrote troubleshooting guides.",
   ],
   [
     "Dec 2022 to Jan 2023",
     "Event Coordinator, Genius Career Consultancy",
-    "Coordinated a 24-day inter-school tournament with 200+ participants across 17 schools, managing participant eligibility checks and scheduling.",
+    "I coordinated a 24-day tournament for 17 schools and 200+ participants. I checked who was eligible and set the schedule.",
   ],
 ];
 
@@ -475,9 +469,7 @@ export function HomeExperience() {
               Peerzada
             </h1>
             <p>
-              I find where operations lose time and money, audit the data, and build the model or
-              tool that helps. Data, business, and applied AI analyst working in SQL, Python, R,
-              and Tableau.
+              I&apos;m a USF senior looking for data, business and operations analyst roles. I like finding out why something isn&apos;t working, then making it better. I work mostly in SQL, Python, R and Tableau.
             </p>
             <ul className="facts">
               <li>B.S. in AI and Business Analytics (STEM), USF Muma, May 2027</li>
@@ -535,38 +527,33 @@ export function HomeExperience() {
           <div>
             <h2>Analyze</h2>
             <p>
-              Join messy tables, catch data defects before modeling, and explain the tradeoff in
-              plain English.
+              I join messy tables and look for bad data before I build anything on it. Then I explain what I found in plain English.
             </p>
-            <b>SQL (PostgreSQL), Excel (Solver LP/IP, Scenario Modeling), Tableau (Certified), Power BI (basic)</b>
+            <b>SQL (PostgreSQL), Excel (Solver LP/IP, Scenario Modeling), Tableau (USF Citizen Data Science certificate), Power BI (basic)</b>
           </div>
           <div>
             <h2>Predict</h2>
             <p>
-              Build leak-free classification and forecasting models, then tune thresholds by what
-              each mistake actually costs.
+              I build models that forecast a number or flag a risk, and I set the cutoff by what each kind of mistake costs.
             </p>
             <b>Python (Pandas, Scikit-learn, XGBoost, Plotly), R (RStudio, Diagnostics, Time Series)</b>
           </div>
           <div>
             <h2>Build</h2>
             <p>
-              Turn analytical rules into reliable internal tools with strict validation, role
-              boundaries, and automated checks.
+              I turn a set of rules into a working internal tool, and I write automated checks for it.
             </p>
             <b>TypeScript, React 19, Next.js 15, PostgreSQL, Drizzle ORM, REST APIs, Zod, Docker, Git</b>
           </div>
         </div>
       </section>
 
-      {/* 3. Selected Work (6 Flagship Projects) */}
+      {/* 3. Selected Work (6 main projects) */}
       <section id="work" className="band">
         <div className="in">
           <h2>Selected work</h2>
           <p className="lead">
-            Six flagship projects spanning internal operations software, cost-sensitive machine
-            learning, fairness auditing, and statistical verification, followed by six deeper SQL,
-            BI, risk, and optimization case studies.
+            Six main projects first. Below them are six more in SQL, Tableau, risk and optimization.
           </p>
           <div className="idx">
             <a href="#p1">
@@ -576,7 +563,7 @@ export function HomeExperience() {
               <b>2</b>Turnover business case
             </a>
             <a href="#p3">
-              <b>3</b>Missed appointments (0.8099 AUC)
+              <b>3</b>Missed appointments
             </a>
             <a href="#p4">
               <b>4</b>Production early warning
@@ -606,8 +593,7 @@ export function HomeExperience() {
                 <div className="res" aria-live="polite">
                   {responses < 5 ? (
                     <span>
-                      <b>Locked.</b> {responses} of 5 responses in. Nobody can see scores yet, so
-                      nobody can guess who said what.
+                      <b>Locked.</b> {responses} of 5 responses in. Nobody can see scores yet, which makes it hard to guess who said what.
                     </span>
                   ) : (
                     [
@@ -631,25 +617,23 @@ export function HomeExperience() {
                 </button>
               </div>
               <p className="n">
-                Interactive privacy-lock demo built for this page with sample scores only.
+                A small demo I made for this page. The scores are made up.
               </p>
             </div>
             <div>
               <small>Compass Group, 2026. Working prototype designed and built by me</small>
-              <h3>SignatureLove USF: internal recognition, feedback and shift operations</h3>
+              <h3>SignatureLove USF: an app for recognition, feedback and shift operations</h3>
               <p>
-                Gathered requirements from HR, employees, and students, designed the privacy and
-                access rules, and built a working full-stack prototype using AI-assisted coding
-                workflows paired with manual schema and logic review.
+                I asked HR, employees and students what they needed, then wrote the rules for who can see what. I built the prototype with AI coding tools and reviewed the database design and logic myself.
               </p>
               <ul>
-                <li>50 relational tables, 53 REST APIs, 44 App Router pages, and 34 automated QA checks</li>
-                <li>Separates non-spendable tier standing from spendable wallet points; locks upward ratings until 5 responses arrive</li>
-                <li>Role-based access with immutable audit logging; delivered with a 13-slide leadership briefing and 2-minute demo</li>
+                <li>It has 50 database tables and 44 pages, and 34 automated checks test the rules</li>
+                <li>Spending your points never lowers your tier, and ratings of a leader stay hidden until 5 people have answered</li>
+                <li>Each role sees only what it needs. I presented it to leadership with 13 slides and a 2-minute demo</li>
               </ul>
               <p className="tools">Next.js 15, React 19, TypeScript, PostgreSQL 17, Drizzle ORM, Zod</p>
               <Link className="go2" href="/projects/signaturelove-usf">
-                Read the full architecture case study
+                Read the full case study
               </Link>
             </div>
           </article>
@@ -664,36 +648,34 @@ export function HomeExperience() {
               <ol className="steps">
                 <li>
                   <b>Ask</b>
-                  <span>Where and why are hourly staff leaving across shifts and roles?</span>
+                  <span>Which shifts and roles are people leaving, and why?</span>
                 </li>
                 <li>
                   <b>Price</b>
-                  <span>What does it really cost to recruit, onboard, and train a replacement?</span>
+                  <span>What does it cost to hire and train a replacement?</span>
                 </li>
                 <li>
                   <b>Propose</b>
-                  <span>What targeted retention and referral pilots can lower replacement volume?</span>
+                  <span>What could we try so fewer people leave?</span>
                 </li>
                 <li>
                   <b>Compare</b>
-                  <span>Does conservative scenario savings justify the pilot budget?</span>
+                  <span>Even in the low estimate, do the savings cover the pilot?</span>
                 </li>
               </ol>
             </div>
             <div>
-              <small>Compass Group, 2026. Operations strategy business case</small>
-              <h3>Put a structured price on hourly turnover, then pitched a pilot to lower it</h3>
+              <small>Compass Group, 2026. Business case for leadership</small>
+              <h3>Worked out what hourly turnover costs, then pitched a pilot to lower it</h3>
               <p>
-                Turnover is easy to feel on the floor and hard to price in a leadership deck. I
-                built the replacement-cost framework, designed retention and referral pilot options
-                around it, and presented the business case to campus leadership.
+                When an hourly worker leaves, someone has to hire and train the next one. I worked out what that costs, designed retention and referral pilots around it, and presented the case to campus leadership.
               </p>
               <ul>
-                <li>Separated direct hiring costs from full hiring plus first-week training costs</li>
-                <li>Presented low and high sensitivity scenarios so the pitch never leaned on a single point estimate</li>
-                <li>Internal company figures and budgets are kept strictly private</li>
+                <li>I priced it two ways: hiring costs alone, and hiring plus the first week of training</li>
+                <li>I showed a low and a high estimate so leadership could see the range</li>
+                <li>The figures belong to the company, so they aren&apos;t shown here</li>
               </ul>
-              <p className="tools">Cost modeling, scenario analysis, pilot design, executive pitch</p>
+              <p className="tools">Cost modeling, scenario analysis, pilot design, presenting to campus leadership</p>
             </div>
           </article>
 
@@ -718,23 +700,21 @@ export function HomeExperience() {
                 <i style={{ width: "45.8%" }} />
               </div>
               <p className="n">
-                USF class case with 22-clinic dataset under 7:1 asymmetric costs ($15 call vs. $105 miss).
+                USF class case with 22 dental offices. An unneeded call costs $15 and a missed appointment costs $105.
               </p>
             </div>
             <div>
               <small>USF, 2026. Team of four</small>
               <h3>Cut the modeled cost of missed appointments by 54%</h3>
               <p>
-                Clinics can only make 300 reminder calls a day. We fixed five upstream data defects,
-                removed 28 duplicate training rows (3,030 to 3,002), benchmarked nine models, and
-                ranked patients by expected no-show cost.
+                The front desks can make about 300 reminder calls a day, so the question is who to call. We cleaned the data, tried nine models, and used the best one to pick the patients most likely to miss.
               </p>
               <ul>
-                <li>Caught <b>60%</b> of no-shows inside the 300-call daily limit</li>
-                <li><b>0.8099</b> held-out test ROC AUC, best of nine models tested</li>
-                <li>Protected-attribute ablation left out age and insurance with <b>~99%</b> call-list overlap</li>
+                <li>It caught <b>60%</b> of no-shows and stayed inside the 300-call limit</li>
+                <li>Logistic regression won, with a test ROC AUC of <b>0.81</b></li>
+                <li>We reran it without age and insurance. The call list stayed about <b>99%</b> the same</li>
               </ul>
-              <p className="tools">Python, Scikit-learn, XGBoost, cost-sensitive thresholding</p>
+              <p className="tools">Python, Scikit-learn, XGBoost, cost-based cutoffs</p>
               <Link className="go2" href="/projects/healthcare-noshow-ml">
                 Read the full case study
               </Link>
@@ -751,7 +731,7 @@ export function HomeExperience() {
               <b className="t">Missed targets caught early, out of 68</b>
               <div>
                 <p>
-                  Our tuned Random Forest: <b>49</b> (72.1% recall)
+                  Our random forest: <b>49</b> (72.1% recall)
                 </p>
                 <div className="dots" aria-hidden="true">
                   {Array.from({ length: 68 }, (_, i) => (
@@ -761,7 +741,7 @@ export function HomeExperience() {
               </div>
               <div>
                 <p>
-                  Logistic Regression baseline: <b>21</b> (30.9% recall)
+                  Logistic regression baseline: <b>21</b> (30.9% recall)
                 </p>
                 <div className="dots" aria-hidden="true">
                   {Array.from({ length: 68 }, (_, i) => (
@@ -770,23 +750,21 @@ export function HomeExperience() {
                 </div>
               </div>
               <p className="n">
-                1,197 factory team-days. Tradeoff: 65 false alarms against 11 for the baseline.
+                Public factory data. The tradeoff: 65 false alarms, against 11 for the baseline.
               </p>
             </div>
             <div>
               <small>USF, 2026. Team of three</small>
               <h3>Caught more than twice as many missed production targets</h3>
               <p>
-                Trained strictly on past days (943 train) and tested on future chronological days
-                (254 test, 26.9% miss rate) comparing Logistic Regression, Random Forest, and KNN
-                with zero time leakage.
+                We trained on earlier days and tested on later ones, the way a real factory would use it. We compared logistic regression, random forest and KNN.
               </p>
               <ul>
-                <li>Lifted recall <b>+41.2 pp</b> (31% to 72%, F1 0.5385) with 5,000 paired bootstrap CI (-0.0288 to +0.2776)</li>
-                <li>Owned the fairness audit exposing Finishing (<b>84.9%</b>) vs. Sewing (<b>26.7%</b>) recall disparity</li>
-                <li>Scoped a four-week shadow-mode pilot with supervisor overrides before operational rollout</li>
+                <li>It caught <b>72%</b> of missed targets. The baseline caught <b>31%</b></li>
+                <li>I led the fairness review. It caught <b>84.9%</b> of misses in Finishing but only <b>26.7%</b> in Sewing</li>
+                <li>So I recommended a four-week trial where it runs in the background and supervisors decide</li>
               </ul>
-              <p className="tools">Python, Scikit-learn, expanding-window validation, fairness auditing</p>
+              <p className="tools">Python, Scikit-learn, time-based testing, fairness review</p>
               <Link className="go2" href="/projects/garment-production-ml">
                 Read the full case study
               </Link>
@@ -804,9 +782,7 @@ export function HomeExperience() {
           </p>
           <h2>You be the inspector</h2>
           <p className="lead">
-            I led a five-person USF team across 2,200 historical machining runs (4.9% defect rate,
-            108 defects) and tuned an interpretable logistic router in Python to catch 91% of bad
-            parts, up from 68%. Now it is your call on the 440-part test set (22 bad):
+            I led a five-person class team. We built a balanced logistic regression in Python that caught 68% of bad parts at the usual 50% cutoff. Lowering the cutoff to 20% caught 91%. The catch is that it stopped 272 good parts, up from 115. Now you pick the cutoff. There are 440 test parts, and 22 are bad:
           </p>
           <div className="insp">
             <div>
@@ -848,7 +824,7 @@ export function HomeExperience() {
 
             <div>
               <label htmlFor="cut">
-                Flag a part when its risk is over{" "}
+                Flag a part when its score is over{" "}
                 <output htmlFor="cut">{cutoffPct}%</output>
               </label>
               <input
@@ -883,19 +859,18 @@ export function HomeExperience() {
 
           <div className="insp-facts">
             <div>
-              <b>2.35x & 1.93x odds ratios</b>
-              Machine age (2.35x) and prior shift failures (1.93x) drove defect risk in our balanced
-              logistic regression.
+              <b>What went with defects</b>
+              Older machines and earlier shift failures. Their odds ratios were 2.35 and 1.93.
             </div>
             <div>
-              <b>3-tier human inspection routing</b>
-              Scoped high (&gt;=0.30), medium (0.10 to 0.30), and low (&lt;0.10) lanes so human
-              inspectors stay in control.
+              <b>Who gets inspected</b>
+              We split parts by score: high (0.30 and up), medium (0.10 to 0.30) and low (under 0.10). An
+              inspector still makes the call.
             </div>
             <div>
-              <b>Class case assumptions</b>
-              Fictional manufacturer; priced a missed defect at $250,000 and a false alarm at $55.
-              Which dots light up is illustrative.
+              <b>The data</b>
+              2,200 machining records, 108 of them defects (4.9%). The manufacturer is fictional. The case prices a missed defect at $250,000 and a false
+              alarm at $55. The counts are real, but which dot is which part is not.
             </div>
           </div>
         </div>
@@ -911,27 +886,27 @@ export function HomeExperience() {
             </p>
             <h2>Catch what the AI missed</h2>
             <p className="lead">
-              An AI wrote a confident sales report on bad data across 700 raw records (685 working).
-              I rebuilt the regression in R using VIF, Breusch-Pagan, and Cook&apos;s distance,
-              audited 15 claims, and proved 11 were wrong. Two of these rows broke the model. Tap
-              them.
+              An AI tool wrote a sales report from a file with bad data in it. I redid the regression in R and checked all 15 of its claims. 11 were wrong. Two of these rows broke the model. Tap them.
             </p>
             <p className="lead">
               <b>R, RStudio, regression diagnostics. Solo project, USF 2026.</b>
+            </p>
+            <p className="lead">
+              My program encourages us to use AI, so a lot of the work is judging what it gives you.
+              The hard part is making sure the numbers are right, so I check them by hand.
             </p>
             <p id="fit" aria-live="polite">
               {auditMsg.done ? (
                 <>
                   {auditMsg.text} With both fixed, the model went from explaining about 1% of the
-                  differences in sales to <b>64%</b> (R&sup2; 0.009 to 0.6415; residual SE dropped
-                  from $25,210k to $75.05k).
+                  differences in sales to <b>64%</b>. Its typical error fell from about $25.2 million to about $75,000.
                 </>
               ) : (
                 auditMsg.text
               )}
             </p>
             <Link className="go2" href="/projects/ai-regression-audit-r">
-              Read the full statistical audit
+              Read the full case study
             </Link>
           </div>
           <div>
@@ -964,8 +939,7 @@ export function HomeExperience() {
               })}
             </div>
             <p className="fine">
-              The two errors (70-year tenure and $660M unit typo) are real from the assignment
-              dataset. The other rows are samples made for this interactive check.
+              The 70 years and the $660M are real errors from the assignment data. I made up the other rows for this demo.
             </p>
           </div>
         </div>
@@ -974,11 +948,9 @@ export function HomeExperience() {
       {/* 6. More Deep Case Studies (Rich Full-Width Cut-Paper Grid) */}
       <section id="more-work" className="band" style={{ background: "#fbf4e6" }}>
         <div className="in">
-          <h2>More analytics, SQL and risk case studies</h2>
+          <h2>More projects in SQL, Tableau and risk</h2>
           <p className="lead">
-            Six additional verified USF coursework and Global Career Accelerator projects covering
-            PostgreSQL databases, Tableau BI, fleet operations, digital analytics, fraud triage, and
-            linear programming.
+            Six more projects from USF classes and the Global Career Accelerator program.
           </p>
           <div className="study-grid">
             {MORE_STUDIES.map((s) => (
@@ -1014,9 +986,9 @@ export function HomeExperience() {
               dangerouslySetInnerHTML={{ __html: SCENES.riverInner }}
             />
             <div>
-              <h2>Experience &amp; Credentials</h2>
+              <h2>Experience and education</h2>
               <p>
-                I&apos;m from Kashmir, based in Tampa, and open to relocating anywhere in the US.
+                I&apos;m from Kashmir, I live in Tampa, and I can move anywhere in the US.
               </p>
               <ul className="job">
                 {JOBS.map(([dates, role, summary]) => (
@@ -1032,7 +1004,7 @@ export function HomeExperience() {
 
               <div className="cred-grid">
                 <div className="cred-box">
-                  <h3>Education &amp; Honors</h3>
+                  <h3>Education and honors</h3>
                   <p>
                     <b>University of South Florida, Muma College of Business</b>
                   </p>
@@ -1043,7 +1015,7 @@ export function HomeExperience() {
                   </p>
                 </div>
                 <div className="cred-box">
-                  <h3>Certifications, Campus &amp; Languages</h3>
+                  <h3>Certifications, clubs and languages</h3>
                   <p>
                     <b>Certifications:</b> USF Citizen Data Science (Tableau), Global Career
                     Accelerator (Querying Data SQL, Python &amp; Data, AI Professional Skills)

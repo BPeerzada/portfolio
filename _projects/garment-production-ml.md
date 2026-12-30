@@ -1,26 +1,28 @@
 ---
 title: "Caught more than twice as many missed production targets"
-description: "Leak-free expanding-window ML (USF team of three) on 1,197 factory team-days, lifting recall from 31% to 72% alongside a fairness and privacy review."
+description: "Our team of three built a model that warns when a factory team is likely to miss its daily target. It caught 72% of the misses. The baseline caught 31%."
 date: "2026-12-08"
 tags: ["Python", "Scikit-learn"]
 ---
 
-## The Problem
-Factory supervisors need early warning before a production team misses its daily output target (26.9% miss rate across 1,197 team-days in public garment manufacturing data). Standard random train/test splits leak future shifts into training and overstate real performance.
+## The question
+Can you tell ahead of time that a production team will miss its target? In this public garment factory data, teams missed on 26.9% of 1,197 team-days.
 
-## What I Did
-Working in a three-person USF team:
+## Testing it fairly
+If you split the data at random, the model learns from days that come after the ones it's tested on. So we split by date, with 943 team-days for training and the 254 that came after for testing. Inside the training days, we tuned on earlier dates and checked on later ones.
 
-- Built a chronological expanding-window split (943 training team-days, 254 later test team-days) comparing Logistic Regression, Random Forest, and K-Nearest Neighbors in Python (`Scikit-learn`).
-- Led the fairness, privacy, and operational pilot review, breaking down recall by department and scoping supervisor guardrails.
+We compared logistic regression, random forest and K-nearest neighbors in `Scikit-learn`.
 
-## The Result
-- Tuned Random Forest caught **49 of 68** missed production targets on the test window, up from **21 of 68** for the Logistic Regression baseline.
-- Raised recall from **31%** to **72%** (F1 0.5385).
-- Tradeoff made explicit: the model also raised **65 false alarms against 11** for the baseline.
+## What it caught
+- The random forest caught **49 of 68** missed targets (72%). The logistic regression baseline caught **21** (31%).
+- It also raised more false alarms: **65, against 11** for the baseline.
+- F1, which balances the two, went from about 0.42 to 0.5385.
 
-## How It Was Checked
-Tested statistical stability with 5,000 paired date-bootstrap resamples (95% CI: -0.0288 to +0.2776) and audited recall across departments, exposing a large gap between Finishing (84.9% recall) and Sewing (26.7% recall). Based on that gap, I recommended a four-week shadow trial with supervisor overrides before anyone relies on alerts.
+## How sure are we?
+Not fully. We resampled the test dates 5,000 times to see how steady the F1 gain was. The 95% range ran from -0.0288 to +0.2776. That includes zero, and there were only 12 test dates, so it needs more data.
 
-## Tools and Limits
-Built with Python and Scikit-learn (Logistic Regression, Random Forest, and KNN). This was a university class project on public factory data; the model never warned real supervisors.
+## Who it works for, and who it doesn't
+I led the fairness and privacy review. The model caught 84.9% of misses in Finishing but only 26.7% in Sewing. Because of that, I recommended a four-week trial where supervisors can overrule it before anyone relies on the alerts.
+
+## Limits
+This was a class project on public data. No factory has used it.

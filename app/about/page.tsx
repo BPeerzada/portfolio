@@ -12,27 +12,27 @@ const JOBS: [string, string, string][] = [
   [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
-    "Promoted twice in 9 months (Student Associate to Student Lead to Co-Op) within USF's campus dining division, Chartwells. Built SignatureLove USF (working Next.js, TypeScript, and PostgreSQL prototype for recognition, anonymous leader feedback, and role-based access), developed turnover and retention business cases for leadership, reviewed Form I-9 compliance records, localized multilingual HR/payroll AI assistant rollout guides (English, Spanish, Haitian Creole, Brazilian Portuguese), and compared training vendors on cost and return. Selected for the national Chartwells LAUNCH 2026 student leadership panel.",
+    "I started as a Student Associate in USF's dining division (Chartwells) and was promoted twice in nine months, to Student Lead and then to the Co-Op in October 2026. I built SignatureLove USF, a working prototype for recognition, anonymous leader feedback and role-based access, in Next.js, TypeScript and PostgreSQL. I made the business case for retention and referral pilots. I also reviewed Form I-9 records, compared training vendors on cost and return, and made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese. I was picked for the national Chartwells LAUNCH 2026 student leadership panel.",
   ],
   [
     "Apr to Sep 2026",
     "Student Housing Services Clerk, USF Housing & Residential Education",
-    "Managed daily front-desk operations, key-control security, and resident package workflows across 1,000+ resident records using StarRez, KeyTrak, and Qualtrics under FERPA compliance.",
+    "I ran the front desk, checked keys in and out, and handled packages for 1,000+ residents. I used StarRez, KeyTrak and Qualtrics and followed FERPA privacy rules.",
   ],
   [
     "Sep 2025 to May 2026",
-    "Peer Tutor (Analytics, Statistics & Accounting), Knack | USF Muma",
-    "Coached roughly 20 undergraduates per semester across Excel, Tableau, Python, R, Business Statistics, and Financial & Managerial Accounting.",
+    "Peer Tutor (Analytics, Statistics & Accounting), Knack at USF Muma",
+    "I tutored about 20 students a semester in Excel, Tableau, Python, R, business statistics, and financial and managerial accounting.",
   ],
   [
     "Jun to Aug 2024",
     "IT Support Assistant, Acme Solutions (Remote)",
-    "Resolved 200+ school CRM and technical support tickets while building Excel status dashboards and troubleshooting guides.",
+    "I resolved 200+ CRM and tech support tickets for schools, built Excel dashboards to track them, and wrote troubleshooting guides.",
   ],
   [
     "Dec 2022 to Jan 2023",
     "Event Coordinator, Genius Career Consultancy",
-    "Coordinated a 24-day inter-school tournament with 200+ participants across 17 schools, overseeing participant verification and compliance workflows.",
+    "I coordinated a 24-day tournament for 17 schools and 200+ participants. I checked who was eligible and set the schedule.",
   ],
 ];
 
@@ -56,10 +56,22 @@ export default function AboutPage() {
             <div>
               <h1 style={{ fontSize: "clamp(36px, 4.8vw, 56px)" }}>Burhan U Din Peerzada</h1>
               <p>
-                I&apos;m from Kashmir, based in Tampa, and open to relocating anywhere in the US.
-                I study Artificial Intelligence and Business Analytics at the University of South
-                Florida Muma College of Business (graduating May 2027) and focus on SQL analytics,
-                cost-sensitive machine learning, statistical auditing, and practical internal tools.
+                I&apos;m from Kashmir, I live in Tampa, and I can move anywhere in the US. I&apos;m a
+                senior at USF&apos;s Muma College of Business, studying Artificial Intelligence and
+                Business Analytics, and I graduate in May 2027.
+              </p>
+              <p>
+                I&apos;ve always had an eye for detail and patterns. When something goes wrong, I want
+                to find out why. I also like improving things, whether that means adjusting them,
+                improvising with what I have or making something new. I like this field because it
+                lets me do all of that and take on many roles at once.
+              </p>
+              <p>
+                My program encourages us to use AI for analytics, so a lot of the work is judging
+                what it gives you. The hard part has been making sure its numbers are right. I check
+                results by hand, and sometimes the math gets complex. On team projects, the
+                challenge was sometimes bringing everyone&apos;s ideas into one project and agreeing
+                on a workflow.
               </p>
               <div className="acts">
                 <a className="btn go" href="/portfolio/resume.pdf">
@@ -97,7 +109,7 @@ export default function AboutPage() {
 
       <section className="band" style={{ background: "#ffffff" }}>
         <div className="in">
-          <h2>Education, Honors &amp; Verified Skills</h2>
+          <h2>Education, honors and skills</h2>
           <div className="cred-grid" style={{ marginTop: 28 }}>
             <div className="cred-box" style={{ background: "#fbf4e6" }}>
               <h3>University of South Florida, Muma College of Business</h3>
@@ -117,7 +129,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="cred-box" style={{ background: "#fbf4e6" }}>
-              <h3>Certifications, Campus Leadership &amp; Languages</h3>
+              <h3>Certifications, clubs and languages</h3>
               <p>
                 <b>Certifications:</b> USF Citizen Data Science Certificate (Tableau), Global
                 Career Accelerator (Querying Data SQL, Python &amp; Data, AI Professional Skills)
@@ -134,24 +146,24 @@ export default function AboutPage() {
 
           <div className="tri" style={{ marginTop: 44 }}>
             <div>
-              <h2>Data &amp; Modeling</h2>
-              <p>Relational querying, statistical diagnostics, forecasting, and optimization.</p>
+              <h2>Data and models</h2>
+              <p>Queries, regression checks, forecasts and optimization.</p>
               <b>
                 SQL (PostgreSQL), Python (Pandas, Scikit-learn, XGBoost, Plotly), R (RStudio),
                 Excel (Solver LP/IP, Scenario Modeling)
               </b>
             </div>
             <div>
-              <h2>BI &amp; Operations</h2>
-              <p>Executive dashboards, residential/campus operations systems, and workflow audits.</p>
-              <b>Tableau (Certified), Power BI (basic), StarRez, KeyTrak, Qualtrics, CaterTrax</b>
+              <h2>Dashboards and operations</h2>
+              <p>Dashboards, plus the systems I used at work in housing and dining.</p>
+              <b>Tableau (USF Citizen Data Science certificate), Power BI (basic), StarRez, KeyTrak, Qualtrics, CaterTrax</b>
             </div>
             <div>
-              <h2>Engineering &amp; AI</h2>
-              <p>Full-stack prototyping, schema validation, and audited AI workflows.</p>
+              <h2>Software and AI</h2>
+              <p>I build prototypes with AI coding tools and check what they produce.</p>
               <b>
                 TypeScript, React 19, Next.js 15, Drizzle ORM, REST APIs, Zod, Docker, Git,
-                Structured AI Workflows (Claude, ChatGPT, Gemini)
+                AI tools (Claude, ChatGPT, Gemini)
               </b>
             </div>
           </div>

@@ -1,27 +1,24 @@
 ---
-title: "Insurance fraud triage, credit risk, and venture screening"
-description: "Three quantitative risk projects: XGBoost fraud triage catching 506 of 699 fraud cases, cost-sensitive loan thresholding, and a 27,000+ startup SQL screen."
+title: "Insurance fraud, loan risk and startup closures"
+description: "Three smaller projects about risk. One flags insurance fraud, one sets a cutoff for loans, and one uses SQL to compare how often startups close."
 date: "2026-12-01"
 tags: ["Python", "XGBoost", "SQL"]
 ---
 
-## The Problem
-Fraud investigation teams and credit underwriters face lopsided error costs. Missing a fraudulent claim or bad loan costs far more than reviewing a legitimate one, so default 0.50 cutoffs misallocate review capacity.
+Two of these came from my USF machine learning class. The third was a Global Career Accelerator SQL project.
 
-## What I Did
-Completed across USF machine learning coursework and a Global Career Accelerator SQL project:
+## Insurance fraud (Python, XGBoost)
+I trained four models on 10,000 property and casualty claims, 35.0% of them fraud. In cross-validation, a decision tree got 79.8% right, AdaBoost 82.8%, random forest 83.7% and tuned XGBoost 85.1%.
 
-- **Insurance Fraud Triage (Python, XGBoost):** Modeled 10,000 property and casualty claim referrals (35.0% historical fraud rate), benchmarking Decision Tree (79.8%), AdaBoost (82.8%), Random Forest (83.7%), and tuned XGBoost (85.1% cross-validation accuracy).
-- **Credit Risk Thresholding (Python, Scikit-learn):** Modeled 2,000 personal loans (26.9% default rate) under a 5:1 default cost ratio ($3K false positive vs. $15K false negative), shifting the cutoff to p = 0.29.
-- **Cleantech Venture Risk (PostgreSQL):** Screened 27,000+ startup funding records using structured `WHERE`, `AND/OR`, and `ILIKE` queries to separate capital size from failure rate.
+On **2,000 claims the model had not seen**, XGBoost caught **506 of 699** fraud cases (72.4%) and wrongly flagged 115 of 1,301 good claims. Accuracy was 84.6%, precision 81.5% and F1 0.767.
 
-## The Result
-- On the untouched **2,000-claim test set**, tuned XGBoost caught **506 of 699** fraud cases (84.6% accuracy, 81.5% precision, 72.4% recall, F1 0.767) while limiting false referrals to 115 of 1,301 legitimate claims.
-- On the credit loan test set, lowering the threshold cut missed defaults from **29 down to 8**, reducing modeled test error cost from $699K to $693K.
-- In the Crunchbase SQL screen, cleantech startups showed a **7.01% closure rate** across 898 firms, lower than the 7.9% dataset baseline.
+## Which loans to approve (Python, Scikit-learn)
+I used 2,000 personal loans, 26.9% of which defaulted. In the case, turning down a good borrower costs $3K and missing a default costs $15K, so I lowered the cutoff to 0.29.
 
-## How It Was Checked
-Evaluated fraud and credit models on untouched holdout test sets rather than training splits, and verified SQL counts across full table filters.
+On the test loans, missed defaults fell from **29 to 8**, but the model also turned down about 100 more good borrowers. The total cost barely moved, from $699K to $693K. 
 
-## Tools and Limits
-Built with Python, XGBoost, Scikit-learn, and PostgreSQL on course and portfolio datasets rather than live insurer or lender books.
+## Do cleantech startups close more often? (PostgreSQL)
+I searched 27,000+ Crunchbase records with `WHERE`, `AND/OR` and `ILIKE` filters. **7.01%** of 898 cleantech startups had closed, against 7.9% of all the startups in the data. That gap is small enough to be chance.
+
+## Limits
+The data came from class and program assignments, not from a real insurer or lender.

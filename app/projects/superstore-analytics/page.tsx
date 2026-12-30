@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const metadata = {
   title: "Retail Performance Analytics | Burhan U Din Peerzada",
   description:
-    "Archived coursework project exploring retail sales, discount impact, and customer segments in Tableau and Python.",
+    "An early class project on retail sales by customer group and category, in Tableau and Python.",
 };
 
 export default function SuperstoreProjectPage() {
@@ -28,10 +28,9 @@ export default function SuperstoreProjectPage() {
 
             <div className="cs-hero-grid">
               <div className="cs-hero-fig">
-                <b className="t">Retail segmentation and discount exploration</b>
+                <b className="t">Sales by customer group and category</b>
                 <p className="n">
-                  Early USF coursework dashboard built on an educational retail dataset using
-                  Python and Tableau Public.
+                  An early USF class project on a practice dataset.
                 </p>
               </div>
               <div className="cs-hero-copy">
@@ -40,8 +39,7 @@ export default function SuperstoreProjectPage() {
                 </small>
                 <h1>Retail Performance Analytics</h1>
                 <p>
-                  Explored sales volume, segment behavior, and product categories in an educational
-                  retail transaction dataset, then published an interactive Tableau dashboard.
+                  I looked at sales by customer group and product category, then built a Tableau dashboard.
                 </p>
                 <p
                   style={{
@@ -62,21 +60,19 @@ export default function SuperstoreProjectPage() {
       <section className="cs-body-band">
         <div className="in">
           <div className="cs-prose">
-            <h2>The Problem</h2>
+            <h2>The assignment</h2>
             <p>
-              Retail teams often trade away margin through heavy discounting without seeing which
-              segments or product categories stay profitable. This coursework assignment focused on
-              segmenting buyers and visualizing regional and category trends.
+              The task was to group customers and show sales by region and category.
             </p>
 
-            <h2>What I Did</h2>
+            <h2>What I did</h2>
             <ul>
-              <li>Cleaned missing values and standardized date and category types in Python.</li>
-              <li>Segmented customers across Regular, New, and Premium tiers.</li>
-              <li>Published an interactive Tableau Public workbook for category and region filters.</li>
+              <li>I cleaned up missing values, dates and categories in Python.</li>
+              <li>I grouped customers as Regular, New or Premium.</li>
+              <li>I published a Tableau dashboard you can filter by category and region.</li>
             </ul>
 
-            <h2>Interactive Tableau Dashboard</h2>
+            <h2>The dashboard</h2>
           </div>
 
           <div
@@ -96,8 +92,7 @@ export default function SuperstoreProjectPage() {
           <div className="cs-prose" style={{ marginTop: 40 }}>
             <h2>Tools and Limits</h2>
             <p>
-              Built with Python and Tableau Public on an educational dataset. This is an early
-              coursework project kept online for reference.
+              Built with Python and Tableau Public. I keep it online as an example of my early work.
             </p>
           </div>
         </div>
