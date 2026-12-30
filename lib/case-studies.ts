@@ -116,7 +116,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     tools: "Python, Pandas, Plotly",
     facts: [
       ["Data", "Six traffic files, 2017 into 2023"],
-      ["GRAMMY night", "1.39M visits"],
+      ["Awards nights", "1.39M visitors on average"],
       ["What got better", "Longer visits on recordingacademy.com"],
       ["What the memo missed", "Shorter visits on grammy.com"],
     ],

@@ -860,12 +860,13 @@ export function HomeExperience() {
           <div className="insp-facts">
             <div>
               <b>What went with defects</b>
-              Older machines and earlier shift failures. Their odds ratios were 2.35 and 1.93.
+              Machine age came first. Each extra 6 years or so (one standard deviation) multiplied the
+              odds of a defect by 2.35. Earlier failures on the same shift came next, at 1.93 per
+              standard deviation.
             </div>
             <div>
               <b>Who gets inspected</b>
-              We split parts by score: high (0.30 and up), medium (0.10 to 0.30) and low (under 0.10). An
-              inspector still makes the call.
+              We split parts by score: high (0.30 and up), medium (0.10 to 0.30) and low (under 0.10). Every part still gets inspected. The score decides how closely.
             </div>
             <div>
               <b>The data</b>

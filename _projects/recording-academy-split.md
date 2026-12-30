@@ -14,7 +14,7 @@ I worked with six traffic files in Python (`Pandas` and `Plotly`), from 2017 int
 ## Before and after
 - On `recordingacademy.com`, fewer people left after one page (**41.58%** before, **33.67%** after). The average visit went from **102.85 to 128.50 seconds**.
 - On `grammy.com`, the average visit fell from **102.85 to 82.99 seconds**.
-- GRAMMY night brought **1.39M** visits, 43 times a normal day.
+- On awards nights, the site averaged **1.39M** visitors, 43 times an ordinary day.
 - From April to June 2023, grammy.com had **1.43M** visitors. The American Music Awards site had **37.8K** over the same months.
 
 ## What the memo left out
