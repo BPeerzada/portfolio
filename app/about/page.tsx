@@ -179,7 +179,7 @@ export default function AboutPage() {
               <h2>Software and AI</h2>
               <p>Prototypes built with AI coding tools, with the output reviewed by hand.</p>
               <b>
-                TypeScript, PostgreSQL, REST APIs, Git, AI tools (Claude, ChatGPT, Gemini)
+                TypeScript, PostgreSQL, REST APIs, Git, AI workflows (Claude, Gemini)
               </b>
             </div>
           </div>
