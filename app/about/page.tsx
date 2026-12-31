@@ -166,7 +166,7 @@ export default function AboutPage() {
               <h2>Software and AI</h2>
               <p>I build prototypes with AI coding tools and check what they produce.</p>
               <b>
-                TypeScript, PostgreSQL, REST APIs, Git, AI tools (Claude, ChatGPT, Gemini)
+                TypeScript, PostgreSQL, REST APIs, Git, AI workflows (Claude, Gemini)
               </b>
             </div>
           </div>
