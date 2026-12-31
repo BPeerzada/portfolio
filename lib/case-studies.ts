@@ -11,7 +11,7 @@ export interface CaseStudyMeta {
 export const CASE_STUDIES: CaseStudyMeta[] = [
   {
     slug: "signaturelove-usf",
-    tab: "Project 1 of 4",
+    tab: "Project 4 of 4",
     label: "Recognition and feedback app",
     color: "#3d6470",
     context: "Compass Group, 2026. Working prototype designed and built by me.",
@@ -25,7 +25,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   },
   {
     slug: "healthcare-noshow-ml",
-    tab: "Project 2 of 4",
+    tab: "Project 1 of 4",
     label: "Missed appointments",
     color: "#25424f",
     context: "USF class project, 2026. Team of four.",
@@ -53,7 +53,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   },
   {
     slug: "ai-regression-audit-r",
-    tab: "Project 4 of 4",
+    tab: "Project 3 of 4",
     label: "AI report audit",
     color: "#25424f",
     context: "USF solo project, 2026.",

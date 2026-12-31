@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { HOME, RIDGE, SCENES, TAMPA, buildShoreMarkup } from "@/lib/artwork";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -37,27 +37,86 @@ const JOBS: [string, string, string | string[]][] = [
     "Jan 2026 to now",
     "Student Success Intern (Co-Op), Compass Group USA",
     [
-      "I was promoted twice in nine months, and I built a prototype app called SignatureLove USF for recognition and anonymous feedback.",
-      "When an hourly worker leaves, someone has to hire and train the next one. I worked out what that costs, counting hiring alone and then hiring plus first-week training, and designed retention and referral pilots around it. Then I presented the case to campus leadership.",
-      "I made rollout guides for an HR and payroll AI assistant in English, Spanish, Haitian Creole and Brazilian Portuguese.",
+      "Promoted twice in nine months, from Student Associate to Student Lead and then to the Co-Op.",
+      "Estimated what it costs to replace an hourly worker, designed retention and referral pilots around that number, and presented the case to campus leadership.",
+      "Designed and built the SignatureLove USF prototype, and made rollout guides for an HR and payroll AI assistant in four languages.",
     ],
   ],
   [
     "Apr to Sep 2026",
     "Student Housing Services Clerk, USF Housing & Residential Education",
-    "I ran the front desk, checked keys in and out, and handled packages for 1,000+ residents. I used StarRez, KeyTrak and Qualtrics and followed FERPA privacy rules.",
+    "Ran the front desk, keys and packages for 1,000+ residents in StarRez, KeyTrak and Qualtrics, following FERPA privacy rules.",
   ],
   [
     "Sep 2025 to May 2026",
     "Peer Tutor (Analytics, Statistics & Accounting), Knack at USF Muma",
-    "I tutored about 20 students a semester in Excel, Tableau, Python, R, business statistics, and financial and managerial accounting.",
+    "Tutored about 20 students a semester in Excel, Tableau, Python, R, business statistics, and financial and managerial accounting.",
   ],
   [
     "Summer 2024",
     "IT Support Assistant, Acme Solutions (Remote)",
-    "I resolved 200+ CRM and tech support tickets for schools, built Excel dashboards to track them, and wrote troubleshooting guides.",
+    "Resolved 200+ CRM and tech support tickets for schools, built Excel dashboards to track them, and wrote troubleshooting guides.",
   ],
 ];
+
+// Real results from the class case. Calls are per 1,000 appointments.
+const CALL_PLANS = [
+  { name: "Call nobody", calls: "0 calls", cost: 28381, note: "This is what the missed appointments cost when nobody gets a reminder." },
+  { name: "Call 300 at random", calls: "300 calls", cost: 23150, note: "It helps a little, but many of the calls go to people who were coming anyway." },
+  { name: "Call who the model picks", calls: "281 calls", cost: 12995, note: "This is the plan we chose. It catches 60% of the no-shows and stays under the 300-call limit." },
+  { name: "Call everyone", calls: "1,000 calls", cost: 10946, note: "It looks cheapest on paper, but the front desks can only make about 300 calls a day." },
+];
+
+// Every tool here links to a project that used it.
+const TOOLS: [string, [string, string][]][] = [
+  ["SQL (PostgreSQL)", [["Joined 601,740 simulated device records", "/projects/intel-sustainability-sql"], ["Designed a seven-table hospital database", "/projects/sunrise-hospital"]]],
+  ["Python", [["Compared nine models for missed appointments", "/projects/healthcare-noshow-ml"], ["Found the busiest hours in 862,444 bike rides", "/projects/capital-bikeshare-analytics"]]],
+  ["R", [["Checked 15 claims in an AI-written report", "/projects/ai-regression-audit-r"], ["Cut a seasonal forecast's error by 76%", "/projects/operations-lp-forecasting"]]],
+  ["Excel and Solver", [["Priced 10 snack products for 3.1% more modeled profit", "/projects/cpg-pricing-pnl-model"], ["Planned shifts with 13.4% lower modeled wages", "/projects/operations-lp-forecasting"]]],
+  ["Tableau", [["Built a dashboard for six hospital departments", "/projects/sunrise-hospital"]]],
+  ["TypeScript", [["Built a staff app with 34 automated checks", "/projects/signaturelove-usf"]]],
+];
+
+const RESULTS: [string, string, string][] = [
+  ["54%", "lower modeled cost of missed appointments", "p1"],
+  ["91%", "of bad aircraft parts caught, up from 68%", "inspect"],
+  ["11 of 15", "claims in an AI report found wrong", "catch"],
+  ["34", "automated checks on a staff app, built solo", "p4"],
+];
+
+function goTo(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  e.preventDefault();
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  window.history.replaceState(null, "", `#${id}`);
+}
+
+// Every project opens the same way: the question, then the answer.
+function Question({ n, label, ask, children }: { n: number; label: string; ask: string; children: React.ReactNode }) {
+  return (
+    <header className="q">
+      <p className="q-n">
+        <b>{n} of 4</b> {label}
+      </p>
+      <h2>{ask}</h2>
+      <p className="q-a">{children}</p>
+    </header>
+  );
+}
+
+// Then the same four rows, so projects are easy to compare.
+function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
+  return (
+    <dl className="q-rows">
+      {rows.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function buildPartOrder() {
   let sd = 7;
@@ -84,6 +143,7 @@ export function HomeExperience() {
   const say2Ref = useRef<HTMLDivElement>(null);
 
   const [responses, setResponses] = useState(3);
+  const [plan, setPlan] = useState(2);
   const [cutIdx, setCutIdx] = useState(5);
   const { bad, good } = useMemo(() => buildPartOrder(), []);
   const [clickedRows, setClickedRows] = useState<Record<number, "hit" | "no">>({});
@@ -342,7 +402,7 @@ export function HomeExperience() {
     cutoffPct === 50
       ? "This is the usual default, and it lets 7 bad parts fly. Try sliding left."
       : cutoffPct === 20
-        ? "This is the cheapest of the six settings. Stopping 272 good parts sounds terrible until you price the ones you miss."
+        ? "This is the cheapest of the six settings. It stops 272 good parts, but that still costs far less than missing more bad ones."
         : cutoffPct < 20
           ? "Safe, but you are stopping extra good parts without catching any more bad ones."
           : "Fewer good parts stopped, but each extra miss costs about as much as 4,500 false alarms.";
@@ -411,234 +471,102 @@ export function HomeExperience() {
 
           <div className="say" ref={say0Ref}>
             <h1>
-              Burhan U&nbsp;Din <br />
-              Peerzada
+              Burhan U&nbsp;Din Peerzada
             </h1>
             <p>
-              I&apos;m a USF senior looking for data, business and operations analyst roles. I like finding out why something isn&apos;t working, then making it better. I work mostly in SQL, Python, R and Tableau.
+              AI and business analytics senior at USF with a 3.97 GPA, looking for data, business and operations
+              analyst roles from June 2027.<span className="wide-only"> Works in SQL, Python, R, Excel and Tableau.</span>
             </p>
-            <ul className="facts">
-              <li>B.S. in AI and Business Analytics (STEM), USF Muma, May 2027</li>
-              <li>3.97 GPA (6x Dean&apos;s List)</li>
-              <li>Available June 2027</li>
-            </ul>
             <div className="acts">
-              <a
-                className="btn go"
-                href="/portfolio/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="btn go" href="/portfolio/resume.pdf" target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
-              <a
-                className="btn"
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  window.history.replaceState(null, "", "#work");
-                }}
-              >
+              <a className="btn" href="#work" onClick={(e) => goTo(e, "work")}>
                 See the work
               </a>
-              <Link className="btn" href="/about">
-                Full background
-              </Link>
+              <a className="btn wide-only" href="mailto:peerzadabshah@gmail.com">
+                Email
+              </a>
             </div>
+            <ul className="res4" aria-label="Results from four projects">
+              {RESULTS.map(([num, text, id]) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={(e) => goTo(e, id)}>
+                    <b>{num}</b>
+                    <span>{text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="say" ref={say1Ref} style={{ opacity: 0, pointerEvents: "none" }}>
             <h2>The ridge at home became a line on a chart.</h2>
             <p>
-              These are real results from a class project. They show the false alarms on 440 test
-              parts as my five-person team raised the cutoff for flagging a defect, and you can move
-              that cutoff yourself further down the page.
+              These are real results from a class project: the false alarms on 440 aircraft parts as the
+              cutoff for flagging a defect goes up. You can move that cutoff yourself further down.
             </p>
           </div>
 
           <div className="say" ref={say2Ref} style={{ opacity: 0, pointerEvents: "none" }}>
             <h2>Now it runs along the towers in Tampa.</h2>
             <p>
-              I study AI and business analytics at USF Muma and work in operations at Compass
-              Group, with two promotions in my first year.
+              Home is Kashmir. Now it&apos;s analytics at USF Muma, and operations work at Compass Group with
+              two promotions in the first year.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Analyze, Predict, Build */}
-      <section id="fitin" className="band" aria-label="Core capabilities and tools">
-        <div className="in tri">
-          <div>
-            <h2>Analyze</h2>
-            <p>
-              I join messy tables and look for bad data before I build anything on it. Then I explain what I found in plain English.
-            </p>
-            <b>SQL (PostgreSQL), Excel (Solver LP/IP, Scenario Modeling), Tableau (USF Citizen Data Science certificate), Power BI (basic)</b>
-          </div>
-          <div>
-            <h2>Predict</h2>
-            <p>
-              I build models that forecast a number or flag a risk, and I set the cutoff by what each kind of mistake costs.
-            </p>
-            <b>Python (Pandas, Scikit-learn, XGBoost, Plotly), R (RStudio, Diagnostics, Time Series)</b>
-          </div>
-          <div>
-            <h2>Build</h2>
-            <p>
-              I turn a set of rules into a working internal tool, and I write automated checks for it.
-            </p>
-            <b>TypeScript, PostgreSQL, REST APIs, Git</b>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Selected Work (4 main projects) */}
+      {/* 2. Four main projects. Each one: question, answer, something to try, four rows. */}
       <section id="work" className="band">
         <div className="in">
-          <h2>Selected work</h2>
-          <p className="lead">
-            These are my four main projects. The rest, in SQL, Tableau, Excel and risk, are further down the page.
-          </p>
-          <div className="idx">
-            <a href="#p1">
-              <b>1</b>Recognition and feedback app
-            </a>
-            <a href="#p2">
-              <b>2</b>Missed appointments
-            </a>
-            <a href="#inspect">
-              <b>3</b>Aircraft part inspection
-            </a>
-            <a href="#catch">
-              <b>4</b>AI report audit in R
-            </a>
-          </div>
-
-          {/* Project 1 of 4 */}
-          <article className="case" id="p1" style={{ "--c": "#3d6470" } as React.CSSProperties}>
-            <header>
-              <span>Project 1 of 4</span>
-              <em>Recognition and feedback app</em>
-            </header>
-            <div className="fig">
-              <div className="app">
-                <b className="t">Rate your leader, anonymously</b>
-                <div className="ppl" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <i key={i} className={i < responses ? "on" : undefined} />
-                  ))}
-                </div>
-                <div className="res" aria-live="polite">
-                  {responses < 5 ? (
+          <h2 className="work-h">Four questions, answered</h2>
+          <article id="p1" className="q-first">
+            <Question n={1} label="USF class case, 2026. Team of four" ask="Which patients should get a reminder call?">
+              The ones most likely to miss. Calling them cuts the modeled cost of missed appointments by <b>54%</b>.
+            </Question>
+            <div className="q-grid">
+              <div className="plans">
+                <p className="try">Pick a plan to see what 1,000 appointments would cost.</p>
+                {CALL_PLANS.map((c, i) => (
+                  <button key={c.name} type="button" aria-pressed={plan === i} onClick={() => setPlan(i)}>
                     <span>
-                      <b>Locked.</b> {responses} of 5 responses in. Nobody can see scores yet, which makes it hard to guess who said what.
+                      {c.name} <small>{c.calls}</small>
                     </span>
-                  ) : (
-                    [
-                      ["Clear direction", 84],
-                      ["Fair schedule", 62],
-                      ["Listens to staff", 76],
-                    ].map(([label, pct]) => (
-                      <p key={String(label)}>
-                        <span>{label}</span>
-                        <i style={{ width: `${pct}%` }} />
-                      </p>
-                    ))
-                  )}
-                </div>
-                <button
-                  className="btn"
-                  type="button"
-                  onClick={() => setResponses((prev) => (prev < 5 ? prev + 1 : 3))}
-                >
-                  {responses < 5 ? "Add a response" : "Start again"}
-                </button>
+                    <b>${c.cost.toLocaleString("en-US")}</b>
+                    <i className={i === 3 ? "over" : undefined} style={{ width: `${(c.cost / 28381) * 100}%` }} />
+                  </button>
+                ))}
+                <p className="plan-note" aria-live="polite">
+                  {CALL_PLANS[plan].note}
+                </p>
               </div>
-              <p className="n">
-                A small demo I made for this page. The scores are made up.
-              </p>
-            </div>
-            <div>
-              <small>Compass Group, 2026. Working prototype designed and built by me</small>
-              <h3>SignatureLove USF: an app for recognition, feedback and shift operations</h3>
-              <p>
-                I started at Compass Group working shifts, so I saw the problem before I tried to solve it. There wasn&apos;t an easy way for employees to raise a concern, or to see how they could move forward. So I designed an app for that and built it with AI coding tools.
-              </p>
-              <p>
-                The hard part was making it safe to be honest. If people are going to rate their leaders, they need to know nobody can get back at them for it. So the scores stay hidden until 5 people have answered, which makes it hard to tell who said what.
-              </p>
-              <p>
-                People also earn points for good work and can redeem them for rewards. There&apos;s a board where anyone can raise an issue and others can vote on it, and the manager gets an alert.
-              </p>
-              <ul>
-                <li>It has 50 database tables and 44 pages, and 34 automated checks test the rules</li>
-                <li>Each role sees only what it needs, and spending points never lowers your tier</li>
-                <li>I reviewed the database design and logic myself, and presented it to leadership with 13 slides and a 2-minute demo</li>
-              </ul>
-              <p className="tools">Next.js 15, React 19, TypeScript, PostgreSQL 17, Drizzle ORM, Zod</p>
-              <Link className="go2" href="/projects/signaturelove-usf">
-                Read the full case study
-              </Link>
-            </div>
-          </article>
-
-          {/* Project 2 of 4 */}
-          <article className="case" id="p2" style={{ "--c": "#25424f" } as React.CSSProperties}>
-            <header>
-              <span>Project 2 of 4</span>
-              <em>Missed appointments</em>
-            </header>
-            <div className="fig">
-              <b className="t">Modeled cost per 1,000 appointments</b>
-              <div className="bar">
-                <span>
-                  No reminder calls <b>$28,381</b>
-                </span>
-                <i style={{ width: "100%" }} />
+              <div>
+                <Rows
+                  rows={[
+                    ["Problem", "A missed appointment costs $105 and an unneeded call costs $15, but the front desks can only make about 300 calls a day."],
+                    ["Method", "Cleaned data from 22 dental offices and compared nine models. Logistic regression did best, with a test ROC AUC of 0.81."],
+                    ["Check", "Ran it again without age and insurance. The call list stayed about 99% the same."],
+                    ["Recommendation", "Call the patients the model ranks highest, about 281 for every 1,000 appointments."],
+                  ]}
+                />
+                <p className="q-tools">Python, Scikit-learn, XGBoost</p>
+                <Link className="go2" href="/projects/healthcare-noshow-ml">
+                  Read the missed appointments case study
+                </Link>
               </div>
-              <div className="bar" style={{ "--b": "#a8f02e" } as React.CSSProperties}>
-                <span>
-                  Calls guided by the model <b>$12,995</b>
-                </span>
-                <i style={{ width: "45.8%" }} />
-              </div>
-              <p className="n">
-                USF class case with 22 dental offices. An unneeded call costs $15 and a missed appointment costs $105.
-              </p>
-            </div>
-            <div>
-              <small>USF, 2026. Team of four</small>
-              <h3>Cut the modeled cost of missed appointments by 54%</h3>
-              <p>
-                A missed appointment costs seven times as much as an unneeded reminder call, but the front desks can only make about 300 calls a day. So we had to figure out who to call. We cleaned the data, tried nine models, and used the best one to pick the patients most likely to miss.
-              </p>
-              <ul>
-                <li>It caught <b>60%</b> of no-shows without going over the daily call limit</li>
-                <li>Logistic regression did best, with a test ROC AUC of <b>0.81</b></li>
-                <li>To check it was fair, we reran it without age and insurance, and the call list stayed about <b>99%</b> the same</li>
-              </ul>
-              <p className="tools">Python, Scikit-learn, XGBoost, cost-based cutoffs</p>
-              <Link className="go2" href="/projects/healthcare-noshow-ml">
-                Read the full case study
-              </Link>
             </div>
           </article>
         </div>
       </section>
 
-      {/* 4. Project 3: Aircraft part inspection */}
       <section id="inspect" className="band">
         <div className="in">
-          <p className="tab" style={{ "--c": "#7d3f2c" } as React.CSSProperties}>
-            <span>Project 3 of 4</span>
-            Aircraft part inspection
-          </p>
-          <h2>You be the inspector</h2>
-          <p className="lead">
-            Missing a bad aircraft part costs far more than stopping a good one, so the question was how cautious the model should be. I led a five-person class team, and we built a balanced logistic regression in Python. At the usual 50% cutoff it caught 68% of bad parts. When we lowered the cutoff to 20%, it caught 91%. But it also stopped 272 good parts, up from 115. So now you can pick the cutoff yourself. There are 440 test parts, and 22 of them are bad:
-          </p>
+          <Question n={2} label="USF class case, 2026. Led a team of five" ask="How cautious should an aircraft part inspection be?">
+            More cautious than the usual setting. Dropping the cutoff from 50% to 20% caught <b>91%</b> of bad parts, up from 68%.
+          </Question>
+          <p className="try">Move the slider and find the cheapest setting. 22 of these 440 parts are bad.</p>
           <div className="insp">
             <div>
               <svg
@@ -712,61 +640,26 @@ export function HomeExperience() {
             </div>
           </div>
 
-          <div className="insp-facts">
-            <div>
-              <b>What went with defects</b>
-              Machine age came first. Each extra 6 years or so (one standard deviation) multiplied the
-              odds of a defect by 2.35. Earlier failures on the same shift came next, at 1.93 per
-              standard deviation.
-            </div>
-            <div>
-              <b>Who gets inspected</b>
-              Every part still gets inspected, and the score decides how closely. Parts at 0.30 and up get the closest look, and parts under 0.10 get the lightest check, while everything in between gets a medium one.
-            </div>
-            <div>
-              <b>The data</b>
-              The case uses 2,200 machining records from a fictional manufacturer. Of those, 108 are
-              defects, which is 4.9%. The case prices a missed defect at $250,000 and a false alarm at
-              $55. The counts are real, but which dot is which part is not.
-            </div>
-          </div>
+          <Rows
+            rows={[
+              ["Problem", "The case prices a missed defect at $250,000 and a false alarm at $55, so the two mistakes can't count the same."],
+              ["Method", "Trained a balanced logistic regression on machining records from a fictional manufacturer. Of 2,200 parts, 108 were defects."],
+              ["Check", "Tested on 440 parts the model had never seen. Machine age was the strongest sign of a defect."],
+              ["Recommendation", "Inspect every part, and let the score decide how closely. The riskiest parts get the closest look."],
+            ]}
+          />
+          <p className="q-tools">Python, Scikit-learn. The counts are real, but which dot is which part is not.</p>
         </div>
       </section>
 
-      {/* 5. Project 4: AI report audit */}
       <section id="catch" className="band">
-        <div className="in two">
-          <div>
-            <p className="tab" style={{ "--c": "#25424f" } as React.CSSProperties}>
-              <span>Project 4 of 4</span>
-              AI report audit
-            </p>
-            <h2>Catch what the AI missed</h2>
-            <p className="lead">
-              An AI tool wrote a sales report from a file that had bad data in it, and the report didn&apos;t catch it. So I redid the regression in R and checked all 15 of its claims, and 11 of them were wrong. Two of these rows broke the model. See if you can find them.
-            </p>
-            <p className="lead">
-              <b>R, RStudio, regression diagnostics. Solo project, USF 2026.</b>
-            </p>
-            <p className="lead">
-              My program encourages us to use AI, so a lot of the work is judging what it gives you.
-              The hard part is making sure the numbers are right, so I check them by hand.
-            </p>
-            <p id="fit" aria-live="polite">
-              {auditMsg.done ? (
-                <>
-                  {auditMsg.text} With both fixed, the model went from explaining about 1% of the
-                  differences in sales to <b>64%</b>. Its typical error fell from about $25.2 million to about $75,000.
-                </>
-              ) : (
-                auditMsg.text
-              )}
-            </p>
-            <Link className="go2" href="/projects/ai-regression-audit-r">
-              Read the full case study
-            </Link>
-          </div>
-          <div>
+        <div className="in">
+          <Question n={3} label="USF solo project, 2026" ask="Can you trust a sales report written by AI?">
+            Not this one. <b>11 of its 15</b> claims were wrong, and two bad rows had broken its model.
+          </Question>
+          <div className="q-grid">
+            <div>
+              <p className="try">Two of these rows broke the model. Tap the ones that look wrong.</p>
             <div className="row h">
               <span>Sales rep</span>
               <span>Years here</span>
@@ -795,10 +688,118 @@ export function HomeExperience() {
                 );
               })}
             </div>
-            <p className="fine">
-              The 70 years and the $660M are real errors from the assignment data. I made up the other rows for this demo.
-            </p>
+              <p id="fit" aria-live="polite">
+                {auditMsg.done ? (
+                  <>
+                    {auditMsg.text} With both fixed, the model went from explaining about 1% of the
+                    differences in sales to <b>64%</b>.
+                  </>
+                ) : (
+                  auditMsg.text
+                )}
+              </p>
+              <p className="fine">
+                The 70 years and the $660M are real errors from the assignment data. The other rows are made up for this demo.
+              </p>
+            </div>
+            <div>
+              <Rows
+                rows={[
+                  ["Problem", "The report read well, but it was written from a file with bad data in it, and nothing in it said so."],
+                  ["Method", "Redid the regression in R on 685 sales rep records and checked every claim by hand."],
+                  ["Check", "Ran the same tests after the fix, to make sure no single row was still controlling the result."],
+                  ["Recommendation", "Fix the two rows and rerun the model before anyone uses the report. Only four claims held up."],
+                ]}
+              />
+              <p className="q-tools">R, RStudio, Cook&apos;s distance, VIF, Breusch-Pagan</p>
+              <Link className="go2" href="/projects/ai-regression-audit-r">
+                Read the AI report case study
+              </Link>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="p4" className="band">
+        <div className="in">
+          <Question n={4} label="Compass Group, 2026. Working prototype, built solo" ask="How do you get honest feedback about a manager?">
+            Keep every score hidden until <b>five people</b> have answered, so it&apos;s hard to tell who said what.
+          </Question>
+          <div className="q-grid">
+            <div>
+              <p className="try">Add responses until the scores unlock.</p>
+              <div className="app">
+                <b className="t">Rate your leader, anonymously</b>
+                <div className="ppl" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <i key={i} className={i < responses ? "on" : undefined} />
+                  ))}
+                </div>
+                <div className="res" aria-live="polite">
+                  {responses < 5 ? (
+                    <span>
+                      <b>Locked.</b> {responses} of 5 responses in. Nobody can see scores yet, which makes it hard to guess who said what.
+                    </span>
+                  ) : (
+                    [
+                      ["Clear direction", 84],
+                      ["Fair schedule", 62],
+                      ["Listens to staff", 76],
+                    ].map(([label, pct]) => (
+                      <p key={String(label)}>
+                        <span>{label}</span>
+                        <i style={{ width: `${pct}%` }} />
+                      </p>
+                    ))
+                  )}
+                </div>
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => setResponses((prev) => (prev < 5 ? prev + 1 : 3))}
+                >
+                  {responses < 5 ? "Add a response" : "Start again"}
+                </button>
+              </div>
+              <p className="fine">A small demo made for this page, with made-up scores.</p>
+            </div>
+            <div>
+              <Rows
+                rows={[
+                  ["Problem", "Recognition, feedback and shift issues can get lost when they live on paper forms and in scattered messages."],
+                  ["Method", "Talked with HR, employees and students, wrote the privacy rules, then built SignatureLove USF with AI coding tools."],
+                  ["Check", "34 automated checks test the rules, the five-response lock, and what each role can see."],
+                  ["Recommendation", "Start with a pilot. Presented to leadership with 13 slides and a two-minute demo on sample data."],
+                ]}
+              />
+              <p className="q-tools">Next.js, TypeScript, PostgreSQL. 50 database tables, 44 pages</p>
+              <Link className="go2" href="/projects/signaturelove-usf">
+                Read the SignatureLove case study
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Tools, each tied to real work */}
+      <section id="tools" className="band">
+        <div className="in">
+          <h2>Tools, and where they were used</h2>
+          <dl className="tool-list">
+            {TOOLS.map(([tool, uses]) => (
+              <div key={tool}>
+                <dt>{tool}</dt>
+                <dd>
+                  {uses.map(([text, href]) => (
+                    <Link key={text} href={href}>
+                      {text}
+                    </Link>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="fine">Also: Power BI (basic), Pandas, Plotly, Git, REST APIs and Qualtrics.</p>
         </div>
       </section>
 
@@ -816,7 +817,7 @@ export function HomeExperience() {
             <div>
               <h2>Experience and education</h2>
               <p>
-                I&apos;m from Kashmir, I live in Tampa, and I can move anywhere in the US.
+                From Kashmir, living in Tampa, and open to moving anywhere in the US.
               </p>
               <ul className="job">
                 {JOBS.map(([dates, role, summary]) => (
@@ -876,9 +877,9 @@ export function HomeExperience() {
       {/* 7. More projects. Cards live in lib/studies.ts */}
       <section id="more-work" className="band" style={{ background: "#fbf4e6" }}>
         <div className="in">
-          <h2>More projects in SQL, Tableau and Excel</h2>
+          <h2>More projects</h2>
           <p className="lead">
-            More work from USF classes and the Global Career Accelerator program.
+            From USF classes and the Global Career Accelerator program.
           </p>
           <StudyGrid studies={HOME_STUDIES} />
           <p style={{ marginTop: 32 }}>

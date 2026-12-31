@@ -40,8 +40,8 @@ export function SiteNav() {
       <a href={hrefFor("work")} onClick={(e) => handleSectionClick(e, "work")}>
         Work
       </a>
-      <a href={hrefFor("inspect")} onClick={(e) => handleSectionClick(e, "inspect")}>
-        Try it
+      <a href={hrefFor("tools")} onClick={(e) => handleSectionClick(e, "tools")}>
+        Tools
       </a>
       <a href={hrefFor("about")} onClick={(e) => handleSectionClick(e, "about")}>
         Experience

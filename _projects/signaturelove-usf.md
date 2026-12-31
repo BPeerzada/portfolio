@@ -6,7 +6,7 @@ tags: ["Next.js", "TypeScript", "PostgreSQL"]
 ---
 
 ## Why I built it
-I started at Compass Group working shifts, so I saw the problem before I tried to solve it. There wasn't an easy way for employees to raise a concern, or to see how they could move forward. Recognition can also be hard to track when it lives on paper forms and in scattered messages, and handoffs between shifts can get lost the same way. So I designed an app for that and built it with AI coding tools.
+Recognition can be hard to track when it lives on paper forms and in scattered messages, and handoffs between shifts can get lost the same way. This app puts recognition, feedback and issue tracking in one place. It was built with AI coding tools.
 
 Before I built anything I talked to HR, employees and students, and then wrote the product and privacy rules.
 
