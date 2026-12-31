@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import { CredentialBadges } from "@/components/CredentialBadges";
 import Link from "next/link";
 import { SCENES } from "@/lib/artwork";
@@ -80,7 +81,7 @@ export default function AboutPage() {
                 project and agreeing on a workflow.
               </p>
               <div className="acts">
-                <a className="btn go" href="/portfolio/resume.pdf">
+                <a className="btn go" href={`${BASE}/resume.pdf`}>
                   Resume
                 </a>
                 <Link className="btn" href="/#work">

@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { HOME, RIDGE, SCENES, TAMPA, buildShoreMarkup } from "@/lib/artwork";
@@ -478,7 +479,7 @@ export function HomeExperience() {
               analyst roles from June 2027.<span className="wide-only"> Works in SQL, Python, R, Excel and Tableau.</span>
             </p>
             <div className="acts">
-              <a className="btn go" href="/portfolio/resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a className="btn go" href={`${BASE}/resume.pdf`} target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
               <a className="btn" href="#work" onClick={(e) => goTo(e, "work")}>

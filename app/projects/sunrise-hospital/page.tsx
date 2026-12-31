@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import Image from "next/image";
 import Link from "next/link";
 import { getAdjacentCaseStudies } from "@/lib/case-studies";
@@ -135,7 +136,7 @@ export default function SunriseHospitalPage() {
             }}
           >
             <Image
-              src="/portfolio/sunrise-erd.png"
+              src={`${BASE}/sunrise-erd.png`}
               alt="Sunrise Hospital ERD showing 7 tables: Department, Doctor, Patient, Appointment, Diagnosis, Appointment_Diagnosis, and Billing"
               width={1200}
               height={800}

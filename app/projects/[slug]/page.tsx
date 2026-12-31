@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProjectData } from "@/lib/projects";
@@ -103,7 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </li>
             </ul>
             <div style={{ marginTop: 18 }}>
-              <a className="btn go" href="/portfolio/resume.pdf">
+              <a className="btn go" href={`${BASE}/resume.pdf`}>
                 View Resume
               </a>
             </div>

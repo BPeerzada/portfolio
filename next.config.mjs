@@ -4,7 +4,7 @@ const nextConfig = {
     images: {
         unoptimized: true,
     },
-    basePath: "/portfolio",
+    basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio",
 };
 
 export default nextConfig;

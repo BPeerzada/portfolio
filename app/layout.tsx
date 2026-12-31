@@ -1,3 +1,4 @@
+import { ORIGIN } from "@/lib/base";
 import type { Metadata } from "next";
 import { Familjen_Grotesk, Courier_Prime } from "next/font/google";
 import { SiteNav } from "@/components/SiteNav";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: "Burhan U Din Peerzada",
   description:
     "USF senior looking for data, business and operations analyst roles. SQL, Python, R and Tableau. Available June 2027.",
-  metadataBase: new URL("https://bpeerzada.github.io"),
+  metadataBase: new URL(ORIGIN),
   openGraph: {
     title: "Burhan U Din Peerzada",
     description:

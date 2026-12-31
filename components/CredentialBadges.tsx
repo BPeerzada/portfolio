@@ -1,3 +1,5 @@
+import { BASE } from "@/lib/base";
+
 type Badge = { file: string; name: string; partner: string; alt: string; url?: string };
 
 // Each url is the badge's public Accredible page. It opens without signing in.
@@ -41,7 +43,7 @@ export function CredentialBadges() {
           const body = (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/portfolio/badges/${b.file}`} alt={b.alt} width={124} height={124} loading="lazy" />
+              <img src={`${BASE}/badges/${b.file}`} alt={b.alt} width={124} height={124} loading="lazy" />
               <b>{b.name}</b>
               <span>{b.partner}</span>
               {b.url ? <span className="badge-verify">Verify badge</span> : null}

@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import { SCENES } from "@/lib/artwork";
 
 export function SiteFooter() {
@@ -45,7 +46,7 @@ export function SiteFooter() {
             </a>
           </li>
           <li>
-            <a href="/portfolio/resume.pdf">Resume</a>
+            <a href={`${BASE}/resume.pdf`}>Resume</a>
           </li>
         </ul>
       </div>

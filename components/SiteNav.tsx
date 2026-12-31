@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base";
 import { usePathname } from "next/navigation";
 import React from "react";
 
@@ -25,7 +26,7 @@ export function SiteNav() {
     }
   }
 
-  const hrefFor = (id: string) => (isHome ? `#${id}` : `/portfolio/#${id}`);
+  const hrefFor = (id: string) => (isHome ? `#${id}` : `${BASE}/#${id}`);
 
   return (
     <nav className="site-nav" aria-label="Main">
@@ -46,7 +47,7 @@ export function SiteNav() {
       <a href={hrefFor("about")} onClick={(e) => handleSectionClick(e, "about")}>
         Experience
       </a>
-      <a href="/portfolio/resume.pdf" target="_blank" rel="noopener noreferrer">
+      <a href={`${BASE}/resume.pdf`} target="_blank" rel="noopener noreferrer">
         Resume
       </a>
     </nav>
